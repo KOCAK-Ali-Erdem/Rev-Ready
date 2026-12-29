@@ -109,7 +109,7 @@ L'application utilise directement les SDK Firebase, sans API personnalisée.
 
 ### Applications de suivi d'entretien
 
-- **[Motobook](lien déjà présent)** : L'application est disponible en français et est réservé à la moto. Il enregistre les entretiens avec le kilométrage, la date et la facture et envoie des rappels. Elle ne permet pas de trouver une moto selon ces critères.
+- **[Motobook](https://play.google.com/store/apps/details?id=app.motobook.twa&hl=fr)** : L'application est disponible en français et est réservé à la moto. Il enregistre les entretiens avec le kilométrage, la date et la facture et envoie des rappels. Elle ne permet pas de trouver une moto selon ces critères.
 
   **Mon avis :** Malgré le fait qu'elle ait plus de 10 000 téléchargements, cette application vibecodé n'est vraiment pas agréable à l'oeil et ne présente pas assez bien les informations dont on a besoin. Le fait de devoir d'abord cliquer sur la moto, puis scroll dans sa fiche pour pouvoir voir quels entretiens je dois réaliser dessus n'est pas très agréable. Je règle ce problème avec Rev'Ready en proposant directement un résumé de l'état de la moto et aucun menu ne précède les motos, on swipe simplement de gauche à droite pour changer de moto.
 
