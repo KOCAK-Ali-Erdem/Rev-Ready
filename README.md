@@ -109,9 +109,9 @@ L'application utilise directement les SDK Firebase, sans API personnalisée.
 
 ### Applications de suivi d'entretien
 
-- **[Motobook](https://play.google.com/store/apps/details?id=app.motobook.twa&hl=fr)** : L'application est disponible en français et est réservé à la moto. Il enregistre les entretiens avec le kilométrage, la date et la facture et envoie des rappels. Elle ne permet pas de trouver une moto selon ces critères.
+- **[Motobook](https://play.google.com/store/apps/details?id=app.motobook.twa&hl=fr)** : L'application est disponible en français et est réservée à la moto. Elle enregistre les entretiens avec le kilométrage, la date et la facture et envoie des rappels. Elle ne permet pas de trouver une moto selon ses critères.
 
-  **Mon avis :** Malgré le fait qu'elle ait plus de 10 000 téléchargements, cette application vibecodé n'est vraiment pas agréable à l'oeil et ne présente pas assez bien les informations dont on a besoin. Le fait de devoir d'abord cliquer sur la moto, puis scroll dans sa fiche pour pouvoir voir quels entretiens je dois réaliser dessus n'est pas très agréable. Je règle ce problème avec Rev'Ready en proposant directement un résumé de l'état de la moto et aucun menu ne précède les motos, on swipe simplement de gauche à droite pour changer de moto.
+  **Mon avis :** Malgré le fait qu'elle ait plus de 10 000 téléchargements, cette application vibecodé n'est vraiment pas agréable à l'œil et ne présente pas assez bien les informations dont on a besoin. Le fait de devoir d'abord cliquer sur la moto, puis scroller dans sa fiche pour pouvoir voir quels entretiens je dois réaliser dessus n'est pas très agréable. Je règle ce problème avec Rev'Ready en proposant directement un résumé de l'état de la moto et aucun menu ne précède les motos, on swipe simplement de gauche à droite pour changer de moto.
 
 | Accueil                                             | Vue générale sur la moto                                |
 |-----------------------------------------------------|---------------------------------------------------------|
@@ -119,13 +119,13 @@ L'application utilise directement les SDK Firebase, sans API personnalisée.
 
 - **[MotorManage](https://play.google.com/store/apps/details?id=app.motormanage)** : L'application est pensée pour la moto. Elle propose des rappels selon le kilométrage ou le temps, fonctionne hors connexion et contient un grand catalogue de modèles. En revanche, la version gratuite est limitée à deux motos, et l'analyse des coûts et l'export PDF de l'historique sont payants. L'application n'aide pas au choix d'une moto.
 
-  **Mon avis :** Cette application est étonnamment très agréable à l'oeil, et règle le problème que j'ai rencontré sur Motobook concernant le menu de choix de la moto. J'ai découvert cette application après avoir créer le prototype de mon application, la ressemblance avec celle-ci est tout bonnement fortuite. Par contre, elle manque de fonctionnalité, et les seules fonctionnalités accessibles gratuitement sont très limitées et avec une interface peu intuitive pour les entretiens
+  **Mon avis :** Cette application est étonnamment très agréable à l'œil, et règle le problème que j'ai rencontré sur Motobook concernant le menu de choix de la moto. J'ai découvert cette application après avoir créé le prototype de mon application, la ressemblance avec celle-ci est tout bonnement fortuite. Par contre, elle manque de fonctionnalités, et les seules fonctionnalités accessibles gratuitement sont très limitées et avec une interface peu intuitive pour les entretiens.
 
 | Accueil                                                | Vue générale sur la moto                      |
 |--------------------------------------------------------|-----------------------------------------------|
 | ![Accueil de MotorManage](./readme-img/motormanage-1.jpg) | ![Entretiens](./readme-img/motormanage-2.jpg) |
 
-- **[Drivvo](https://play.google.com/store/apps/details?id=br.com.ctncardoso.ctncar)** : L'application est disponible en français, propose des rappels par date ou par kilométrage et suit les dépenses en détail. Elle est toutefois généraliste, car elle vise aussi les voitures et les camions. La version gratuite contient des publicités et se limite à deux véhicules, et les pièces jointes et l'export sont payants. Je ne l'ai pas testé car celle-ci reste très généraliste et ne me donnerait donc pas de nouvelles informations intéressantes.
+- **[Drivvo](https://play.google.com/store/apps/details?id=br.com.ctncardoso.ctncar)** : L'application est disponible en français, propose des rappels par date ou par kilométrage et suit les dépenses en détail. Elle est toutefois généraliste, car elle vise aussi les voitures et les camions. La version gratuite contient des publicités et se limite à deux véhicules, et les pièces jointes et l'export sont payants. Je ne l'ai pas testée car celle-ci reste très généraliste et ne me donnerait donc pas de nouvelles informations intéressantes.
 
 **Conclusion :** les trois applications aident au suivi après l'achat. Rev'Ready vise à réunir le suivi de l'entretien et l'aide au choix, avec une interface plus propre, intuitive et plus de gamification.
 
