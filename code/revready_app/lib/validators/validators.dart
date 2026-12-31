@@ -2,6 +2,16 @@ import 'package:revready_app/l10n/app_localizations.dart';
 
 const int kMinPasswordLength = 8;
 
+const int kMaxNicknameLength = 20;
+
+String? validateNickname(String? value, AppLocalizations texts) {
+  final nickname = value?.trim() ?? '';
+  if (nickname.isEmpty) {
+    return texts.nicknameRequired;
+  }
+  return null;
+}
+
 String? validateEmail(String? value, AppLocalizations texts) {
   final email = value?.trim() ?? '';
   if (!email.contains('@') || !email.contains('.')) {

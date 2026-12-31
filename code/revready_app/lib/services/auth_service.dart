@@ -10,8 +10,13 @@ class AuthService {
     await _auth.signInWithEmailAndPassword(email: email, password: password);
   }
 
-  Future<void> register(String email, String password) async {
-    await _auth.createUserWithEmailAndPassword(email: email, password: password);
+  Future<void> register(String nickname, String email, String password) async {
+    final result = await _auth.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+
+    await result.user?.updateDisplayName(nickname);
   }
 
   Future<void> signInWithGoogle() async {
