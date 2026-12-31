@@ -1,4 +1,7 @@
 {
   "@@locale": "fr",
-  "myBikeTitle": "Ma moto"
+  "myBikeTitle": "Ma moto",
+  "catalogTitle": "Catalogue",
+  "catalogEmpty": "Aucune moto pour le moment.",
+  "catalogError": "Impossible de charger les motos."
 }

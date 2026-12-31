@@ -1,4 +1,7 @@
 {
   "@@locale": "en",
-  "myBikeTitle": "My bike"
+  "myBikeTitle": "My bike",
+  "catalogTitle": "Catalog",
+  "catalogEmpty": "No bikes for the moment",
+  "catalogError": "Unable to load bikes"
 }

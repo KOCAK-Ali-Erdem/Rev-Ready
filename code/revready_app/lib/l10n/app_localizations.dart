@@ -100,6 +100,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Ma moto'**
   String get myBikeTitle;
+
+  /// No description provided for @catalogTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catalogue'**
+  String get catalogTitle;
+
+  /// No description provided for @catalogEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune moto pour le moment.'**
+  String get catalogEmpty;
+
+  /// No description provided for @catalogError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les motos.'**
+  String get catalogError;
 }
 
 class _AppLocalizationsDelegate

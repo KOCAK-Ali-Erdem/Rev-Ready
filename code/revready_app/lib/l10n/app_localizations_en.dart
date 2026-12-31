@@ -11,4 +11,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myBikeTitle => 'My bike';
+
+  @override
+  String get catalogTitle => 'Catalog';
+
+  @override
+  String get catalogEmpty => 'No bikes for the moment';
+
+  @override
+  String get catalogError => 'Unable to load bikes';
 }
