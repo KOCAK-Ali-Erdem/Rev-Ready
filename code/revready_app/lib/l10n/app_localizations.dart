@@ -178,6 +178,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Il faut au moins 8 caractères.'**
   String get passwordTooShort;
+
+  /// No description provided for @addBikeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter ma moto'**
+  String get addBikeTitle;
+
+  /// No description provided for @yearLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Année'**
+  String get yearLabel;
+
+  /// No description provided for @mileageLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kilométrage'**
+  String get mileageLabel;
+
+  /// No description provided for @addBikeButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter au garage'**
+  String get addBikeButton;
+
+  /// No description provided for @yearInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre une année valide.'**
+  String get yearInvalid;
+
+  /// No description provided for @mileageInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre un kilométrage valide.'**
+  String get mileageInvalid;
+
+  /// No description provided for @addBikeError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'ajouter la moto.'**
+  String get addBikeError;
 }
 
 class _AppLocalizationsDelegate

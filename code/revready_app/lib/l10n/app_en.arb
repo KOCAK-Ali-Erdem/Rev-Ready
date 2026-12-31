@@ -13,5 +13,12 @@
   "signInButton": "Sign in",
   "registerButton": "Create an account",
   "emailInvalid": "Enter a valid email address.",
-  "passwordTooShort": "Use at least 8 characters."
+  "passwordTooShort": "Use at least 8 characters.",
+  "addBikeTitle": "Add my bike",
+  "yearLabel": "Year",
+  "mileageLabel": "Mileage (km)",
+  "addBikeButton": "Add to garage",
+  "yearInvalid": "Enter a valid year.",
+  "mileageInvalid": "Enter a valid mileage.",
+  "addBikeError": "Couldn't add the bike."
 }

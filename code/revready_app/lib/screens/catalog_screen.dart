@@ -6,6 +6,7 @@ import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
 import 'package:revready_app/widgets/bike_card.dart';
 import 'package:revready_app/services/auth_service.dart';
+import 'package:revready_app/screens/add_bike_screen.dart';
 
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({super.key});
@@ -66,7 +67,15 @@ class _CatalogScreenState extends State<CatalogScreen> {
               itemCount: bikes.length,
               itemBuilder: (context, index) {
                 final bike = bikes[index];
-                return BikeCard(bike: bike);
+                return GestureDetector(
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder: (context) => AddBikeScreen(bike: bike),
+                    ),
+                  ),
+                  child: BikeCard(bike: bike),
+                );
               },
             );
           },

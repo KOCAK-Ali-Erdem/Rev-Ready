@@ -50,4 +50,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get passwordTooShort => 'Il faut au moins 8 caractères.';
+
+  @override
+  String get addBikeTitle => 'Ajouter ma moto';
+
+  @override
+  String get yearLabel => 'Année';
+
+  @override
+  String get mileageLabel => 'Kilométrage';
+
+  @override
+  String get addBikeButton => 'Ajouter au garage';
+
+  @override
+  String get yearInvalid => 'Entre une année valide.';
+
+  @override
+  String get mileageInvalid => 'Entre un kilométrage valide.';
+
+  @override
+  String get addBikeError => 'Impossible d\'ajouter la moto.';
 }

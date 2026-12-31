@@ -13,5 +13,12 @@
   "signInButton": "Se connecter",
   "registerButton": "Créer un compte",
   "emailInvalid": "Entre une adresse e-mail valide.",
-  "passwordTooShort": "Il faut au moins 8 caractères."
+  "passwordTooShort": "Il faut au moins 8 caractères.",
+  "addBikeTitle": "Ajouter ma moto",
+  "yearLabel": "Année",
+  "mileageLabel": "Kilométrage",
+  "addBikeButton": "Ajouter au garage",
+  "yearInvalid": "Entre une année valide.",
+  "mileageInvalid": "Entre un kilométrage valide.",
+  "addBikeError": "Impossible d'ajouter la moto."
 }

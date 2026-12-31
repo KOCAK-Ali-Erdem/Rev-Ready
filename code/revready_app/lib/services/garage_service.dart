@@ -1,0 +1,19 @@
+import 'package:dto/dto.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+class GarageService {
+  Future<void> addBike(Bike bike, int year, int mileageKm) async {
+    final userId = FirebaseAuth.instance.currentUser!.uid;
+
+    final userBike = UserBike(
+      id: '',
+      bikeId: bike.id,
+      brand: bike.brand,
+      model: bike.model,
+      year: year,
+      mileageKm: mileageKm,
+    );
+
+    await FirestoreODM(appSchema).usersBikes(userId).create(userBike);
+  }
+}
