@@ -1,6 +1,7 @@
 import 'package:firestore_odm/firestore_odm.dart';
 
 import 'models/bike.dart';
+import 'models/user_bike.dart';
 
 part 'schema.g.dart';
 
@@ -10,4 +11,5 @@ class AppSchema extends FirestoreSchema {
 
 @Schema()
 @Collection<Bike>('bikes')
+@Collection<UserBike>('users/*/bikes')
 const appSchema = AppSchema();

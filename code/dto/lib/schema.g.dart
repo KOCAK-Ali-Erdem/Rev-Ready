@@ -27,4 +27,26 @@ extension AppSchemaFirestoreODMExtension on FirestoreODM<AppSchema> {
     orderByBuilderFunc: (context) => BikeOrderByBuilder(context: context),
     aggregateBuilderFunc: (context) => BikeAggregateBuilder(context: context),
   );
+
+  FirestoreCollection<
+    AppSchema,
+    UserBike,
+    UserBikePatchBuilder,
+    UserBikeFilterBuilder,
+    UserBikeOrderByBuilder,
+    UserBikeAggregateBuilder
+  >
+  usersBikes(String p1) => FirestoreCollection(
+    ref: firestore.collection("users/${p1}/bikes"),
+    toJson: (UserBike value) {
+      return UserBikeToJson(value) ?? const <String, dynamic>{};
+    },
+    fromJson: UserBikeFromJson,
+    documentIdField: 'id',
+    patchBuilderFactory: () => UserBikePatchBuilder(),
+    filterBuilder: UserBikeFilterBuilder(),
+    orderByBuilderFunc: (context) => UserBikeOrderByBuilder(context: context),
+    aggregateBuilderFunc: (context) =>
+        UserBikeAggregateBuilder(context: context),
+  );
 }
