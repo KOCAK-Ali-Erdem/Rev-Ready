@@ -13,6 +13,9 @@ _UserBike _$UserBikeFromJson(Map<String, dynamic> json) => _UserBike(
   model: json['model'] as String,
   year: (json['year'] as num).toInt(),
   mileageKm: (json['mileageKm'] as num).toInt(),
+  mileageUpdatedAt: json['mileageUpdatedAt'] == null
+      ? null
+      : DateTime.parse(json['mileageUpdatedAt'] as String),
 );
 
 Map<String, dynamic> _$UserBikeToJson(_UserBike instance) => <String, dynamic>{
@@ -22,6 +25,7 @@ Map<String, dynamic> _$UserBikeToJson(_UserBike instance) => <String, dynamic>{
   'model': instance.model,
   'year': instance.year,
   'mileageKm': instance.mileageKm,
+  'mileageUpdatedAt': instance.mileageUpdatedAt?.toIso8601String(),
 };
 
 // **************************************************************************
@@ -37,6 +41,7 @@ Map<String, dynamic>? UserBikeToJson(UserBike? instance) => instance == null
         'model': instance.model,
         'year': instance.year,
         'mileageKm': instance.mileageKm,
+        'mileageUpdatedAt': instance.mileageUpdatedAt,
       };
 UserBike UserBikeFromJson(Map<String, dynamic> json) => UserBike(
   id: (json['id'] as String),
@@ -45,6 +50,9 @@ UserBike UserBikeFromJson(Map<String, dynamic> json) => UserBike(
   model: (json['model'] as String),
   year: (json['year'] as int),
   mileageKm: (json['mileageKm'] as int),
+  mileageUpdatedAt: json['mileageUpdatedAt'] == null
+      ? null
+      : dateTimeFromJson(json['mileageUpdatedAt']),
 );
 
 class UserBikePatchBuilder extends PatchBuilder<UserBike> {
@@ -86,6 +94,14 @@ class UserBikePatchBuilder extends PatchBuilder<UserBike> {
   /// Patch handle for `mileageKm` (document field `mileageKm`).
   late final NumericFieldUpdate<int> mileageKm = NumericFieldUpdate(
     field: field.append('mileageKm'),
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Patch handle for `mileageUpdatedAt` (document field `mileageUpdatedAt`).
+  late final DateTimeFieldUpdate mileageUpdatedAt = DateTimeFieldUpdate(
+    field: field.append('mileageUpdatedAt'),
     toJson: (value) {
       return value;
     },
@@ -150,6 +166,15 @@ class UserBikeFilterBuilder extends FilterBuilderRoot {
     },
   );
 
+  /// Selector for `mileageUpdatedAt`.
+  late final FilterField<DateTime?, DateTime?> mileageUpdatedAt =
+      FilterField<DateTime?, DateTime?>(
+        field: append('mileageUpdatedAt'),
+        toJson: (value) {
+          return value;
+        },
+      );
+
   /// The document ID pseudo-field.
   late final FilterField<String, String> documentId =
       FilterField<String, String>(
@@ -199,6 +224,12 @@ class UserBikeOrderByBuilder extends OrderByBuilderRoot {
   /// Selector for `mileageKm`.
   late final OrderByField<int> mileageKm = OrderByField(
     field: append('mileageKm'),
+    context: _context,
+  );
+
+  /// Selector for `mileageUpdatedAt`.
+  late final OrderByField<DateTime?> mileageUpdatedAt = OrderByField(
+    field: append('mileageUpdatedAt'),
     context: _context,
   );
 
@@ -282,6 +313,15 @@ class UserBikePipelineSelector extends PipelineFieldNode {
   /// Selector for `mileageKm`.
   late final PipelineField<int> mileageKm = PipelineField(
     components: [...components, 'mileageKm'],
+    context: $ctx,
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Selector for `mileageUpdatedAt`.
+  late final PipelineField<DateTime?> mileageUpdatedAt = PipelineField(
+    components: [...components, 'mileageUpdatedAt'],
     context: $ctx,
     toJson: (value) {
       return value;

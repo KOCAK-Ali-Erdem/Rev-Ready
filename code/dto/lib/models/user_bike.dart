@@ -14,7 +14,9 @@ abstract class UserBike with _$UserBike {
     required String model,
     required int year,
     required int mileageKm,
+    DateTime? mileageUpdatedAt,
   }) = _UserBike;
 
-  factory UserBike.fromJson(Map<String, dynamic> json) => _$UserBikeFromJson(json);
+  factory UserBike.fromJson(Map<String, dynamic> json) =>
+      _$UserBikeFromJson(json);
 }
