@@ -239,12 +239,6 @@ abstract class AppLocalizations {
   /// **'Mon garage'**
   String get garageTitle;
 
-  /// No description provided for @garageEmpty.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ton garage est vide. Ajoute ta première moto !'**
-  String get garageEmpty;
-
   /// No description provided for @garageError.
   ///
   /// In fr, this message translates to:
@@ -286,6 +280,198 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Impossible de créer le compte. Cette adresse est peut-être déjà utilisée.'**
   String get registerError;
+
+  /// No description provided for @navSearch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get navSearch;
+
+  /// No description provided for @navGarage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garage'**
+  String get navGarage;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In fr, this message translates to:
+  /// **'Profil'**
+  String get navProfile;
+
+  /// No description provided for @garageEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton garage est vide'**
+  String get garageEmptyTitle;
+
+  /// No description provided for @garageEmptyText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoute ta moto pour suivre son entretien, son kilométrage et son score.'**
+  String get garageEmptyText;
+
+  /// No description provided for @scoreLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rev\'Ready\nScore'**
+  String get scoreLabel;
+
+  /// No description provided for @scoreMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore calculé'**
+  String get scoreMissing;
+
+  /// No description provided for @toDoLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entretiens\nà réaliser'**
+  String get toDoLabel;
+
+  /// No description provided for @upcomingLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entretiens\nà prévoir'**
+  String get upcomingLabel;
+
+  /// No description provided for @yearValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Année {year}'**
+  String yearValue(String year);
+
+  /// No description provided for @finderTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouve la moto faite pour toi'**
+  String get finderTitle;
+
+  /// No description provided for @finderText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Parcours le catalogue et ajoute ta moto à ton garage.'**
+  String get finderText;
+
+  /// No description provided for @finderButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le catalogue'**
+  String get finderButton;
+
+  /// No description provided for @updatedLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mise à jour le'**
+  String get updatedLabel;
+
+  /// No description provided for @monthCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} mois'**
+  String monthCount(int count);
+
+  /// No description provided for @seeDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la fiche'**
+  String get seeDetails;
+
+  /// No description provided for @anotherBikeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une autre moto ?'**
+  String get anotherBikeTitle;
+
+  /// No description provided for @anotherBikeText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garde toutes tes motos au même endroit.'**
+  String get anotherBikeText;
+
+  /// No description provided for @addAnotherBike.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une moto'**
+  String get addAnotherBike;
+
+  /// No description provided for @findBikeButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouver une moto à acheter'**
+  String get findBikeButton;
+
+  /// No description provided for @noBikeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de moto ?'**
+  String get noBikeTitle;
+
+  /// No description provided for @noBikeText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trouve celle à acheter'**
+  String get noBikeText;
+
+  /// No description provided for @optionsLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Options'**
+  String get optionsLabel;
+
+  /// No description provided for @deleteBike.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer la moto'**
+  String get deleteBike;
+
+  /// No description provided for @deleteBikeQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette moto ?'**
+  String get deleteBikeQuestion;
+
+  /// No description provided for @deleteBikeText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle disparaîtra de ton garage.'**
+  String get deleteBikeText;
+
+  /// No description provided for @deleteLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get deleteLabel;
+
+  /// No description provided for @deleteBikeError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de supprimer la moto.'**
+  String get deleteBikeError;
+
+  /// No description provided for @cancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get cancel;
+
+  /// No description provided for @backLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour'**
+  String get backLabel;
+
+  /// No description provided for @maintenanceLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entretiens'**
+  String get maintenanceLabel;
+
+  /// No description provided for @maintenanceEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun entretien enregistré'**
+  String get maintenanceEmpty;
 }
 
 class _AppLocalizationsDelegate

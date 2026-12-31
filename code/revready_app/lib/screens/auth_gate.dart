@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:revready_app/screens/garage_screen.dart';
+import 'package:revready_app/screens/main_screen.dart';
 import 'package:revready_app/screens/login_screen.dart';
 import 'package:revready_app/services/auth_service.dart';
 
@@ -33,7 +33,7 @@ class _AuthGateState extends State<AuthGate> {
         if (snapshot.data == null) {
           return const LoginScreen();
         }
-        return const GarageScreen();
+        return const MainScreen();
       },
     );
   }

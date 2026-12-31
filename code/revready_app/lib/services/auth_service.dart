@@ -4,7 +4,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
-  Stream<User?> get userChanges => _auth.authStateChanges();
+  Stream<User?> get userChanges => _auth.userChanges();
 
   Future<void> signIn(String email, String password) async {
     await _auth.signInWithEmailAndPassword(email: email, password: password);
@@ -15,7 +15,6 @@ class AuthService {
       email: email,
       password: password,
     );
-
     await result.user?.updateDisplayName(nickname);
   }
 

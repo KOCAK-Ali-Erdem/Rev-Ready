@@ -17,8 +17,15 @@ class GarageService {
       model: bike.model,
       year: year,
       mileageKm: mileageKm,
+      mileageUpdatedAt: DateTime.now(),
     );
 
     await FirestoreODM(appSchema).usersBikes(userId).create(userBike);
+  }
+
+  Future<void> deleteBike(UserBike userBike) async {
+    final userId = FirebaseAuth.instance.currentUser!.uid;
+
+    await FirestoreODM(appSchema).usersBikes(userId)(userBike.id).delete();
   }
 }

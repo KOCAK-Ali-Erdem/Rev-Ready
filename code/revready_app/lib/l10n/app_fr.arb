@@ -24,12 +24,57 @@
   "mileageInvalid": "Entre un kilométrage valide.",
   "addBikeError": "Impossible d'ajouter la moto.",
   "garageTitle": "Mon garage",
-  "garageEmpty": "Ton garage est vide. Ajoute ta première moto !",
   "garageError": "Impossible de charger ton garage.",
   "loginSubtitle": "Suis ta moto, trouve la prochaine.",
   "registerTitle": "Crée ton compte",
   "orLabel": "ou",
   "goToRegister": "Pas encore de compte ? Créer un compte",
   "goToLogin": "Déjà un compte ? Se connecter",
-  "registerError": "Impossible de créer le compte. Cette adresse est peut-être déjà utilisée."
+  "registerError": "Impossible de créer le compte. Cette adresse est peut-être déjà utilisée.",
+  "navSearch": "Rechercher",
+  "navGarage": "Garage",
+  "navProfile": "Profil",
+  "garageEmptyTitle": "Ton garage est vide",
+  "garageEmptyText": "Ajoute ta moto pour suivre son entretien, son kilométrage et son score.",
+  "scoreLabel": "Rev'Ready\nScore",
+  "scoreMissing": "Pas encore calculé",
+  "toDoLabel": "Entretiens\nà réaliser",
+  "upcomingLabel": "Entretiens\nà prévoir",
+  "yearValue": "Année {year}",
+  "finderTitle": "Trouve la moto faite pour toi",
+  "finderText": "Parcours le catalogue et ajoute ta moto à ton garage.",
+  "finderButton": "Voir le catalogue",
+  "updatedLabel": "Mise à jour le",
+  "monthCount": "{count} mois",
+  "seeDetails": "Voir la fiche",
+  "anotherBikeTitle": "Une autre moto ?",
+  "anotherBikeText": "Garde toutes tes motos au même endroit.",
+  "addAnotherBike": "Ajouter une moto",
+  "findBikeButton": "Trouver une moto à acheter",
+  "noBikeTitle": "Pas encore de moto ?",
+  "noBikeText": "Trouve celle à acheter",
+  "optionsLabel": "Options",
+  "deleteBike": "Supprimer la moto",
+  "deleteBikeQuestion": "Supprimer cette moto ?",
+  "deleteBikeText": "Elle disparaîtra de ton garage.",
+  "deleteLabel": "Supprimer",
+  "deleteBikeError": "Impossible de supprimer la moto.",
+  "cancel": "Annuler",
+  "backLabel": "Retour",
+  "maintenanceLabel": "Entretiens",
+  "maintenanceEmpty": "Aucun entretien enregistré",
+  "@yearValue": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "@monthCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

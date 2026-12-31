@@ -82,9 +82,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get garageTitle => 'My garage';
 
   @override
-  String get garageEmpty => 'Your garage is empty. Add your first bike!';
-
-  @override
   String get garageError => 'Couldn\'t load your garage.';
 
   @override
@@ -105,4 +102,112 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get registerError =>
       'Couldn\'t create the account. This address may already be in use.';
+
+  @override
+  String get navSearch => 'Search';
+
+  @override
+  String get navGarage => 'Garage';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get garageEmptyTitle => 'Your garage is empty';
+
+  @override
+  String get garageEmptyText =>
+      'Add your bike to track its maintenance, mileage and score.';
+
+  @override
+  String get scoreLabel => 'Rev\'Ready\nScore';
+
+  @override
+  String get scoreMissing => 'Not calculated yet';
+
+  @override
+  String get toDoLabel => 'Services\nto do';
+
+  @override
+  String get upcomingLabel => 'Upcoming\nservices';
+
+  @override
+  String yearValue(String year) {
+    return 'Year $year';
+  }
+
+  @override
+  String get finderTitle => 'Find the right bike for you';
+
+  @override
+  String get finderText =>
+      'Browse the catalog and add your bike to your garage.';
+
+  @override
+  String get finderButton => 'See the catalog';
+
+  @override
+  String get updatedLabel => 'Updated on';
+
+  @override
+  String monthCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get seeDetails => 'See details';
+
+  @override
+  String get anotherBikeTitle => 'Another bike?';
+
+  @override
+  String get anotherBikeText => 'Keep all your bikes in one place.';
+
+  @override
+  String get addAnotherBike => 'Add a bike';
+
+  @override
+  String get findBikeButton => 'Find a bike to buy';
+
+  @override
+  String get noBikeTitle => 'No bike yet?';
+
+  @override
+  String get noBikeText => 'Find the one to buy';
+
+  @override
+  String get optionsLabel => 'Options';
+
+  @override
+  String get deleteBike => 'Delete the bike';
+
+  @override
+  String get deleteBikeQuestion => 'Delete this bike?';
+
+  @override
+  String get deleteBikeText => 'It will be removed from your garage.';
+
+  @override
+  String get deleteLabel => 'Delete';
+
+  @override
+  String get deleteBikeError => 'Couldn\'t delete the bike.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get backLabel => 'Back';
+
+  @override
+  String get maintenanceLabel => 'Maintenance';
+
+  @override
+  String get maintenanceEmpty => 'No service recorded';
 }

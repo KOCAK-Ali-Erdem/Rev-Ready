@@ -2,15 +2,20 @@ import 'package:dto/dto.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
 import 'package:revready_app/screens/catalog_screen.dart';
-import 'package:revready_app/services/auth_service.dart';
 import 'package:revready_app/services/garage_service.dart';
 import 'package:revready_app/styles/colors.dart';
 import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
-import 'package:revready_app/widgets/user_bike_card.dart';
+import 'package:revready_app/widgets/another_bike.dart';
+import 'package:revready_app/widgets/bike_overview.dart';
+import 'package:revready_app/widgets/empty_garage.dart';
+import 'package:revready_app/widgets/logo_header.dart';
+import 'package:revready_app/widgets/page_dots.dart';
 
 class GarageScreen extends StatefulWidget {
-  const GarageScreen({super.key});
+  const GarageScreen({super.key, required this.onFindBike});
+
+  final VoidCallback onFindBike;
 
   @override
   State<GarageScreen> createState() => _GarageScreenState();
@@ -18,6 +23,7 @@ class GarageScreen extends StatefulWidget {
 
 class _GarageScreenState extends State<GarageScreen> {
   late final Stream<List<UserBike>> _userBikesStream;
+  int _currentPage = 0;
 
   @override
   void initState() {
@@ -25,66 +31,66 @@ class _GarageScreenState extends State<GarageScreen> {
     _userBikesStream = GarageService().myBikes;
   }
 
+  void _openCatalog() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(builder: (context) => const CatalogScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      backgroundColor: kBackground,
-      appBar: AppBar(
-        title: Text(texts.garageTitle),
-        backgroundColor: kBackground,
-        foregroundColor: kText,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: texts.logout,
-            onPressed: () => AuthService().signOut(),
-          ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: kPrimary,
-        foregroundColor: kText,
-        tooltip: texts.addBikeTitle,
-        onPressed: () => Navigator.push(
-          context,
-          MaterialPageRoute<void>(
-            builder: (context) => const CatalogScreen(),
-          ),
-        ),
-        child: const Icon(Icons.add),
-      ),
-      body: SafeArea(
-        child: StreamBuilder<List<UserBike>>(
-          stream: _userBikesStream,
-          builder: (context, snapshot) {
-            if (snapshot.hasError) {
-              return Center(
-                child: Text(texts.garageError, style: kCardSubtitle),
-              );
-            }
-            if (!snapshot.hasData) {
-              return const Center(child: CircularProgressIndicator());
-            }
+    return StreamBuilder<List<UserBike>>(
+      stream: _userBikesStream,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return Center(child: Text(texts.garageError, style: kCardSubtitle));
+        }
+        if (!snapshot.hasData) {
+          return const Center(child: CircularProgressIndicator());
+        }
 
-            final userBikes = snapshot.data!;
-            if (userBikes.isEmpty) {
-              return Center(
-                child: Text(texts.garageEmpty, style: kCardSubtitle),
-              );
-            }
+        final userBikes = snapshot.data!;
+        if (userBikes.isEmpty) {
+          return EmptyGarage(
+            onAddBike: _openCatalog,
+            onFindBike: widget.onFindBike,
+          );
+        }
 
-            return ListView.builder(
-              padding: const EdgeInsets.all(kPaddingM),
-              itemCount: userBikes.length,
-              itemBuilder: (context, index) {
-                return UserBikeCard(userBike: userBikes[index]);
-              },
-            );
-          },
-        ),
-      ),
+        return Column(
+          children: [
+            LogoHeader(
+              children: [
+                PageDots(count: userBikes.length + 1, current: _currentPage),
+                IconButton(
+                  icon: const Icon(Icons.add, color: kText, size: kIconSize),
+                  tooltip: texts.addBikeTitle,
+                  onPressed: _openCatalog,
+                ),
+              ],
+            ),
+            Expanded(
+              // Swipe between bikes
+              child: PageView.builder(
+                itemCount: userBikes.length + 1,
+                onPageChanged: (page) => setState(() => _currentPage = page),
+                itemBuilder: (context, index) {
+                  if (index == userBikes.length) {
+                    return AnotherBike(
+                      onAddBike: _openCatalog,
+                      onFindBike: widget.onFindBike,
+                    );
+                  }
+                  return BikeOverview(userBike: userBikes[index]);
+                },
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

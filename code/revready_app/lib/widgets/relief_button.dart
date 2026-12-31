@@ -12,6 +12,7 @@ class ReliefButton extends StatelessWidget {
     this.isPrimary = true,
     this.hasArrow = false,
     this.imagePath,
+    this.radius = kCardRadius,
   });
 
   final String label;
@@ -19,6 +20,7 @@ class ReliefButton extends StatelessWidget {
   final bool isPrimary;
   final bool hasArrow;
   final String? imagePath;
+  final double radius;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +29,7 @@ class ReliefButton extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: kReliefHeight),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(kCardRadius),
+        borderRadius: BorderRadius.circular(radius),
         boxShadow: [
           BoxShadow(
             color: isRed ? kPrimaryDark : kCardBorder,
@@ -44,7 +46,7 @@ class ReliefButton extends StatelessWidget {
           minimumSize: const Size.fromHeight(kButtonHeight),
           textStyle: kButtonText,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(kCardRadius),
+            borderRadius: BorderRadius.circular(radius),
             side: isPrimary
                 ? BorderSide.none
                 : const BorderSide(color: kCardBorder, width: kCardBorderWidth),
