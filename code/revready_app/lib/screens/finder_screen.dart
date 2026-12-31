@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
-import 'package:revready_app/screens/catalog_screen.dart';
+import 'package:revready_app/screens/add_bike_screen.dart';
 import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
 import 'package:revready_app/widgets/logo_header.dart';
@@ -51,7 +51,7 @@ class FinderScreen extends StatelessWidget {
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute<void>(
-                builder: (context) => const CatalogScreen(),
+                builder: (context) => const AddBikeScreen(),
               ),
             ),
           ),

@@ -27,21 +27,3 @@ String? validatePassword(String? value, AppLocalizations texts) {
   }
   return null;
 }
-
-const int kMinBikeYear = 1950;
-
-String? validateYear(String? value, AppLocalizations texts) {
-  final year = int.tryParse(value ?? '');
-  if (year == null || year < kMinBikeYear || year > DateTime.now().year) {
-    return texts.yearInvalid;
-  }
-  return null;
-}
-
-String? validateMileage(String? value, AppLocalizations texts) {
-  final mileage = int.tryParse(value ?? '');
-  if (mileage == null || mileage < 0) {
-    return texts.mileageInvalid;
-  }
-  return null;
-}

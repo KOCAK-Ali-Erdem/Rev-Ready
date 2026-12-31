@@ -1,7 +1,7 @@
 import 'package:dto/dto.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
-import 'package:revready_app/screens/catalog_screen.dart';
+import 'package:revready_app/screens/add_bike_screen.dart';
 import 'package:revready_app/services/garage_service.dart';
 import 'package:revready_app/styles/colors.dart';
 import 'package:revready_app/styles/sizes.dart';
@@ -31,10 +31,10 @@ class _GarageScreenState extends State<GarageScreen> {
     _userBikesStream = GarageService().myBikes;
   }
 
-  void _openCatalog() {
+  void _openAddBike() {
     Navigator.push(
       context,
-      MaterialPageRoute<void>(builder: (context) => const CatalogScreen()),
+      MaterialPageRoute<void>(builder: (context) => const AddBikeScreen()),
     );
   }
 
@@ -55,7 +55,7 @@ class _GarageScreenState extends State<GarageScreen> {
         final userBikes = snapshot.data!;
         if (userBikes.isEmpty) {
           return EmptyGarage(
-            onAddBike: _openCatalog,
+            onAddBike: _openAddBike,
             onFindBike: widget.onFindBike,
           );
         }
@@ -68,7 +68,7 @@ class _GarageScreenState extends State<GarageScreen> {
                 IconButton(
                   icon: const Icon(Icons.add, color: kText, size: kIconSize),
                   tooltip: texts.addBikeTitle,
-                  onPressed: _openCatalog,
+                  onPressed: _openAddBike,
                 ),
               ],
             ),
@@ -80,7 +80,7 @@ class _GarageScreenState extends State<GarageScreen> {
                 itemBuilder: (context, index) {
                   if (index == userBikes.length) {
                     return AnotherBike(
-                      onAddBike: _openCatalog,
+                      onAddBike: _openAddBike,
                       onFindBike: widget.onFindBike,
                     );
                   }

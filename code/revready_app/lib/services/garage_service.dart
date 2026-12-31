@@ -2,6 +2,8 @@ import 'package:dto/dto.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class GarageService {
+  Stream<List<Bike>> get catalog => FirestoreODM(appSchema).bikes.stream;
+
   Stream<List<UserBike>> get myBikes {
     final userId = FirebaseAuth.instance.currentUser!.uid;
     return FirestoreODM(appSchema).usersBikes(userId).stream;

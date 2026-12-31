@@ -10,15 +10,6 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
-  String get myBikeTitle => 'Ma moto';
-
-  @override
-  String get catalogTitle => 'Catalogue';
-
-  @override
-  String get catalogEmpty => 'Aucune moto pour le moment.';
-
-  @override
   String get catalogError => 'Impossible de charger les motos.';
 
   @override
@@ -61,25 +52,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get addBikeTitle => 'Ajouter ma moto';
 
   @override
-  String get yearLabel => 'Année';
-
-  @override
   String get mileageLabel => 'Kilométrage';
 
   @override
   String get addBikeButton => 'Ajouter au garage';
 
   @override
-  String get yearInvalid => 'Entre une année valide.';
-
-  @override
-  String get mileageInvalid => 'Entre un kilométrage valide.';
-
-  @override
   String get addBikeError => 'Impossible d\'ajouter la moto.';
-
-  @override
-  String get garageTitle => 'Mon garage';
 
   @override
   String get garageError => 'Impossible de charger ton garage.';
@@ -204,4 +183,37 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get maintenanceEmpty => 'Aucun entretien enregistré';
+
+  @override
+  String get bikeStepTitle => 'Quelle est ta moto ?';
+
+  @override
+  String get bikeStepText => 'Tape la marque ou le modèle.';
+
+  @override
+  String get searchHint => 'Marque ou modèle';
+
+  @override
+  String get searchEmpty => 'Aucune moto ne correspond.';
+
+  @override
+  String get yearStepTitle => 'Elle date de quand ?';
+
+  @override
+  String get yearStepText => 'L\'année est écrite sur ta carte grise.';
+
+  @override
+  String get mileageStepTitle => 'Elle a combien de kilomètres ?';
+
+  @override
+  String get mileageStepText => 'Une estimation suffit, tu pourras corriger.';
+
+  @override
+  String get continueButton => 'Continuer';
+
+  @override
+  String get bikeAddedTitle => 'Bienvenue au garage';
+
+  @override
+  String get seeMyBike => 'Voir ma moto';
 }

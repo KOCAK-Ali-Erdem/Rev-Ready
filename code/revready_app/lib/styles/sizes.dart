@@ -30,6 +30,8 @@ const double kBigCircleSize = 112;
 const double kBigIconSize = 48;
 const double kDotSize = 6;
 const double kStatusDotSize = 8;
+const double kCheckSize = 26;
+const double kCheckIconSize = 18;
 
 // Bike page
 const double kBikeAreaRatio = 0.3; // of the screen height
@@ -44,3 +46,14 @@ const double kScoreStroke = 7;
 // Dashed border
 const double kDashLength = 12;
 const double kDashGap = 9;
+
+// Steps
+const double kProgressHeight = 12;
+const double kProgressSkew = -0.35;
+const double kYearWheelHeight = 380;
+const double kYearItemHeight = 76;
+const double kYearCardHeight = 92;
+const double kFlatWheel = 100;
+const double kKeyRatio = 0.082; // of the screen height
+const double kMileageWidth = 340;
+const int kMaxMileageDigits = 6;

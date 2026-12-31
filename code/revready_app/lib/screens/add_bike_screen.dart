@@ -1,95 +1,128 @@
 import 'package:dto/dto.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
+import 'package:revready_app/screens/bike_added_screen.dart';
 import 'package:revready_app/services/garage_service.dart';
-import 'package:revready_app/styles/colors.dart';
 import 'package:revready_app/styles/sizes.dart';
-import 'package:revready_app/styles/texts.dart';
-import 'package:revready_app/validators/validators.dart';
-import 'package:revready_app/widgets/bike_card.dart';
+import 'package:revready_app/widgets/app_screen.dart';
+import 'package:revready_app/widgets/bike_step.dart';
+import 'package:revready_app/widgets/mileage_step.dart';
+import 'package:revready_app/widgets/relief_button.dart';
+import 'package:revready_app/widgets/step_header.dart';
+import 'package:revready_app/widgets/year_step.dart';
+
+const int kAddBikeSteps = 3;
 
 class AddBikeScreen extends StatefulWidget {
-  const AddBikeScreen({super.key, required this.bike});
-
-  final Bike bike;
+  const AddBikeScreen({super.key});
 
   @override
   State<AddBikeScreen> createState() => _AddBikeScreenState();
 }
 
 class _AddBikeScreenState extends State<AddBikeScreen> {
-  final _formKey = GlobalKey<FormState>();
-  final _yearController = TextEditingController();
-  final _mileageController = TextEditingController();
+  int _step = 0;
+  Bike? _bike;
+  int _year = DateTime.now().year;
+  int _mileage = 0;
+  bool _isLoading = false;
 
-  @override
-  void dispose() {
-    _yearController.dispose();
-    _mileageController.dispose();
-    super.dispose();
+  void _goBack() {
+    if (_step == 0) {
+      Navigator.pop(context);
+    } else {
+      setState(() => _step--);
+    }
+  }
+
+  void _goNext() {
+    if (_step < kAddBikeSteps - 1) {
+      setState(() => _step++);
+    } else {
+      _submit();
+    }
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
+    final bike = _bike!;
 
-    final year = int.parse(_yearController.text);
-    final mileage = int.parse(_mileageController.text);
-
+    setState(() => _isLoading = true);
     try {
-      await GarageService().addBike(widget.bike, year, mileage);
+      await GarageService().addBike(bike, _year, _mileage);
       if (!mounted) return;
-      Navigator.popUntil(context, (route) => route.isFirst);
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute<void>(
+          builder: (context) => BikeAddedScreen(
+            name: '${bike.brand} ${bike.model}',
+            year: _year,
+            mileageKm: _mileage,
+          ),
+        ),
+      );
     } on Exception {
       if (!mounted) return;
       final texts = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(texts.addBikeError)));
+      setState(() => _isLoading = false);
     }
+  }
+
+  Widget _buildStep() {
+    if (_step == 0) {
+      return BikeStep(
+        selectedBike: _bike,
+        onSelected: (bike) => setState(() => _bike = bike),
+      );
+    }
+    if (_step == 1) {
+      return YearStep(
+        year: _year,
+        onChanged: (year) => setState(() => _year = year),
+      );
+    }
+    return MileageStep(
+      mileage: _mileage,
+      onChanged: (mileage) => setState(() => _mileage = mileage),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context)!;
+    final isLastStep = _step == kAddBikeSteps - 1;
+    final isKeyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final canContinue = _bike != null && !_isLoading;
 
-    return Scaffold(
-      backgroundColor: kBackground,
-      appBar: AppBar(
-        title: Text(texts.addBikeTitle),
-        backgroundColor: kBackground,
-        foregroundColor: kText,
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(kPaddingM),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                BikeCard(bike: widget.bike),
-                TextFormField(
-                  controller: _yearController,
-                  style: kFieldText,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(labelText: texts.yearLabel),
-                  validator: (value) => validateYear(value, texts),
-                ),
-                const SizedBox(height: kPaddingM),
-                TextFormField(
-                  controller: _mileageController,
-                  style: kFieldText,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(labelText: texts.mileageLabel),
-                  validator: (value) => validateMileage(value, texts),
-                ),
-                const SizedBox(height: kPaddingM),
-                FilledButton(
-                  onPressed: _submit,
-                  child: Text(texts.addBikeButton),
-                ),
-              ],
+    // The phone's back button also goes to the previous step
+    return PopScope(
+      canPop: _step == 0,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) _goBack();
+      },
+      child: AppScreen(
+        child: Column(
+          children: [
+            StepHeader(step: _step, stepCount: kAddBikeSteps, onBack: _goBack),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: kPaddingL),
+                child: _buildStep(),
+              ),
             ),
-          ),
+            if (!isKeyboardOpen)
+              Padding(
+                padding: const EdgeInsets.all(kPaddingL),
+                child: ReliefButton(
+                  label: isLastStep
+                      ? texts.addBikeButton
+                      : texts.continueButton,
+                  hasArrow: !isLastStep,
+                  onPressed: canContinue ? _goNext : null,
+                ),
+              ),
+          ],
         ),
       ),
     );

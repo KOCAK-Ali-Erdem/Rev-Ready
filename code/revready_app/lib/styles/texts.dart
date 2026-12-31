@@ -44,3 +44,22 @@ const TextStyle kTileHint = TextStyle(color: kTextLight, fontSize: 14);
 const TextStyle kSmallHint = TextStyle(color: kTextLight, fontSize: 11);
 
 const TextStyle kTileUnit = TextStyle(color: kText, fontSize: 16);
+
+// Add bike steps
+const TextStyle kYearSelected = TextStyle(color: kText, fontSize: 50);
+
+const TextStyle kYearNear = TextStyle(color: kTextLight, fontSize: 36);
+
+const TextStyle kYearFar = TextStyle(
+  color: kNavBarSelected,
+  fontSize: 24,
+  fontWeight: FontWeight.bold,
+);
+
+const TextStyle kHugeNumber = TextStyle(color: kText, fontSize: 84);
+
+const TextStyle kHugeUnit = TextStyle(
+  color: kTextLight,
+  fontSize: 24,
+  fontWeight: FontWeight.bold,
+);

@@ -9,28 +9,37 @@ class AppCard extends StatelessWidget {
     this.onTap,
     this.height,
     this.radius = kCardRadius,
+    this.isSelected = false,
+    this.padding = const EdgeInsets.all(kPaddingM),
   });
 
   final Widget child;
   final VoidCallback? onTap;
   final double? height;
   final double radius;
+  final bool isSelected;
+  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) {
+    final borderColor = isSelected ? kSelectedBorder : kCardBorder;
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
         height: height,
         margin: const EdgeInsets.only(bottom: kReliefHeight),
-        padding: const EdgeInsets.all(kPaddingM),
+        padding: padding,
         decoration: BoxDecoration(
-          color: kCard,
+          color: isSelected ? kSelected : kCard,
           borderRadius: BorderRadius.circular(radius),
-          border: Border.all(color: kCardBorder, width: kCardBorderWidth),
+          border: Border.all(color: borderColor, width: kCardBorderWidth),
           // 3D effect
-          boxShadow: const [
-            BoxShadow(color: kCardBorder, offset: Offset(0, kReliefHeight)),
+          boxShadow: [
+            BoxShadow(
+              color: borderColor,
+              offset: const Offset(0, kReliefHeight),
+            ),
           ],
         ),
         child: child,

@@ -95,24 +95,6 @@ abstract class AppLocalizations {
     Locale('fr'),
   ];
 
-  /// No description provided for @myBikeTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ma moto'**
-  String get myBikeTitle;
-
-  /// No description provided for @catalogTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Catalogue'**
-  String get catalogTitle;
-
-  /// No description provided for @catalogEmpty.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucune moto pour le moment.'**
-  String get catalogEmpty;
-
   /// No description provided for @catalogError.
   ///
   /// In fr, this message translates to:
@@ -197,12 +179,6 @@ abstract class AppLocalizations {
   /// **'Ajouter ma moto'**
   String get addBikeTitle;
 
-  /// No description provided for @yearLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Année'**
-  String get yearLabel;
-
   /// No description provided for @mileageLabel.
   ///
   /// In fr, this message translates to:
@@ -215,29 +191,11 @@ abstract class AppLocalizations {
   /// **'Ajouter au garage'**
   String get addBikeButton;
 
-  /// No description provided for @yearInvalid.
-  ///
-  /// In fr, this message translates to:
-  /// **'Entre une année valide.'**
-  String get yearInvalid;
-
-  /// No description provided for @mileageInvalid.
-  ///
-  /// In fr, this message translates to:
-  /// **'Entre un kilométrage valide.'**
-  String get mileageInvalid;
-
   /// No description provided for @addBikeError.
   ///
   /// In fr, this message translates to:
   /// **'Impossible d\'ajouter la moto.'**
   String get addBikeError;
-
-  /// No description provided for @garageTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mon garage'**
-  String get garageTitle;
 
   /// No description provided for @garageError.
   ///
@@ -472,6 +430,72 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucun entretien enregistré'**
   String get maintenanceEmpty;
+
+  /// No description provided for @bikeStepTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelle est ta moto ?'**
+  String get bikeStepTitle;
+
+  /// No description provided for @bikeStepText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tape la marque ou le modèle.'**
+  String get bikeStepText;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Marque ou modèle'**
+  String get searchHint;
+
+  /// No description provided for @searchEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune moto ne correspond.'**
+  String get searchEmpty;
+
+  /// No description provided for @yearStepTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle date de quand ?'**
+  String get yearStepTitle;
+
+  /// No description provided for @yearStepText.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'année est écrite sur ta carte grise.'**
+  String get yearStepText;
+
+  /// No description provided for @mileageStepTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle a combien de kilomètres ?'**
+  String get mileageStepTitle;
+
+  /// No description provided for @mileageStepText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une estimation suffit, tu pourras corriger.'**
+  String get mileageStepText;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer'**
+  String get continueButton;
+
+  /// No description provided for @bikeAddedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue au garage'**
+  String get bikeAddedTitle;
+
+  /// No description provided for @seeMyBike.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir ma moto'**
+  String get seeMyBike;
 }
 
 class _AppLocalizationsDelegate

@@ -10,15 +10,6 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get myBikeTitle => 'My bike';
-
-  @override
-  String get catalogTitle => 'Catalog';
-
-  @override
-  String get catalogEmpty => 'No bikes yet.';
-
-  @override
   String get catalogError => 'Couldn\'t load the bikes.';
 
   @override
@@ -61,25 +52,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addBikeTitle => 'Add my bike';
 
   @override
-  String get yearLabel => 'Year';
-
-  @override
   String get mileageLabel => 'Mileage (km)';
 
   @override
   String get addBikeButton => 'Add to garage';
 
   @override
-  String get yearInvalid => 'Enter a valid year.';
-
-  @override
-  String get mileageInvalid => 'Enter a valid mileage.';
-
-  @override
   String get addBikeError => 'Couldn\'t add the bike.';
-
-  @override
-  String get garageTitle => 'My garage';
 
   @override
   String get garageError => 'Couldn\'t load your garage.';
@@ -210,4 +189,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get maintenanceEmpty => 'No service recorded';
+
+  @override
+  String get bikeStepTitle => 'Which bike do you have?';
+
+  @override
+  String get bikeStepText => 'Type the brand or the model.';
+
+  @override
+  String get searchHint => 'Brand or model';
+
+  @override
+  String get searchEmpty => 'No bike matches.';
+
+  @override
+  String get yearStepTitle => 'What year is your bike from?';
+
+  @override
+  String get yearStepText => 'The year is on your registration document.';
+
+  @override
+  String get mileageStepTitle => 'What is its mileage?';
+
+  @override
+  String get mileageStepText =>
+      'An estimate is fine, you can correct it later.';
+
+  @override
+  String get continueButton => 'Continue';
+
+  @override
+  String get bikeAddedTitle => 'Welcome to the garage';
+
+  @override
+  String get seeMyBike => 'See my bike';
 }
