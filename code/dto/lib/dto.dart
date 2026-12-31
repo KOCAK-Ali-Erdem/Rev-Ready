@@ -1,5 +1,4 @@
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+export 'package:firestore_odm/firestore_odm.dart';
+
+export 'models/bike.dart';
+export 'schema.dart';
