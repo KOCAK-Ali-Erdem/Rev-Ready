@@ -1,0 +1,19 @@
+import 'package:revready_app/l10n/app_localizations.dart';
+
+const int kMinPasswordLength = 8;
+
+String? validateEmail(String? value, AppLocalizations texts) {
+  final email = value?.trim() ?? '';
+  if (!email.contains('@') || !email.contains('.')) {
+    return texts.emailInvalid;
+  }
+  return null;
+}
+
+String? validatePassword(String? value, AppLocalizations texts) {
+  final password = value ?? '';
+  if(password.length < kMinPasswordLength) {
+    return texts.passwordTooShort;
+  }
+  return null;
+}

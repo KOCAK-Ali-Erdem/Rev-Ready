@@ -118,6 +118,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Impossible de charger les motos.'**
   String get catalogError;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connecte-toi pour retrouver ton garage'**
+  String get loginTitle;
+
+  /// No description provided for @loginGoogle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Google'**
+  String get loginGoogle;
+
+  /// No description provided for @loginError.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion n\'a pas abouti.'**
+  String get loginError;
+
+  /// No description provided for @logout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se déconnecter'**
+  String get logout;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail'**
+  String get emailLabel;
+
+  /// No description provided for @passwordLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mot de passe'**
+  String get passwordLabel;
+
+  /// No description provided for @signInButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get signInButton;
+
+  /// No description provided for @registerButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get registerButton;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre une adresse e-mail valide.'**
+  String get emailInvalid;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il faut au moins 8 caractères.'**
+  String get passwordTooShort;
 }
 
 class _AppLocalizationsDelegate

@@ -2,6 +2,16 @@
   "@@locale": "en",
   "myBikeTitle": "My bike",
   "catalogTitle": "Catalog",
-  "catalogEmpty": "No bikes for the moment",
-  "catalogError": "Unable to load bikes"
+  "catalogEmpty": "No bikes yet.",
+  "catalogError": "Couldn't load the bikes.",
+  "loginTitle": "Sign in to access your garage",
+  "loginGoogle": "Continue with Google",
+  "loginError": "Sign-in failed. Please try again.",
+  "logout": "Sign out",
+  "emailLabel": "Email address",
+  "passwordLabel": "Password",
+  "signInButton": "Sign in",
+  "registerButton": "Create an account",
+  "emailInvalid": "Enter a valid email address.",
+  "passwordTooShort": "Use at least 8 characters."
 }

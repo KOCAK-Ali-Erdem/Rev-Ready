@@ -3,5 +3,15 @@
   "myBikeTitle": "Ma moto",
   "catalogTitle": "Catalogue",
   "catalogEmpty": "Aucune moto pour le moment.",
-  "catalogError": "Impossible de charger les motos."
+  "catalogError": "Impossible de charger les motos.",
+  "loginTitle": "Connecte-toi pour retrouver ton garage",
+  "loginGoogle": "Continuer avec Google",
+  "loginError": "La connexion n'a pas abouti.",
+  "logout": "Se déconnecter",
+  "emailLabel": "Adresse e-mail",
+  "passwordLabel": "Mot de passe",
+  "signInButton": "Se connecter",
+  "registerButton": "Créer un compte",
+  "emailInvalid": "Entre une adresse e-mail valide.",
+  "passwordTooShort": "Il faut au moins 8 caractères."
 }

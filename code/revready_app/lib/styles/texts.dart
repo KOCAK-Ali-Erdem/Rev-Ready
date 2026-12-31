@@ -9,3 +9,5 @@ const TextStyle kCardTitle = TextStyle(
 );
 
 const TextStyle kCardSubtitle = TextStyle(color: kTextLight, fontSize: 14);
+
+const TextStyle kFieldText = TextStyle(color: kText, fontSize: 16);

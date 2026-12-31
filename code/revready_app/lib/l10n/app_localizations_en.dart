@@ -16,8 +16,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogTitle => 'Catalog';
 
   @override
-  String get catalogEmpty => 'No bikes for the moment';
+  String get catalogEmpty => 'No bikes yet.';
 
   @override
-  String get catalogError => 'Unable to load bikes';
+  String get catalogError => 'Couldn\'t load the bikes.';
+
+  @override
+  String get loginTitle => 'Sign in to access your garage';
+
+  @override
+  String get loginGoogle => 'Continue with Google';
+
+  @override
+  String get loginError => 'Sign-in failed. Please try again.';
+
+  @override
+  String get logout => 'Sign out';
+
+  @override
+  String get emailLabel => 'Email address';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get signInButton => 'Sign in';
+
+  @override
+  String get registerButton => 'Create an account';
+
+  @override
+  String get emailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get passwordTooShort => 'Use at least 8 characters.';
 }

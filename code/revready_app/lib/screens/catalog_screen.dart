@@ -5,6 +5,7 @@ import 'package:revready_app/styles/colors.dart';
 import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
 import 'package:revready_app/widgets/bike_card.dart';
+import 'package:revready_app/services/auth_service.dart';
 
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({super.key});
@@ -32,13 +33,22 @@ class _CatalogScreenState extends State<CatalogScreen> {
         title: Text(texts.catalogTitle),
         backgroundColor: kBackground,
         foregroundColor: kText,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: texts.logout,
+            onPressed: () => AuthService().signOut(),
+          ),
+        ],
       ),
       body: SafeArea(
         child: StreamBuilder<List<Bike>>(
           stream: _bikesStream,
           builder: (context, snapshot) {
             if (snapshot.hasError) {
-              return Center(child: Text(texts.catalogError, style: kCardSubtitle));
+              return Center(
+                child: Text(texts.catalogError, style: kCardSubtitle),
+              );
             }
             if (!snapshot.hasData) {
               return const Center(child: CircularProgressIndicator());
@@ -46,7 +56,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
 
             final bikes = snapshot.data!;
             if (bikes.isEmpty) {
-              return Center(child: Text(texts.catalogEmpty, style: kCardSubtitle));
+              return Center(
+                child: Text(texts.catalogEmpty, style: kCardSubtitle),
+              );
             }
 
             return ListView.builder(

@@ -2,7 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
-import 'package:revready_app/screens/catalog_screen.dart';
+import 'package:revready_app/screens/auth_gate.dart';
 
 import 'firebase_options.dart';
 
@@ -21,7 +21,7 @@ class MainApp extends StatelessWidget {
     return const MaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: CatalogScreen(),
+      home: AuthGate(),
     );
   }
 }
