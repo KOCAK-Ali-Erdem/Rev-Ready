@@ -38,7 +38,7 @@ class _AddBikeScreenState extends State<AddBikeScreen> {
     try {
       await GarageService().addBike(widget.bike, year, mileage);
       if (!mounted) return;
-      Navigator.pop(context);
+      Navigator.popUntil(context, (route) => route.isFirst);
     } on Exception {
       if (!mounted) return;
       final texts = AppLocalizations.of(context)!;

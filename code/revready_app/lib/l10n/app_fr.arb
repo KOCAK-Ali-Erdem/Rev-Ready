@@ -8,6 +8,8 @@
   "loginGoogle": "Continuer avec Google",
   "loginError": "La connexion n'a pas abouti.",
   "logout": "Se déconnecter",
+  "nicknameLabel": "Pseudo",
+  "nicknameRequired": "Choisis un pseudo.",
   "emailLabel": "Adresse e-mail",
   "passwordLabel": "Mot de passe",
   "signInButton": "Se connecter",
@@ -20,5 +22,14 @@
   "addBikeButton": "Ajouter au garage",
   "yearInvalid": "Entre une année valide.",
   "mileageInvalid": "Entre un kilométrage valide.",
-  "addBikeError": "Impossible d'ajouter la moto."
+  "addBikeError": "Impossible d'ajouter la moto.",
+  "garageTitle": "Mon garage",
+  "garageEmpty": "Ton garage est vide. Ajoute ta première moto !",
+  "garageError": "Impossible de charger ton garage.",
+  "loginSubtitle": "Suis ta moto, trouve la prochaine.",
+  "registerTitle": "Crée ton compte",
+  "orLabel": "ou",
+  "goToRegister": "Pas encore de compte ? Créer un compte",
+  "goToLogin": "Déjà un compte ? Se connecter",
+  "registerError": "Impossible de créer le compte. Cette adresse est peut-être déjà utilisée."
 }

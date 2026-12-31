@@ -143,6 +143,18 @@ abstract class AppLocalizations {
   /// **'Se déconnecter'**
   String get logout;
 
+  /// No description provided for @nicknameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pseudo'**
+  String get nicknameLabel;
+
+  /// No description provided for @nicknameRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis un pseudo.'**
+  String get nicknameRequired;
+
   /// No description provided for @emailLabel.
   ///
   /// In fr, this message translates to:
@@ -220,6 +232,60 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Impossible d\'ajouter la moto.'**
   String get addBikeError;
+
+  /// No description provided for @garageTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon garage'**
+  String get garageTitle;
+
+  /// No description provided for @garageEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton garage est vide. Ajoute ta première moto !'**
+  String get garageEmpty;
+
+  /// No description provided for @garageError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger ton garage.'**
+  String get garageError;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suis ta moto, trouve la prochaine.'**
+  String get loginSubtitle;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Crée ton compte'**
+  String get registerTitle;
+
+  /// No description provided for @orLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou'**
+  String get orLabel;
+
+  /// No description provided for @goToRegister.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de compte ? Créer un compte'**
+  String get goToRegister;
+
+  /// No description provided for @goToLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà un compte ? Se connecter'**
+  String get goToLogin;
+
+  /// No description provided for @registerError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de créer le compte. Cette adresse est peut-être déjà utilisée.'**
+  String get registerError;
 }
 
 class _AppLocalizationsDelegate

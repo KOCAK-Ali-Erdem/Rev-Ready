@@ -34,6 +34,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logout => 'Sign out';
 
   @override
+  String get nicknameLabel => 'Nickname';
+
+  @override
+  String get nicknameRequired => 'Choose a nickname.';
+
+  @override
   String get emailLabel => 'Email address';
 
   @override
@@ -71,4 +77,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addBikeError => 'Couldn\'t add the bike.';
+
+  @override
+  String get garageTitle => 'My garage';
+
+  @override
+  String get garageEmpty => 'Your garage is empty. Add your first bike!';
+
+  @override
+  String get garageError => 'Couldn\'t load your garage.';
+
+  @override
+  String get loginSubtitle => 'Look after your bike, find the next one.';
+
+  @override
+  String get registerTitle => 'Create your account';
+
+  @override
+  String get orLabel => 'or';
+
+  @override
+  String get goToRegister => 'No account yet? Create one';
+
+  @override
+  String get goToLogin => 'Already have an account? Sign in';
+
+  @override
+  String get registerError =>
+      'Couldn\'t create the account. This address may already be in use.';
 }

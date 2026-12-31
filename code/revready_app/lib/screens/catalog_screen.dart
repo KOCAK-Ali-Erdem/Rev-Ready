@@ -1,12 +1,11 @@
 import 'package:dto/dto.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
+import 'package:revready_app/screens/add_bike_screen.dart';
 import 'package:revready_app/styles/colors.dart';
 import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
 import 'package:revready_app/widgets/bike_card.dart';
-import 'package:revready_app/services/auth_service.dart';
-import 'package:revready_app/screens/add_bike_screen.dart';
 
 class CatalogScreen extends StatefulWidget {
   const CatalogScreen({super.key});
@@ -34,13 +33,6 @@ class _CatalogScreenState extends State<CatalogScreen> {
         title: Text(texts.catalogTitle),
         backgroundColor: kBackground,
         foregroundColor: kText,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            tooltip: texts.logout,
-            onPressed: () => AuthService().signOut(),
-          ),
-        ],
       ),
       body: SafeArea(
         child: StreamBuilder<List<Bike>>(

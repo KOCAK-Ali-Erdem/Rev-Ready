@@ -1,6 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:revready_app/screens/catalog_screen.dart';
+import 'package:revready_app/screens/garage_screen.dart';
 import 'package:revready_app/screens/login_screen.dart';
 import 'package:revready_app/services/auth_service.dart';
 
@@ -26,12 +26,14 @@ class _AuthGateState extends State<AuthGate> {
       stream: _authStream,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()));
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
         }
         if (snapshot.data == null) {
           return const LoginScreen();
         }
-        return const CatalogScreen();
+        return const GarageScreen();
       },
     );
   }

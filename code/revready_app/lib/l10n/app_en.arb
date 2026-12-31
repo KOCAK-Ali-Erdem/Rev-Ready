@@ -8,6 +8,8 @@
   "loginGoogle": "Continue with Google",
   "loginError": "Sign-in failed. Please try again.",
   "logout": "Sign out",
+  "nicknameLabel": "Nickname",
+  "nicknameRequired": "Choose a nickname.",
   "emailLabel": "Email address",
   "passwordLabel": "Password",
   "signInButton": "Sign in",
@@ -20,5 +22,14 @@
   "addBikeButton": "Add to garage",
   "yearInvalid": "Enter a valid year.",
   "mileageInvalid": "Enter a valid mileage.",
-  "addBikeError": "Couldn't add the bike."
+  "addBikeError": "Couldn't add the bike.",
+  "garageTitle": "My garage",
+  "garageEmpty": "Your garage is empty. Add your first bike!",
+  "garageError": "Couldn't load your garage.",
+  "loginSubtitle": "Look after your bike, find the next one.",
+  "registerTitle": "Create your account",
+  "orLabel": "or",
+  "goToRegister": "No account yet? Create one",
+  "goToLogin": "Already have an account? Sign in",
+  "registerError": "Couldn't create the account. This address may already be in use."
 }

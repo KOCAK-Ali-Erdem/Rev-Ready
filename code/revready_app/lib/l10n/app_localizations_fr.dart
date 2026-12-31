@@ -34,6 +34,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get logout => 'Se déconnecter';
 
   @override
+  String get nicknameLabel => 'Pseudo';
+
+  @override
+  String get nicknameRequired => 'Choisis un pseudo.';
+
+  @override
   String get emailLabel => 'Adresse e-mail';
 
   @override
@@ -71,4 +77,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get addBikeError => 'Impossible d\'ajouter la moto.';
+
+  @override
+  String get garageTitle => 'Mon garage';
+
+  @override
+  String get garageEmpty => 'Ton garage est vide. Ajoute ta première moto !';
+
+  @override
+  String get garageError => 'Impossible de charger ton garage.';
+
+  @override
+  String get loginSubtitle => 'Suis ta moto, trouve la prochaine.';
+
+  @override
+  String get registerTitle => 'Crée ton compte';
+
+  @override
+  String get orLabel => 'ou';
+
+  @override
+  String get goToRegister => 'Pas encore de compte ? Créer un compte';
+
+  @override
+  String get goToLogin => 'Déjà un compte ? Se connecter';
+
+  @override
+  String get registerError =>
+      'Impossible de créer le compte. Cette adresse est peut-être déjà utilisée.';
 }
