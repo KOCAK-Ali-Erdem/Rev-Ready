@@ -1,14 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-// Background Fade
+// Background
 const Color kBackground = Color(0xFF070708);
-const Color kBackgroundEnd = Color(0xFF18181B);
-
-const LinearGradient kBackgroundGradient = LinearGradient(
-  begin: Alignment.topCenter,
-  end: Alignment.bottomCenter,
-  colors: [kBackground, kBackgroundEnd],
-);
 
 // Cards
 const Color kCard = Color(0xFF1A1A1D);

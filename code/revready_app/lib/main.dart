@@ -3,6 +3,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
 import 'package:revready_app/screens/auth_gate.dart';
+import 'package:revready_app/styles/theme.dart';
 
 import 'firebase_options.dart';
 
@@ -18,10 +19,12 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      title: "Rev'Ready",
+      theme: kAppTheme,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: AuthGate(),
+      home: const AuthGate(),
     );
   }
 }
