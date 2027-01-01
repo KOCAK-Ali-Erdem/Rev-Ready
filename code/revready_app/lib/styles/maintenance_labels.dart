@@ -19,6 +19,15 @@ String maintenanceName(MaintenanceType type, AppLocalizations texts) {
   };
 }
 
+// The description replaces "Other"
+String maintenanceTitle(Maintenance maintenance, AppLocalizations texts) {
+  final description = maintenance.description;
+  if (maintenance.type == MaintenanceType.other && description != null) {
+    return description;
+  }
+  return maintenanceName(maintenance.type, texts);
+}
+
 // For the small cards of the form
 String maintenanceShortName(MaintenanceType type, AppLocalizations texts) {
   return switch (type) {

@@ -6,6 +6,7 @@ import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/widgets/empty_text.dart';
 import 'package:revready_app/widgets/history_card.dart';
 import 'package:revready_app/widgets/stat_card.dart';
+import 'package:revready_app/widgets/stat_row.dart';
 
 class DoneTab extends StatelessWidget {
   const DoneTab({
@@ -26,7 +27,7 @@ class DoneTab extends StatelessWidget {
         .toList();
 
     int spent = 0;
-    for (final maintenance in maintenances) {
+    for (final maintenance in thisYear) {
       spent += maintenance.costEur ?? 0;
     }
 
@@ -37,22 +38,15 @@ class DoneTab extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(kPaddingL),
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: StatCard(
-                value: '${formatNumber(spent, texts.localeName)} €',
-                label: texts.spentIn('$year'),
-              ),
-            ),
-            const SizedBox(width: kPaddingS),
-            Expanded(
-              child: StatCard(
-                value: '${thisYear.length}',
-                label: texts.doneIn(thisYear.length, '$year'),
-              ),
-            ),
-          ],
+        StatRow(
+          left: StatCard(
+            value: '${formatNumber(spent, texts.localeName)} €',
+            label: texts.spentIn('$year'),
+          ),
+          right: StatCard(
+            value: '${thisYear.length}',
+            label: texts.doneIn(thisYear.length, '$year'),
+          ),
         ),
         for (final maintenance in maintenances) ...[
           const SizedBox(height: kPaddingS),

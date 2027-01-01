@@ -37,6 +37,7 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
   final _formKey = GlobalKey<FormState>();
   final _mileageController = TextEditingController();
   final _costController = TextEditingController();
+  final _descriptionController = TextEditingController();
   late MaintenanceType _type;
   late DateTime _date;
   bool _isLoading = false;
@@ -50,12 +51,14 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
     _mileageController.text =
         '${maintenance?.mileageKm ?? widget.userBike.mileageKm}';
     _costController.text = '${maintenance?.costEur ?? ''}';
+    _descriptionController.text = maintenance?.description ?? '';
   }
 
   @override
   void dispose() {
     _mileageController.dispose();
     _costController.dispose();
+    _descriptionController.dispose();
     super.dispose();
   }
 
@@ -90,12 +93,14 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     final service = MaintenanceService(widget.userBike.id);
+    final description = _descriptionController.text.trim();
     final maintenance = Maintenance(
       id: widget.maintenance?.id ?? '',
       type: _type,
       date: _date,
       mileageKm: int.parse(_mileageController.text),
       costEur: int.tryParse(_costController.text),
+      description: description.isEmpty ? null : description,
     );
 
     await _run(
@@ -124,6 +129,7 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
   @override
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context)!;
+    final isOther = _type == MaintenanceType.other;
 
     return AppScreen(
       child: Column(
@@ -150,6 +156,21 @@ class _MaintenanceFormScreenState extends State<MaintenanceFormScreen> {
                     TypeGrid(
                       selected: _type,
                       onSelected: (type) => setState(() => _type = type),
+                    ),
+                    const SizedBox(height: kPaddingM),
+                    // Required only for "Other"
+                    TextFormField(
+                      controller: _descriptionController,
+                      style: kCardTitle,
+                      maxLength: kMaxDescriptionLength,
+                      decoration: InputDecoration(
+                        labelText: isOther
+                            ? texts.otherDescriptionLabel
+                            : texts.descriptionLabel,
+                        counterText: '',
+                      ),
+                      validator: (value) =>
+                          isOther ? validateDescription(value, texts) : null,
                     ),
                     const SizedBox(height: kPaddingM),
                     AppCard(

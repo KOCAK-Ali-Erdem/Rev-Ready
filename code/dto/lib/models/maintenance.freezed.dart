@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Maintenance {
 
-@DocumentIdField() String get id; MaintenanceType get type; DateTime get date; int get mileageKm; int? get costEur;
+@DocumentIdField() String get id; MaintenanceType get type; DateTime get date; int get mileageKm; int? get costEur; String? get description;
 /// Create a copy of Maintenance
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $MaintenanceCopyWith<Maintenance> get copyWith => _$MaintenanceCopyWithImpl<Main
 @override
 bool operator ==(Object other) {
   final _this = this as Maintenance;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Maintenance&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.mileageKm, _this.mileageKm) || other.mileageKm == _this.mileageKm)&&(identical(other.costEur, _this.costEur) || other.costEur == _this.costEur));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Maintenance&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.mileageKm, _this.mileageKm) || other.mileageKm == _this.mileageKm)&&(identical(other.costEur, _this.costEur) || other.costEur == _this.costEur)&&(identical(other.description, _this.description) || other.description == _this.description));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Maintenance;
-  return Object.hash(runtimeType,_this.id,_this.type,_this.date,_this.mileageKm,_this.costEur);
+  return Object.hash(runtimeType,_this.id,_this.type,_this.date,_this.mileageKm,_this.costEur,_this.description);
 }
 
 @override
 String toString() {
   final _this = this as Maintenance;
-  return 'Maintenance(id: ${_this.id}, type: ${_this.type}, date: ${_this.date}, mileageKm: ${_this.mileageKm}, costEur: ${_this.costEur})';
+  return 'Maintenance(id: ${_this.id}, type: ${_this.type}, date: ${_this.date}, mileageKm: ${_this.mileageKm}, costEur: ${_this.costEur}, description: ${_this.description})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $MaintenanceCopyWith<$Res>  {
   factory $MaintenanceCopyWith(Maintenance value, $Res Function(Maintenance) _then) = _$MaintenanceCopyWithImpl;
 @useResult
 $Res call({
-@DocumentIdField() String id, MaintenanceType type, DateTime date, int mileageKm, int? costEur
+@DocumentIdField() String id, MaintenanceType type, DateTime date, int mileageKm, int? costEur, String? description
 });
 
 
@@ -71,14 +71,15 @@ class _$MaintenanceCopyWithImpl<$Res>
 
 /// Create a copy of Maintenance
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? date = null,Object? mileageKm = null,Object? costEur = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? type = null,Object? date = null,Object? mileageKm = null,Object? costEur = freezed,Object? description = freezed,}) {
   return _then(Maintenance(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as MaintenanceType,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,mileageKm: null == mileageKm ? _self.mileageKm : mileageKm // ignore: cast_nullable_to_non_nullable
 as int,costEur: freezed == costEur ? _self.costEur : costEur // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -163,10 +164,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@DocumentIdField()  String id,  MaintenanceType type,  DateTime date,  int mileageKm,  int? costEur)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@DocumentIdField()  String id,  MaintenanceType type,  DateTime date,  int mileageKm,  int? costEur,  String? description)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Maintenance() when $default != null:
-return $default(_that.id,_that.type,_that.date,_that.mileageKm,_that.costEur);case _:
+return $default(_that.id,_that.type,_that.date,_that.mileageKm,_that.costEur,_that.description);case _:
   return orElse();
 
 }
@@ -184,10 +185,10 @@ return $default(_that.id,_that.type,_that.date,_that.mileageKm,_that.costEur);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@DocumentIdField()  String id,  MaintenanceType type,  DateTime date,  int mileageKm,  int? costEur)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@DocumentIdField()  String id,  MaintenanceType type,  DateTime date,  int mileageKm,  int? costEur,  String? description)  $default,) {final _that = this;
 switch (_that) {
 case _Maintenance():
-return $default(_that.id,_that.type,_that.date,_that.mileageKm,_that.costEur);case _:
+return $default(_that.id,_that.type,_that.date,_that.mileageKm,_that.costEur,_that.description);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +205,10 @@ return $default(_that.id,_that.type,_that.date,_that.mileageKm,_that.costEur);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@DocumentIdField()  String id,  MaintenanceType type,  DateTime date,  int mileageKm,  int? costEur)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@DocumentIdField()  String id,  MaintenanceType type,  DateTime date,  int mileageKm,  int? costEur,  String? description)?  $default,) {final _that = this;
 switch (_that) {
 case _Maintenance() when $default != null:
-return $default(_that.id,_that.type,_that.date,_that.mileageKm,_that.costEur);case _:
+return $default(_that.id,_that.type,_that.date,_that.mileageKm,_that.costEur,_that.description);case _:
   return null;
 
 }
@@ -219,7 +220,7 @@ return $default(_that.id,_that.type,_that.date,_that.mileageKm,_that.costEur);ca
 @JsonSerializable()
 
 class _Maintenance implements Maintenance {
-  const _Maintenance({@DocumentIdField() required this.id, required this.type, required this.date, required this.mileageKm, this.costEur});
+  const _Maintenance({@DocumentIdField() required this.id, required this.type, required this.date, required this.mileageKm, this.costEur, this.description});
   factory _Maintenance.fromJson(Map<String, dynamic> json) => _$MaintenanceFromJson(json);
 
 @override@DocumentIdField() final  String id;
@@ -227,6 +228,7 @@ class _Maintenance implements Maintenance {
 @override final  DateTime date;
 @override final  int mileageKm;
 @override final  int? costEur;
+@override final  String? description;
 
 /// Create a copy of Maintenance
 /// with the given fields replaced by the non-null parameter values.
@@ -241,18 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Maintenance&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.date, date) || other.date == date)&&(identical(other.mileageKm, mileageKm) || other.mileageKm == mileageKm)&&(identical(other.costEur, costEur) || other.costEur == costEur));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Maintenance&&(identical(other.id, id) || other.id == id)&&(identical(other.type, type) || other.type == type)&&(identical(other.date, date) || other.date == date)&&(identical(other.mileageKm, mileageKm) || other.mileageKm == mileageKm)&&(identical(other.costEur, costEur) || other.costEur == costEur)&&(identical(other.description, description) || other.description == description));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,type,date,mileageKm,costEur);
+    return Object.hash(runtimeType,id,type,date,mileageKm,costEur,description);
 }
 
 @override
 String toString() {
-    return 'Maintenance(id: $id, type: $type, date: $date, mileageKm: $mileageKm, costEur: $costEur)';
+    return 'Maintenance(id: $id, type: $type, date: $date, mileageKm: $mileageKm, costEur: $costEur, description: $description)';
 }
 
 
@@ -263,7 +265,7 @@ abstract mixin class _$MaintenanceCopyWith<$Res> implements $MaintenanceCopyWith
   factory _$MaintenanceCopyWith(_Maintenance value, $Res Function(_Maintenance) _then) = __$MaintenanceCopyWithImpl;
 @override @useResult
 $Res call({
-@DocumentIdField() String id, MaintenanceType type, DateTime date, int mileageKm, int? costEur
+@DocumentIdField() String id, MaintenanceType type, DateTime date, int mileageKm, int? costEur, String? description
 });
 
 
@@ -280,14 +282,15 @@ class __$MaintenanceCopyWithImpl<$Res>
 
 /// Create a copy of Maintenance
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? date = null,Object? mileageKm = null,Object? costEur = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? type = null,Object? date = null,Object? mileageKm = null,Object? costEur = freezed,Object? description = freezed,}) {
   return _then(_Maintenance(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as MaintenanceType,date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,mileageKm: null == mileageKm ? _self.mileageKm : mileageKm // ignore: cast_nullable_to_non_nullable
 as int,costEur: freezed == costEur ? _self.costEur : costEur // ignore: cast_nullable_to_non_nullable
-as int?,
+as int?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

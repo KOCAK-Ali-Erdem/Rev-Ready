@@ -4,6 +4,8 @@ const int kMinPasswordLength = 8;
 
 const int kMaxNicknameLength = 20;
 
+const int kMaxDescriptionLength = 100;
+
 String? validateNickname(String? value, AppLocalizations texts) {
   final nickname = value?.trim() ?? '';
   if (nickname.isEmpty) {
@@ -19,6 +21,14 @@ String? validateMileage(String? value, int maxKm, AppLocalizations texts) {
   }
   if (mileage > maxKm) {
     return texts.mileageTooHigh;
+  }
+  return null;
+}
+
+String? validateDescription(String? value, AppLocalizations texts) {
+  final description = value?.trim() ?? '';
+  if (description.isEmpty) {
+    return texts.descriptionRequired;
   }
   return null;
 }

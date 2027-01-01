@@ -211,5 +211,54 @@
         "type": "String"
       }
     }
-  }
+  },
+  "descriptionLabel": "Description (facultatif)",
+  "otherDescriptionLabel": "Décris ce que tu as fait",
+  "descriptionRequired": "Écris ce que tu as fait.",
+  "mileageTitle": "Kilométrage",
+  "mileageError": "Impossible de charger le kilométrage.",
+  "mileageEmpty": "Aucun relevé. Mets ton kilométrage à jour pour commencer l'historique.",
+  "updatedOn": "Mis à jour le {date}",
+  "sixMonths": "6 mois",
+  "oneYear": "1 an",
+  "allPeriod": "Tout",
+  "kmPerMonth": "Kilomètres par mois",
+  "kmPerYear": "Kilomètres par an",
+  "inYear": "en {year}",
+  "averagePerMonth": "par mois en moyenne",
+  "updateButton": "Mettre à jour",
+  "updateMileageTitle": "Ton compteur affiche combien ?",
+  "addedSinceLast": "+{km} depuis le dernier relevé",
+  "mileageTooLow": "Moins que ton dernier relevé ({km})",
+  "deleteReadingQuestion": "Supprimer ce relevé ?",
+  "deleteReadingText": "Ta moto reprendra le kilométrage précédent.",
+  "@updatedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@inYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "@addedSinceLast": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "@mileageTooLow": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "totalMileage": "Kilométrage total"
 }

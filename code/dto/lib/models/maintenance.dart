@@ -25,6 +25,7 @@ abstract class Maintenance with _$Maintenance {
     required DateTime date,
     required int mileageKm,
     int? costEur,
+    String? description, // what was done if the type is other
   }) = _Maintenance;
 
   factory Maintenance.fromJson(Map<String, dynamic> json) =>

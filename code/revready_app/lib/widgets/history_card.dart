@@ -23,6 +23,8 @@ class HistoryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context)!;
     final cost = maintenance.costEur;
+    final description = maintenance.description;
+    final isOther = maintenance.type == MaintenanceType.other;
     final date = formatDate(maintenance.date, texts);
     final mileage = formatKm(maintenance.mileageKm, texts);
 
@@ -36,11 +38,10 @@ class HistoryCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  maintenanceName(maintenance.type, texts),
-                  style: kCardTitle,
-                ),
+                Text(maintenanceTitle(maintenance, texts), style: kCardTitle),
                 Text('$date, $mileage', style: kTileHint),
+                if (description != null && !isOther)
+                  Text(description, style: kTileLabel),
               ],
             ),
           ),

@@ -24,7 +24,7 @@ class MaintenanceDetailScreen extends StatelessWidget {
   final UserBike userBike;
   final MaintenanceTask task;
 
-  // "À faire à 34 000 km ou le 12 avril 2027"
+  // "Due at 34,000 km or on April 12, 2027"
   String _dueText(AppLocalizations texts) {
     final dueKm = task.dueKm;
     final dueDate = task.dueDate;

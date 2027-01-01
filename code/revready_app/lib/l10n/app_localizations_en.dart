@@ -430,4 +430,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteMaintenanceText => 'It will be removed from your logbook.';
+
+  @override
+  String get descriptionLabel => 'Description (optional)';
+
+  @override
+  String get otherDescriptionLabel => 'Describe what you did';
+
+  @override
+  String get descriptionRequired => 'Write what you did.';
+
+  @override
+  String get mileageTitle => 'Mileage';
+
+  @override
+  String get mileageError => 'Couldn\'t load the mileage.';
+
+  @override
+  String get mileageEmpty =>
+      'No reading yet. Update your mileage to start the history.';
+
+  @override
+  String updatedOn(String date) {
+    return 'Updated on $date';
+  }
+
+  @override
+  String get sixMonths => '6 months';
+
+  @override
+  String get oneYear => '1 year';
+
+  @override
+  String get allPeriod => 'All';
+
+  @override
+  String get kmPerMonth => 'Kilometers per month';
+
+  @override
+  String get kmPerYear => 'Kilometers per year';
+
+  @override
+  String inYear(String year) {
+    return 'in $year';
+  }
+
+  @override
+  String get averagePerMonth => 'per month on average';
+
+  @override
+  String get updateButton => 'Update';
+
+  @override
+  String get updateMileageTitle => 'What does your odometer show?';
+
+  @override
+  String addedSinceLast(String km) {
+    return '+$km since the last reading';
+  }
+
+  @override
+  String mileageTooLow(String km) {
+    return 'Lower than your last reading ($km)';
+  }
+
+  @override
+  String get deleteReadingQuestion => 'Delete this reading?';
+
+  @override
+  String get deleteReadingText =>
+      'Your bike will go back to the previous mileage.';
+
+  @override
+  String get totalMileage => 'Total mileage';
 }

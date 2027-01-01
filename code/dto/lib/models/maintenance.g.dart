@@ -12,6 +12,7 @@ _Maintenance _$MaintenanceFromJson(Map<String, dynamic> json) => _Maintenance(
   date: DateTime.parse(json['date'] as String),
   mileageKm: (json['mileageKm'] as num).toInt(),
   costEur: (json['costEur'] as num?)?.toInt(),
+  description: json['description'] as String?,
 );
 
 Map<String, dynamic> _$MaintenanceToJson(_Maintenance instance) =>
@@ -21,6 +22,7 @@ Map<String, dynamic> _$MaintenanceToJson(_Maintenance instance) =>
       'date': instance.date.toIso8601String(),
       'mileageKm': instance.mileageKm,
       'costEur': instance.costEur,
+      'description': instance.description,
     };
 
 const _$MaintenanceTypeEnumMap = {
@@ -48,6 +50,7 @@ Map<String, dynamic>? MaintenanceToJson(Maintenance? instance) =>
         'date': instance.date,
         'mileageKm': instance.mileageKm,
         'costEur': instance.costEur,
+        'description': instance.description,
       };
 Maintenance MaintenanceFromJson(Map<String, dynamic> json) => Maintenance(
   id: (json['id'] as String),
@@ -55,6 +58,9 @@ Maintenance MaintenanceFromJson(Map<String, dynamic> json) => Maintenance(
   date: dateTimeFromJson(json['date']),
   mileageKm: (json['mileageKm'] as int),
   costEur: json['costEur'] == null ? null : (json['costEur'] as int?),
+  description: json['description'] == null
+      ? null
+      : (json['description'] as String?),
 );
 Object? _$MaintenanceMaintenanceTypeToJson(MaintenanceType? value) =>
     value == null
@@ -121,6 +127,14 @@ class MaintenancePatchBuilder extends PatchBuilder<Maintenance> {
     },
   );
 
+  /// Patch handle for `description` (document field `description`).
+  late final FieldUpdate<String?> description = FieldUpdate(
+    field: field.append('description'),
+    toJson: (value) {
+      return value;
+    },
+  );
+
   /// Replaces the whole `Maintenance` at [field].
   SetOperation set(Maintenance value) =>
       SetOperation(field, MaintenanceToJson(value));
@@ -174,6 +188,15 @@ class MaintenanceFilterBuilder extends FilterBuilderRoot {
     },
   );
 
+  /// Selector for `description`.
+  late final FilterField<String?, String?> description =
+      FilterField<String?, String?>(
+        field: append('description'),
+        toJson: (value) {
+          return value;
+        },
+      );
+
   /// The document ID pseudo-field.
   late final FilterField<String, String> documentId =
       FilterField<String, String>(
@@ -218,6 +241,12 @@ class MaintenanceOrderByBuilder extends OrderByBuilderRoot {
   /// Selector for `costEur`.
   late final OrderByField<int?> costEur = OrderByField(
     field: append('costEur'),
+    context: _context,
+  );
+
+  /// Selector for `description`.
+  late final OrderByField<String?> description = OrderByField(
+    field: append('description'),
     context: _context,
   );
 
@@ -292,6 +321,15 @@ class MaintenancePipelineSelector extends PipelineFieldNode {
   /// Selector for `costEur`.
   late final PipelineField<int?> costEur = PipelineField(
     components: [...components, 'costEur'],
+    context: $ctx,
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Selector for `description`.
+  late final PipelineField<String?> description = PipelineField(
+    components: [...components, 'description'],
     context: $ctx,
     toJson: (value) {
       return value;

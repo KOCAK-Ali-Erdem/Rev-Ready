@@ -423,4 +423,76 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deleteMaintenanceText => 'Il disparaîtra de ton carnet.';
+
+  @override
+  String get descriptionLabel => 'Description (facultatif)';
+
+  @override
+  String get otherDescriptionLabel => 'Décris ce que tu as fait';
+
+  @override
+  String get descriptionRequired => 'Écris ce que tu as fait.';
+
+  @override
+  String get mileageTitle => 'Kilométrage';
+
+  @override
+  String get mileageError => 'Impossible de charger le kilométrage.';
+
+  @override
+  String get mileageEmpty =>
+      'Aucun relevé. Mets ton kilométrage à jour pour commencer l\'historique.';
+
+  @override
+  String updatedOn(String date) {
+    return 'Mis à jour le $date';
+  }
+
+  @override
+  String get sixMonths => '6 mois';
+
+  @override
+  String get oneYear => '1 an';
+
+  @override
+  String get allPeriod => 'Tout';
+
+  @override
+  String get kmPerMonth => 'Kilomètres par mois';
+
+  @override
+  String get kmPerYear => 'Kilomètres par an';
+
+  @override
+  String inYear(String year) {
+    return 'en $year';
+  }
+
+  @override
+  String get averagePerMonth => 'par mois en moyenne';
+
+  @override
+  String get updateButton => 'Mettre à jour';
+
+  @override
+  String get updateMileageTitle => 'Ton compteur affiche combien ?';
+
+  @override
+  String addedSinceLast(String km) {
+    return '+$km depuis le dernier relevé';
+  }
+
+  @override
+  String mileageTooLow(String km) {
+    return 'Moins que ton dernier relevé ($km)';
+  }
+
+  @override
+  String get deleteReadingQuestion => 'Supprimer ce relevé ?';
+
+  @override
+  String get deleteReadingText => 'Ta moto reprendra le kilométrage précédent.';
+
+  @override
+  String get totalMileage => 'Kilométrage total';
 }

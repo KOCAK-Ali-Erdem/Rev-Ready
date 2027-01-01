@@ -844,6 +844,132 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Il disparaîtra de ton carnet.'**
   String get deleteMaintenanceText;
+
+  /// No description provided for @descriptionLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description (facultatif)'**
+  String get descriptionLabel;
+
+  /// No description provided for @otherDescriptionLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décris ce que tu as fait'**
+  String get otherDescriptionLabel;
+
+  /// No description provided for @descriptionRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écris ce que tu as fait.'**
+  String get descriptionRequired;
+
+  /// No description provided for @mileageTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kilométrage'**
+  String get mileageTitle;
+
+  /// No description provided for @mileageError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger le kilométrage.'**
+  String get mileageError;
+
+  /// No description provided for @mileageEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun relevé. Mets ton kilométrage à jour pour commencer l\'historique.'**
+  String get mileageEmpty;
+
+  /// No description provided for @updatedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mis à jour le {date}'**
+  String updatedOn(String date);
+
+  /// No description provided for @sixMonths.
+  ///
+  /// In fr, this message translates to:
+  /// **'6 mois'**
+  String get sixMonths;
+
+  /// No description provided for @oneYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'1 an'**
+  String get oneYear;
+
+  /// No description provided for @allPeriod.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get allPeriod;
+
+  /// No description provided for @kmPerMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kilomètres par mois'**
+  String get kmPerMonth;
+
+  /// No description provided for @kmPerYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kilomètres par an'**
+  String get kmPerYear;
+
+  /// No description provided for @inYear.
+  ///
+  /// In fr, this message translates to:
+  /// **'en {year}'**
+  String inYear(String year);
+
+  /// No description provided for @averagePerMonth.
+  ///
+  /// In fr, this message translates to:
+  /// **'par mois en moyenne'**
+  String get averagePerMonth;
+
+  /// No description provided for @updateButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre à jour'**
+  String get updateButton;
+
+  /// No description provided for @updateMileageTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton compteur affiche combien ?'**
+  String get updateMileageTitle;
+
+  /// No description provided for @addedSinceLast.
+  ///
+  /// In fr, this message translates to:
+  /// **'+{km} depuis le dernier relevé'**
+  String addedSinceLast(String km);
+
+  /// No description provided for @mileageTooLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins que ton dernier relevé ({km})'**
+  String mileageTooLow(String km);
+
+  /// No description provided for @deleteReadingQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer ce relevé ?'**
+  String get deleteReadingQuestion;
+
+  /// No description provided for @deleteReadingText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ta moto reprendra le kilométrage précédent.'**
+  String get deleteReadingText;
+
+  /// No description provided for @totalMileage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Kilométrage total'**
+  String get totalMileage;
 }
 
 class _AppLocalizationsDelegate

@@ -14,7 +14,10 @@ class StatCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(value, style: kTileTitle),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(value, style: kTileTitle),
+          ),
           Text(label, style: kTileHint),
         ],
       ),
