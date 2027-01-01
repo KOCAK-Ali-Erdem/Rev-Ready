@@ -30,7 +30,6 @@
   "garageEmptyTitle": "Ton garage est vide",
   "garageEmptyText": "Ajoute ta moto pour suivre son entretien, son kilométrage et son score.",
   "scoreLabel": "Rev'Ready\nScore",
-  "scoreMissing": "Pas encore calculé",
   "toDoLabel": "Entretiens\nà réaliser",
   "upcomingLabel": "Entretiens\nà prévoir",
   "yearValue": "Année {year}",
@@ -105,9 +104,7 @@
   "nothingToDo": "Rien à faire pour l'instant.",
   "nothingUpcoming": "Rien à prévoir.",
   "maintenanceError": "Impossible de charger les entretiens.",
-  "maintenanceHint": "À faire et à prévoir",
   "logbookLabel": "Carnet",
-  "logbookHint": "Entretiens faits",
   "addMaintenance": "Ajouter un entretien",
   "toDoEvery": "À faire tous les {interval}.",
   "neverDone": "Jamais noté.",
@@ -260,5 +257,39 @@
       }
     }
   },
-  "totalMileage": "Kilométrage total"
+  "totalMileage": "Kilométrage total",
+  "scoreTitle": "Rev'Ready Score",
+  "outOfHundred": "sur 100",
+  "scoreGood": "Bien suivie",
+  "scoreMedium": "À surveiller",
+  "scoreLow": "Suivi à compléter",
+  "historyLabel": "Historique",
+  "winPoints": "Gagne {count, plural, =1{1 point} other{{count} points}}",
+  "scoreWarning": "Ce score dépend des infos que tu as saisies. Il ne remplace pas l'avis d'un mécanicien.",
+  "taskCounts": "{toDo} à réaliser, {upcoming} à prévoir",
+  "doneCount": "{count, plural, =0{Aucun entretien fait} =1{1 entretien fait} other{{count} entretiens faits}}",
+  "@winPoints": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@taskCounts": {
+    "placeholders": {
+      "toDo": {
+        "type": "int"
+      },
+      "upcoming": {
+        "type": "int"
+      }
+    }
+  },
+  "@doneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -102,9 +102,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scoreLabel => 'Rev\'Ready\nScore';
 
   @override
-  String get scoreMissing => 'Not calculated yet';
-
-  @override
   String get toDoLabel => 'Services\nto do';
 
   @override
@@ -297,13 +294,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maintenanceError => 'Couldn\'t load the services.';
 
   @override
-  String get maintenanceHint => 'To do and upcoming';
-
-  @override
   String get logbookLabel => 'Logbook';
-
-  @override
-  String get logbookHint => 'Services done';
 
   @override
   String get addMaintenance => 'Add a service';
@@ -503,4 +494,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get totalMileage => 'Total mileage';
+
+  @override
+  String get scoreTitle => 'Rev\'Ready Score';
+
+  @override
+  String get outOfHundred => 'out of 100';
+
+  @override
+  String get scoreGood => 'Well maintained';
+
+  @override
+  String get scoreMedium => 'Needs attention';
+
+  @override
+  String get scoreLow => 'Records to complete';
+
+  @override
+  String get historyLabel => 'History';
+
+  @override
+  String winPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count points',
+      one: '1 point',
+    );
+    return 'Earn $_temp0';
+  }
+
+  @override
+  String get scoreWarning =>
+      'This score depends on the information you entered. It doesn\'t replace a mechanic\'s opinion.';
+
+  @override
+  String taskCounts(int toDo, int upcoming) {
+    return '$toDo to do, $upcoming upcoming';
+  }
+
+  @override
+  String doneCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count services done',
+      one: '1 service done',
+      zero: 'No service done',
+    );
+    return '$_temp0';
+  }
 }

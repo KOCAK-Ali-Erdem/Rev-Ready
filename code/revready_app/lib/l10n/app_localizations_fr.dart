@@ -102,9 +102,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scoreLabel => 'Rev\'Ready\nScore';
 
   @override
-  String get scoreMissing => 'Pas encore calculé';
-
-  @override
   String get toDoLabel => 'Entretiens\nà réaliser';
 
   @override
@@ -290,13 +287,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get maintenanceError => 'Impossible de charger les entretiens.';
 
   @override
-  String get maintenanceHint => 'À faire et à prévoir';
-
-  @override
   String get logbookLabel => 'Carnet';
-
-  @override
-  String get logbookHint => 'Entretiens faits';
 
   @override
   String get addMaintenance => 'Ajouter un entretien';
@@ -495,4 +486,54 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get totalMileage => 'Kilométrage total';
+
+  @override
+  String get scoreTitle => 'Rev\'Ready Score';
+
+  @override
+  String get outOfHundred => 'sur 100';
+
+  @override
+  String get scoreGood => 'Bien suivie';
+
+  @override
+  String get scoreMedium => 'À surveiller';
+
+  @override
+  String get scoreLow => 'Suivi à compléter';
+
+  @override
+  String get historyLabel => 'Historique';
+
+  @override
+  String winPoints(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count points',
+      one: '1 point',
+    );
+    return 'Gagne $_temp0';
+  }
+
+  @override
+  String get scoreWarning =>
+      'Ce score dépend des infos que tu as saisies. Il ne remplace pas l\'avis d\'un mécanicien.';
+
+  @override
+  String taskCounts(int toDo, int upcoming) {
+    return '$toDo à réaliser, $upcoming à prévoir';
+  }
+
+  @override
+  String doneCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entretiens faits',
+      one: '1 entretien fait',
+      zero: 'Aucun entretien fait',
+    );
+    return '$_temp0';
+  }
 }

@@ -275,12 +275,6 @@ abstract class AppLocalizations {
   /// **'Rev\'Ready\nScore'**
   String get scoreLabel;
 
-  /// No description provided for @scoreMissing.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pas encore calculé'**
-  String get scoreMissing;
-
   /// No description provided for @toDoLabel.
   ///
   /// In fr, this message translates to:
@@ -641,23 +635,11 @@ abstract class AppLocalizations {
   /// **'Impossible de charger les entretiens.'**
   String get maintenanceError;
 
-  /// No description provided for @maintenanceHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'À faire et à prévoir'**
-  String get maintenanceHint;
-
   /// No description provided for @logbookLabel.
   ///
   /// In fr, this message translates to:
   /// **'Carnet'**
   String get logbookLabel;
-
-  /// No description provided for @logbookHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Entretiens faits'**
-  String get logbookHint;
 
   /// No description provided for @addMaintenance.
   ///
@@ -970,6 +952,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Kilométrage total'**
   String get totalMileage;
+
+  /// No description provided for @scoreTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rev\'Ready Score'**
+  String get scoreTitle;
+
+  /// No description provided for @outOfHundred.
+  ///
+  /// In fr, this message translates to:
+  /// **'sur 100'**
+  String get outOfHundred;
+
+  /// No description provided for @scoreGood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bien suivie'**
+  String get scoreGood;
+
+  /// No description provided for @scoreMedium.
+  ///
+  /// In fr, this message translates to:
+  /// **'À surveiller'**
+  String get scoreMedium;
+
+  /// No description provided for @scoreLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivi à compléter'**
+  String get scoreLow;
+
+  /// No description provided for @historyLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Historique'**
+  String get historyLabel;
+
+  /// No description provided for @winPoints.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gagne {count, plural, =1{1 point} other{{count} points}}'**
+  String winPoints(int count);
+
+  /// No description provided for @scoreWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce score dépend des infos que tu as saisies. Il ne remplace pas l\'avis d\'un mécanicien.'**
+  String get scoreWarning;
+
+  /// No description provided for @taskCounts.
+  ///
+  /// In fr, this message translates to:
+  /// **'{toDo} à réaliser, {upcoming} à prévoir'**
+  String taskCounts(int toDo, int upcoming);
+
+  /// No description provided for @doneCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun entretien fait} =1{1 entretien fait} other{{count} entretiens faits}}'**
+  String doneCount(int count);
 }
 
 class _AppLocalizationsDelegate

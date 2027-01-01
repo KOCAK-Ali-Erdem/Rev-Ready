@@ -1,10 +1,16 @@
 import 'package:dto/dto.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
+import 'package:revready_app/models/bike_score.dart';
+import 'package:revready_app/models/maintenance_task.dart';
 import 'package:revready_app/screens/maintenance_screen.dart';
 import 'package:revready_app/screens/mileage_screen.dart';
+import 'package:revready_app/screens/score_screen.dart';
 import 'package:revready_app/services/garage_service.dart';
+import 'package:revready_app/services/maintenance_service.dart';
+import 'package:revready_app/styles/colors.dart';
 import 'package:revready_app/styles/formats.dart';
+import 'package:revready_app/styles/score_labels.dart';
 import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
 import 'package:revready_app/widgets/app_screen.dart';
@@ -23,11 +29,13 @@ class BikeDetailScreen extends StatefulWidget {
 
 class _BikeDetailScreenState extends State<BikeDetailScreen> {
   late final Stream<UserBike?> _userBikeStream;
+  late final Stream<List<Maintenance>> _maintenancesStream;
 
   @override
   void initState() {
     super.initState();
     _userBikeStream = GarageService().watchBike(widget.userBike.id);
+    _maintenancesStream = MaintenanceService(widget.userBike.id).maintenances;
   }
 
   void _open(Widget screen) {
@@ -43,14 +51,23 @@ class _BikeDetailScreenState extends State<BikeDetailScreen> {
       stream: _userBikeStream,
       builder: (context, snapshot) {
         // The given bike is used while loading
-        return _buildPage(snapshot.data ?? widget.userBike);
+        final userBike = snapshot.data ?? widget.userBike;
+        return StreamBuilder<List<Maintenance>>(
+          stream: _maintenancesStream,
+          builder: (context, snapshot) {
+            return _buildPage(userBike, snapshot.data ?? []);
+          },
+        );
       },
     );
   }
 
-  Widget _buildPage(UserBike userBike) {
+  Widget _buildPage(UserBike userBike, List<Maintenance> maintenances) {
     final texts = AppLocalizations.of(context)!;
     final mileage = formatNumber(userBike.mileageKm, texts.localeName);
+    final tasks = buildTasks(userBike, maintenances);
+    final score = buildScore(userBike, tasks).total;
+    final toDo = tasks.where((task) => task.isToDo).length;
 
     return AppScreen(
       child: Column(
@@ -75,14 +92,17 @@ class _BikeDetailScreenState extends State<BikeDetailScreen> {
                   const SizedBox(height: kPaddingM),
                   DetailRow(
                     icon: Icons.shield,
-                    title: texts.scoreLabel.replaceAll('\n', ' '),
-                    text: texts.scoreMissing,
+                    title: texts.scoreTitle,
+                    text: '$score ${texts.outOfHundred}',
+                    color: scoreColor(score),
+                    onTap: () => _open(ScoreScreen(userBike: userBike)),
                   ),
                   const SizedBox(height: kPaddingS),
                   DetailRow(
                     icon: Icons.build,
                     title: texts.maintenanceLabel,
-                    text: texts.maintenanceHint,
+                    text: texts.taskCounts(toDo, tasks.length - toDo),
+                    color: toDo > 0 ? kDanger : null,
                     onTap: () => _open(MaintenanceScreen(userBike: userBike)),
                   ),
                   const SizedBox(height: kPaddingS),
@@ -96,7 +116,7 @@ class _BikeDetailScreenState extends State<BikeDetailScreen> {
                   DetailRow(
                     icon: Icons.description,
                     title: texts.logbookLabel,
-                    text: texts.logbookHint,
+                    text: texts.doneCount(maintenances.length),
                     onTap: () => _open(
                       MaintenanceScreen(
                         userBike: userBike,

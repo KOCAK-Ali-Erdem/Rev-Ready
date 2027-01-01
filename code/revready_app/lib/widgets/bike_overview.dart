@@ -1,9 +1,11 @@
 import 'package:dto/dto.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
+import 'package:revready_app/models/bike_score.dart';
 import 'package:revready_app/models/maintenance_task.dart';
 import 'package:revready_app/screens/bike_detail_screen.dart';
 import 'package:revready_app/screens/maintenance_screen.dart';
+import 'package:revready_app/screens/score_screen.dart';
 import 'package:revready_app/services/maintenance_service.dart';
 import 'package:revready_app/styles/colors.dart';
 import 'package:revready_app/styles/sizes.dart';
@@ -33,14 +35,15 @@ class _BikeOverviewState extends State<BikeOverview> {
     _maintenancesStream = MaintenanceService(widget.userBike.id).maintenances;
   }
 
-  void _openMaintenance(int tab) {
+  void _open(Widget screen) {
     Navigator.push(
       context,
-      MaterialPageRoute<void>(
-        builder: (context) =>
-            MaintenanceScreen(userBike: widget.userBike, initialTab: tab),
-      ),
+      MaterialPageRoute<void>(builder: (context) => screen),
     );
+  }
+
+  void _openMaintenance(int tab) {
+    _open(MaintenanceScreen(userBike: widget.userBike, initialTab: tab));
   }
 
   @override
@@ -64,6 +67,7 @@ class _BikeOverviewState extends State<BikeOverview> {
     final userBike = widget.userBike;
     final toDo = tasks?.where((task) => task.isToDo).length;
     final upcoming = tasks?.where((task) => !task.isToDo).length;
+    final score = tasks == null ? null : buildScore(userBike, tasks).total;
     final hasSoon = tasks?.any((task) => task.isSoon) ?? false;
 
     return SingleChildScrollView(
@@ -87,7 +91,13 @@ class _BikeOverviewState extends State<BikeOverview> {
           const SizedBox(height: kPaddingM),
           Row(
             children: [
-              const Expanded(flex: 2, child: ScoreTile()),
+              Expanded(
+                flex: 2,
+                child: ScoreTile(
+                  score: score,
+                  onTap: () => _open(ScoreScreen(userBike: userBike)),
+                ),
+              ),
               const SizedBox(width: kPaddingS),
               Expanded(
                 child: NumberTile(
@@ -118,12 +128,7 @@ class _BikeOverviewState extends State<BikeOverview> {
           ReliefButton(
             label: texts.seeDetails,
             hasArrow: true,
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute<void>(
-                builder: (context) => BikeDetailScreen(userBike: userBike),
-              ),
-            ),
+            onPressed: () => _open(BikeDetailScreen(userBike: userBike)),
           ),
         ],
       ),

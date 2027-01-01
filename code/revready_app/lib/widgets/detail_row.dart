@@ -12,6 +12,7 @@ class DetailRow extends StatelessWidget {
     required this.title,
     required this.text,
     this.color,
+    this.isSelected = false,
     this.onTap,
   });
 
@@ -19,12 +20,14 @@ class DetailRow extends StatelessWidget {
   final String title;
   final String text;
   final Color? color;
+  final bool isSelected;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     return AppCard(
       onTap: onTap,
+      isSelected: isSelected,
       child: Row(
         children: [
           RoundIcon(icon: icon, color: color),

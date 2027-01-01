@@ -49,6 +49,7 @@ const double kDashGap = 9;
 
 // Maintenance
 const double kBarHeight = 10;
+const double kBarOpacity = 0.25;
 const double kRingSize = 240;
 const double kRingStroke = 24;
 const double kTypeIconSize = 36;
