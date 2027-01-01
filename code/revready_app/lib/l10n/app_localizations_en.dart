@@ -223,4 +223,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seeMyBike => 'See my bike';
+
+  @override
+  String get versionTitle => 'Which version?';
+
+  @override
+  String get fullPower => 'Full power';
+
+  @override
+  String get a2Version => 'A2 version';
 }

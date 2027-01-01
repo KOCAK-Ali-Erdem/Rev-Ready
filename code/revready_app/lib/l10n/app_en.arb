@@ -66,5 +66,8 @@
   "mileageStepText": "An estimate is fine, you can correct it later.",
   "continueButton": "Continue",
   "bikeAddedTitle": "Welcome to the garage",
-  "seeMyBike": "See my bike"
+  "seeMyBike": "See my bike",
+  "versionTitle": "Which version?",
+  "fullPower": "Full power",
+  "a2Version": "A2 version"
 }

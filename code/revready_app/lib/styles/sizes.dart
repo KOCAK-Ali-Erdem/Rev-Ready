@@ -50,6 +50,8 @@ const double kDashGap = 9;
 // Steps
 const double kProgressHeight = 12;
 const double kProgressSkew = -0.35;
+const double kSegmentRadius = 14;
+const double kSegmentMargin = 6;
 const double kYearWheelHeight = 380;
 const double kYearItemHeight = 76;
 const double kYearCardHeight = 92;

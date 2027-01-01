@@ -496,6 +496,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Voir ma moto'**
   String get seeMyBike;
+
+  /// No description provided for @versionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelle version ?'**
+  String get versionTitle;
+
+  /// No description provided for @fullPower.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pleine puissance'**
+  String get fullPower;
+
+  /// No description provided for @a2Version.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version A2'**
+  String get a2Version;
 }
 
 class _AppLocalizationsDelegate

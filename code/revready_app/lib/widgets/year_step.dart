@@ -3,15 +3,26 @@ import 'package:revready_app/l10n/app_localizations.dart';
 import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
 import 'package:revready_app/widgets/app_card.dart';
+import 'package:revready_app/widgets/segmented_choice.dart';
 import 'package:revready_app/widgets/step_title.dart';
 
 const int kMinBikeYear = 1950;
 
 class YearStep extends StatefulWidget {
-  const YearStep({super.key, required this.year, required this.onChanged});
+  const YearStep({
+    super.key,
+    required this.year,
+    required this.onChanged,
+    required this.hasA2Version,
+    required this.isA2Version,
+    required this.onVersionChanged,
+  });
 
   final int year;
   final ValueChanged<int> onChanged;
+  final bool hasA2Version;
+  final bool isA2Version;
+  final ValueChanged<bool> onVersionChanged;
 
   @override
   State<YearStep> createState() => _YearStepState();
@@ -84,6 +95,17 @@ class _YearStepState extends State<YearStep> {
             ),
           ),
         ),
+        if (widget.hasA2Version) ...[
+          Padding(
+            padding: const EdgeInsets.all(kPaddingM),
+            child: Text(texts.versionTitle, style: kCardTitle),
+          ),
+          SegmentedChoice(
+            labels: [texts.fullPower, texts.a2Version],
+            selectedIndex: widget.isA2Version ? 1 : 0,
+            onSelected: (index) => widget.onVersionChanged(index == 1),
+          ),
+        ],
       ],
     );
   }

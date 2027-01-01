@@ -80,5 +80,8 @@
         "type": "int"
       }
     }
-  }
+  },
+  "versionTitle": "Quelle version ?",
+  "fullPower": "Pleine puissance",
+  "a2Version": "Version A2"
 }

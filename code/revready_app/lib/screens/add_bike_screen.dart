@@ -24,6 +24,7 @@ class _AddBikeScreenState extends State<AddBikeScreen> {
   int _step = 0;
   Bike? _bike;
   int _year = DateTime.now().year;
+  bool _isA2Version = false;
   int _mileage = 0;
   bool _isLoading = false;
 
@@ -48,7 +49,12 @@ class _AddBikeScreenState extends State<AddBikeScreen> {
 
     setState(() => _isLoading = true);
     try {
-      await GarageService().addBike(bike, _year, _mileage);
+      await GarageService().addBike(
+        bike,
+        year: _year,
+        mileageKm: _mileage,
+        isA2Version: _isA2Version,
+      );
       if (!mounted) return;
       Navigator.pushReplacement(
         context,
@@ -73,13 +79,19 @@ class _AddBikeScreenState extends State<AddBikeScreen> {
     if (_step == 0) {
       return BikeStep(
         selectedBike: _bike,
-        onSelected: (bike) => setState(() => _bike = bike),
+        onSelected: (bike) => setState(() {
+          _bike = bike;
+          _isA2Version = false;
+        }),
       );
     }
     if (_step == 1) {
       return YearStep(
         year: _year,
         onChanged: (year) => setState(() => _year = year),
+        hasA2Version: _bike!.hasA2Version,
+        isA2Version: _isA2Version,
+        onVersionChanged: (isA2) => setState(() => _isA2Version = isA2),
       );
     }
     return MileageStep(

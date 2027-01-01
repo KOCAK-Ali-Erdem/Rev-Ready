@@ -216,4 +216,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get seeMyBike => 'Voir ma moto';
+
+  @override
+  String get versionTitle => 'Quelle version ?';
+
+  @override
+  String get fullPower => 'Pleine puissance';
+
+  @override
+  String get a2Version => 'Version A2';
 }

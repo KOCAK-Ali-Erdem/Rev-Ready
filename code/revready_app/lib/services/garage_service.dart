@@ -9,7 +9,12 @@ class GarageService {
     return FirestoreODM(appSchema).usersBikes(userId).stream;
   }
 
-  Future<void> addBike(Bike bike, int year, int mileageKm) async {
+  Future<void> addBike(
+    Bike bike, {
+    required int year,
+    required int mileageKm,
+    required bool isA2Version,
+  }) async {
     final userId = FirebaseAuth.instance.currentUser!.uid;
 
     final userBike = UserBike(
@@ -20,6 +25,7 @@ class GarageService {
       year: year,
       mileageKm: mileageKm,
       mileageUpdatedAt: DateTime.now(),
+      isA2Version: isA2Version,
     );
 
     await FirestoreODM(appSchema).usersBikes(userId).create(userBike);
