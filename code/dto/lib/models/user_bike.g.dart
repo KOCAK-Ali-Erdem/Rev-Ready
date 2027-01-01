@@ -16,6 +16,7 @@ _UserBike _$UserBikeFromJson(Map<String, dynamic> json) => _UserBike(
   mileageUpdatedAt: json['mileageUpdatedAt'] == null
       ? null
       : DateTime.parse(json['mileageUpdatedAt'] as String),
+  isA2Version: json['isA2Version'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$UserBikeToJson(_UserBike instance) => <String, dynamic>{
@@ -26,6 +27,7 @@ Map<String, dynamic> _$UserBikeToJson(_UserBike instance) => <String, dynamic>{
   'year': instance.year,
   'mileageKm': instance.mileageKm,
   'mileageUpdatedAt': instance.mileageUpdatedAt?.toIso8601String(),
+  'isA2Version': instance.isA2Version,
 };
 
 // **************************************************************************
@@ -42,6 +44,7 @@ Map<String, dynamic>? UserBikeToJson(UserBike? instance) => instance == null
         'year': instance.year,
         'mileageKm': instance.mileageKm,
         'mileageUpdatedAt': instance.mileageUpdatedAt,
+        'isA2Version': instance.isA2Version,
       };
 UserBike UserBikeFromJson(Map<String, dynamic> json) => UserBike(
   id: (json['id'] as String),
@@ -53,6 +56,9 @@ UserBike UserBikeFromJson(Map<String, dynamic> json) => UserBike(
   mileageUpdatedAt: json['mileageUpdatedAt'] == null
       ? null
       : dateTimeFromJson(json['mileageUpdatedAt']),
+  isA2Version: json['isA2Version'] == null
+      ? false
+      : (json['isA2Version'] as bool),
 );
 
 class UserBikePatchBuilder extends PatchBuilder<UserBike> {
@@ -102,6 +108,14 @@ class UserBikePatchBuilder extends PatchBuilder<UserBike> {
   /// Patch handle for `mileageUpdatedAt` (document field `mileageUpdatedAt`).
   late final DateTimeFieldUpdate mileageUpdatedAt = DateTimeFieldUpdate(
     field: field.append('mileageUpdatedAt'),
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Patch handle for `isA2Version` (document field `isA2Version`).
+  late final FieldUpdate<bool> isA2Version = FieldUpdate(
+    field: field.append('isA2Version'),
     toJson: (value) {
       return value;
     },
@@ -175,6 +189,14 @@ class UserBikeFilterBuilder extends FilterBuilderRoot {
         },
       );
 
+  /// Selector for `isA2Version`.
+  late final FilterField<bool, bool> isA2Version = FilterField<bool, bool>(
+    field: append('isA2Version'),
+    toJson: (value) {
+      return value;
+    },
+  );
+
   /// The document ID pseudo-field.
   late final FilterField<String, String> documentId =
       FilterField<String, String>(
@@ -230,6 +252,12 @@ class UserBikeOrderByBuilder extends OrderByBuilderRoot {
   /// Selector for `mileageUpdatedAt`.
   late final OrderByField<DateTime?> mileageUpdatedAt = OrderByField(
     field: append('mileageUpdatedAt'),
+    context: _context,
+  );
+
+  /// Selector for `isA2Version`.
+  late final OrderByField<bool> isA2Version = OrderByField(
+    field: append('isA2Version'),
     context: _context,
   );
 
@@ -322,6 +350,15 @@ class UserBikePipelineSelector extends PipelineFieldNode {
   /// Selector for `mileageUpdatedAt`.
   late final PipelineField<DateTime?> mileageUpdatedAt = PipelineField(
     components: [...components, 'mileageUpdatedAt'],
+    context: $ctx,
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Selector for `isA2Version`.
+  late final PipelineField<bool> isA2Version = PipelineField(
+    components: [...components, 'isA2Version'],
     context: $ctx,
     toJson: (value) {
       return value;

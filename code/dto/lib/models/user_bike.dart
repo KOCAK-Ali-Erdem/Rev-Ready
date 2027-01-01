@@ -15,6 +15,7 @@ abstract class UserBike with _$UserBike {
     required int year,
     required int mileageKm,
     DateTime? mileageUpdatedAt,
+    @Default(false) bool isA2Version, // power depends on the bike and year
   }) = _UserBike;
 
   factory UserBike.fromJson(Map<String, dynamic> json) =>

@@ -17,7 +17,7 @@ abstract class Bike with _$Bike {
     required double powerKw,
     required double weightKg,
     required int engineCc,
-    required bool hasA2Version, // also sold in 35 kW
+    required bool hasA2Version, // also sold for the A2 licence
     int? priceEur, // null if unknown
   }) = _Bike;
 

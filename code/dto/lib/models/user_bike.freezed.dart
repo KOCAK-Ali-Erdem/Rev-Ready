@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$UserBike {
 
-@DocumentIdField() String get id; String get bikeId; String get brand; String get model; int get year; int get mileageKm; DateTime? get mileageUpdatedAt;
+@DocumentIdField() String get id; String get bikeId; String get brand; String get model; int get year; int get mileageKm; DateTime? get mileageUpdatedAt; bool get isA2Version;
 /// Create a copy of UserBike
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $UserBikeCopyWith<UserBike> get copyWith => _$UserBikeCopyWithImpl<UserBike>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as UserBike;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserBike&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.bikeId, _this.bikeId) || other.bikeId == _this.bikeId)&&(identical(other.brand, _this.brand) || other.brand == _this.brand)&&(identical(other.model, _this.model) || other.model == _this.model)&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.mileageKm, _this.mileageKm) || other.mileageKm == _this.mileageKm)&&(identical(other.mileageUpdatedAt, _this.mileageUpdatedAt) || other.mileageUpdatedAt == _this.mileageUpdatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserBike&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.bikeId, _this.bikeId) || other.bikeId == _this.bikeId)&&(identical(other.brand, _this.brand) || other.brand == _this.brand)&&(identical(other.model, _this.model) || other.model == _this.model)&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.mileageKm, _this.mileageKm) || other.mileageKm == _this.mileageKm)&&(identical(other.mileageUpdatedAt, _this.mileageUpdatedAt) || other.mileageUpdatedAt == _this.mileageUpdatedAt)&&(identical(other.isA2Version, _this.isA2Version) || other.isA2Version == _this.isA2Version));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as UserBike;
-  return Object.hash(runtimeType,_this.id,_this.bikeId,_this.brand,_this.model,_this.year,_this.mileageKm,_this.mileageUpdatedAt);
+  return Object.hash(runtimeType,_this.id,_this.bikeId,_this.brand,_this.model,_this.year,_this.mileageKm,_this.mileageUpdatedAt,_this.isA2Version);
 }
 
 @override
 String toString() {
   final _this = this as UserBike;
-  return 'UserBike(id: ${_this.id}, bikeId: ${_this.bikeId}, brand: ${_this.brand}, model: ${_this.model}, year: ${_this.year}, mileageKm: ${_this.mileageKm}, mileageUpdatedAt: ${_this.mileageUpdatedAt})';
+  return 'UserBike(id: ${_this.id}, bikeId: ${_this.bikeId}, brand: ${_this.brand}, model: ${_this.model}, year: ${_this.year}, mileageKm: ${_this.mileageKm}, mileageUpdatedAt: ${_this.mileageUpdatedAt}, isA2Version: ${_this.isA2Version})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $UserBikeCopyWith<$Res>  {
   factory $UserBikeCopyWith(UserBike value, $Res Function(UserBike) _then) = _$UserBikeCopyWithImpl;
 @useResult
 $Res call({
-@DocumentIdField() String id, String bikeId, String brand, String model, int year, int mileageKm, DateTime? mileageUpdatedAt
+@DocumentIdField() String id, String bikeId, String brand, String model, int year, int mileageKm, DateTime? mileageUpdatedAt, bool isA2Version
 });
 
 
@@ -71,7 +71,7 @@ class _$UserBikeCopyWithImpl<$Res>
 
 /// Create a copy of UserBike
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? bikeId = null,Object? brand = null,Object? model = null,Object? year = null,Object? mileageKm = null,Object? mileageUpdatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? bikeId = null,Object? brand = null,Object? model = null,Object? year = null,Object? mileageKm = null,Object? mileageUpdatedAt = freezed,Object? isA2Version = null,}) {
   return _then(UserBike(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,bikeId: null == bikeId ? _self.bikeId : bikeId // ignore: cast_nullable_to_non_nullable
@@ -80,7 +80,8 @@ as String,model: null == model ? _self.model : model // ignore: cast_nullable_to
 as String,year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
 as int,mileageKm: null == mileageKm ? _self.mileageKm : mileageKm // ignore: cast_nullable_to_non_nullable
 as int,mileageUpdatedAt: freezed == mileageUpdatedAt ? _self.mileageUpdatedAt : mileageUpdatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,isA2Version: null == isA2Version ? _self.isA2Version : isA2Version // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -165,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@DocumentIdField()  String id,  String bikeId,  String brand,  String model,  int year,  int mileageKm,  DateTime? mileageUpdatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@DocumentIdField()  String id,  String bikeId,  String brand,  String model,  int year,  int mileageKm,  DateTime? mileageUpdatedAt,  bool isA2Version)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserBike() when $default != null:
-return $default(_that.id,_that.bikeId,_that.brand,_that.model,_that.year,_that.mileageKm,_that.mileageUpdatedAt);case _:
+return $default(_that.id,_that.bikeId,_that.brand,_that.model,_that.year,_that.mileageKm,_that.mileageUpdatedAt,_that.isA2Version);case _:
   return orElse();
 
 }
@@ -186,10 +187,10 @@ return $default(_that.id,_that.bikeId,_that.brand,_that.model,_that.year,_that.m
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@DocumentIdField()  String id,  String bikeId,  String brand,  String model,  int year,  int mileageKm,  DateTime? mileageUpdatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@DocumentIdField()  String id,  String bikeId,  String brand,  String model,  int year,  int mileageKm,  DateTime? mileageUpdatedAt,  bool isA2Version)  $default,) {final _that = this;
 switch (_that) {
 case _UserBike():
-return $default(_that.id,_that.bikeId,_that.brand,_that.model,_that.year,_that.mileageKm,_that.mileageUpdatedAt);case _:
+return $default(_that.id,_that.bikeId,_that.brand,_that.model,_that.year,_that.mileageKm,_that.mileageUpdatedAt,_that.isA2Version);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -206,10 +207,10 @@ return $default(_that.id,_that.bikeId,_that.brand,_that.model,_that.year,_that.m
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@DocumentIdField()  String id,  String bikeId,  String brand,  String model,  int year,  int mileageKm,  DateTime? mileageUpdatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@DocumentIdField()  String id,  String bikeId,  String brand,  String model,  int year,  int mileageKm,  DateTime? mileageUpdatedAt,  bool isA2Version)?  $default,) {final _that = this;
 switch (_that) {
 case _UserBike() when $default != null:
-return $default(_that.id,_that.bikeId,_that.brand,_that.model,_that.year,_that.mileageKm,_that.mileageUpdatedAt);case _:
+return $default(_that.id,_that.bikeId,_that.brand,_that.model,_that.year,_that.mileageKm,_that.mileageUpdatedAt,_that.isA2Version);case _:
   return null;
 
 }
@@ -221,7 +222,7 @@ return $default(_that.id,_that.bikeId,_that.brand,_that.model,_that.year,_that.m
 @JsonSerializable()
 
 class _UserBike implements UserBike {
-  const _UserBike({@DocumentIdField() required this.id, required this.bikeId, required this.brand, required this.model, required this.year, required this.mileageKm, this.mileageUpdatedAt});
+  const _UserBike({@DocumentIdField() required this.id, required this.bikeId, required this.brand, required this.model, required this.year, required this.mileageKm, this.mileageUpdatedAt, this.isA2Version = false});
   factory _UserBike.fromJson(Map<String, dynamic> json) => _$UserBikeFromJson(json);
 
 @override@DocumentIdField() final  String id;
@@ -231,6 +232,7 @@ class _UserBike implements UserBike {
 @override final  int year;
 @override final  int mileageKm;
 @override final  DateTime? mileageUpdatedAt;
+@override@JsonKey() final  bool isA2Version;
 
 /// Create a copy of UserBike
 /// with the given fields replaced by the non-null parameter values.
@@ -245,18 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserBike&&(identical(other.id, id) || other.id == id)&&(identical(other.bikeId, bikeId) || other.bikeId == bikeId)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.year, year) || other.year == year)&&(identical(other.mileageKm, mileageKm) || other.mileageKm == mileageKm)&&(identical(other.mileageUpdatedAt, mileageUpdatedAt) || other.mileageUpdatedAt == mileageUpdatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserBike&&(identical(other.id, id) || other.id == id)&&(identical(other.bikeId, bikeId) || other.bikeId == bikeId)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.year, year) || other.year == year)&&(identical(other.mileageKm, mileageKm) || other.mileageKm == mileageKm)&&(identical(other.mileageUpdatedAt, mileageUpdatedAt) || other.mileageUpdatedAt == mileageUpdatedAt)&&(identical(other.isA2Version, isA2Version) || other.isA2Version == isA2Version));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,bikeId,brand,model,year,mileageKm,mileageUpdatedAt);
+    return Object.hash(runtimeType,id,bikeId,brand,model,year,mileageKm,mileageUpdatedAt,isA2Version);
 }
 
 @override
 String toString() {
-    return 'UserBike(id: $id, bikeId: $bikeId, brand: $brand, model: $model, year: $year, mileageKm: $mileageKm, mileageUpdatedAt: $mileageUpdatedAt)';
+    return 'UserBike(id: $id, bikeId: $bikeId, brand: $brand, model: $model, year: $year, mileageKm: $mileageKm, mileageUpdatedAt: $mileageUpdatedAt, isA2Version: $isA2Version)';
 }
 
 
@@ -267,7 +269,7 @@ abstract mixin class _$UserBikeCopyWith<$Res> implements $UserBikeCopyWith<$Res>
   factory _$UserBikeCopyWith(_UserBike value, $Res Function(_UserBike) _then) = __$UserBikeCopyWithImpl;
 @override @useResult
 $Res call({
-@DocumentIdField() String id, String bikeId, String brand, String model, int year, int mileageKm, DateTime? mileageUpdatedAt
+@DocumentIdField() String id, String bikeId, String brand, String model, int year, int mileageKm, DateTime? mileageUpdatedAt, bool isA2Version
 });
 
 
@@ -284,7 +286,7 @@ class __$UserBikeCopyWithImpl<$Res>
 
 /// Create a copy of UserBike
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? bikeId = null,Object? brand = null,Object? model = null,Object? year = null,Object? mileageKm = null,Object? mileageUpdatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? bikeId = null,Object? brand = null,Object? model = null,Object? year = null,Object? mileageKm = null,Object? mileageUpdatedAt = freezed,Object? isA2Version = null,}) {
   return _then(_UserBike(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,bikeId: null == bikeId ? _self.bikeId : bikeId // ignore: cast_nullable_to_non_nullable
@@ -293,7 +295,8 @@ as String,model: null == model ? _self.model : model // ignore: cast_nullable_to
 as String,year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
 as int,mileageKm: null == mileageKm ? _self.mileageKm : mileageKm // ignore: cast_nullable_to_non_nullable
 as int,mileageUpdatedAt: freezed == mileageUpdatedAt ? _self.mileageUpdatedAt : mileageUpdatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime?,
+as DateTime?,isA2Version: null == isA2Version ? _self.isA2Version : isA2Version // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
