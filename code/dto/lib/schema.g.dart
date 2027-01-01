@@ -72,4 +72,27 @@ extension AppSchemaFirestoreODMExtension on FirestoreODM<AppSchema> {
     aggregateBuilderFunc: (context) =>
         MaintenanceAggregateBuilder(context: context),
   );
+
+  FirestoreCollection<
+    AppSchema,
+    MileageReading,
+    MileageReadingPatchBuilder,
+    MileageReadingFilterBuilder,
+    MileageReadingOrderByBuilder,
+    MileageReadingAggregateBuilder
+  >
+  usersBikesReadings(String p1, String p2) => FirestoreCollection(
+    ref: firestore.collection("users/${p1}/bikes/${p2}/readings"),
+    toJson: (MileageReading value) {
+      return MileageReadingToJson(value) ?? const <String, dynamic>{};
+    },
+    fromJson: MileageReadingFromJson,
+    documentIdField: 'id',
+    patchBuilderFactory: () => MileageReadingPatchBuilder(),
+    filterBuilder: MileageReadingFilterBuilder(),
+    orderByBuilderFunc: (context) =>
+        MileageReadingOrderByBuilder(context: context),
+    aggregateBuilderFunc: (context) =>
+        MileageReadingAggregateBuilder(context: context),
+  );
 }
