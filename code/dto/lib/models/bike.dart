@@ -15,7 +15,10 @@ abstract class Bike with _$Bike {
     required List<String> licences,
     required int seatHeightMm,
     required double powerKw,
-    required double weightKg
+    required double weightKg,
+    required int engineCc,
+    required bool hasA2Version, // also sold in 35 kW
+    int? priceEur, // null if unknown
   }) = _Bike;
 
   factory Bike.fromJson(Map<String, dynamic> json) => _$BikeFromJson(json);

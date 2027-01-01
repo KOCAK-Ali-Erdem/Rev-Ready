@@ -78,10 +78,10 @@ class _BikeStepState extends State<BikeStep> {
                 },
                 itemBuilder: (context, index) {
                   final bike = results[index];
-                  final power = formatNumber(bike.powerKw, texts.localeName);
+                  final engine = formatNumber(bike.engineCc, texts.localeName);
                   return ChoiceCard(
                     title: '${bike.brand} ${bike.model}',
-                    text: '${bike.type}, $power kW',
+                    text: '${bike.type}, $engine cm³',
                     isSelected: bike.id == widget.selectedBike?.id,
                     onTap: () {
                       FocusScope.of(context).unfocus(); // hides the keyboard

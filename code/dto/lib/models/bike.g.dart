@@ -17,6 +17,9 @@ _Bike _$BikeFromJson(Map<String, dynamic> json) => _Bike(
   seatHeightMm: (json['seatHeightMm'] as num).toInt(),
   powerKw: (json['powerKw'] as num).toDouble(),
   weightKg: (json['weightKg'] as num).toDouble(),
+  engineCc: (json['engineCc'] as num).toInt(),
+  hasA2Version: json['hasA2Version'] as bool,
+  priceEur: (json['priceEur'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$BikeToJson(_Bike instance) => <String, dynamic>{
@@ -28,6 +31,9 @@ Map<String, dynamic> _$BikeToJson(_Bike instance) => <String, dynamic>{
   'seatHeightMm': instance.seatHeightMm,
   'powerKw': instance.powerKw,
   'weightKg': instance.weightKg,
+  'engineCc': instance.engineCc,
+  'hasA2Version': instance.hasA2Version,
+  'priceEur': instance.priceEur,
 };
 
 // **************************************************************************
@@ -45,6 +51,9 @@ Map<String, dynamic>? BikeToJson(Bike? instance) => instance == null
         'seatHeightMm': instance.seatHeightMm,
         'powerKw': instance.powerKw,
         'weightKg': instance.weightKg,
+        'engineCc': instance.engineCc,
+        'hasA2Version': instance.hasA2Version,
+        'priceEur': instance.priceEur,
       };
 Bike BikeFromJson(Map<String, dynamic> json) => Bike(
   id: (json['id'] as String),
@@ -55,6 +64,9 @@ Bike BikeFromJson(Map<String, dynamic> json) => Bike(
   seatHeightMm: (json['seatHeightMm'] as int),
   powerKw: (json['powerKw'] as num).toDouble(),
   weightKg: (json['weightKg'] as num).toDouble(),
+  engineCc: (json['engineCc'] as int),
+  hasA2Version: (json['hasA2Version'] as bool),
+  priceEur: json['priceEur'] == null ? null : (json['priceEur'] as int?),
 );
 
 class BikePatchBuilder extends PatchBuilder<Bike> {
@@ -115,6 +127,30 @@ class BikePatchBuilder extends PatchBuilder<Bike> {
   /// Patch handle for `weightKg` (document field `weightKg`).
   late final NumericFieldUpdate<double> weightKg = NumericFieldUpdate(
     field: field.append('weightKg'),
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Patch handle for `engineCc` (document field `engineCc`).
+  late final NumericFieldUpdate<int> engineCc = NumericFieldUpdate(
+    field: field.append('engineCc'),
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Patch handle for `hasA2Version` (document field `hasA2Version`).
+  late final FieldUpdate<bool> hasA2Version = FieldUpdate(
+    field: field.append('hasA2Version'),
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Patch handle for `priceEur` (document field `priceEur`).
+  late final FieldUpdate<int?> priceEur = FieldUpdate(
+    field: field.append('priceEur'),
     toJson: (value) {
       return value;
     },
@@ -198,6 +234,30 @@ class BikeFilterBuilder extends FilterBuilderRoot {
     },
   );
 
+  /// Selector for `engineCc`.
+  late final FilterField<int, int> engineCc = FilterField<int, int>(
+    field: append('engineCc'),
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Selector for `hasA2Version`.
+  late final FilterField<bool, bool> hasA2Version = FilterField<bool, bool>(
+    field: append('hasA2Version'),
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Selector for `priceEur`.
+  late final FilterField<int?, int?> priceEur = FilterField<int?, int?>(
+    field: append('priceEur'),
+    toJson: (value) {
+      return value;
+    },
+  );
+
   /// The document ID pseudo-field.
   late final FilterField<String, String> documentId =
       FilterField<String, String>(
@@ -262,6 +322,24 @@ class BikeOrderByBuilder extends OrderByBuilderRoot {
     context: _context,
   );
 
+  /// Selector for `engineCc`.
+  late final OrderByField<int> engineCc = OrderByField(
+    field: append('engineCc'),
+    context: _context,
+  );
+
+  /// Selector for `hasA2Version`.
+  late final OrderByField<bool> hasA2Version = OrderByField(
+    field: append('hasA2Version'),
+    context: _context,
+  );
+
+  /// Selector for `priceEur`.
+  late final OrderByField<int?> priceEur = OrderByField(
+    field: append('priceEur'),
+    context: _context,
+  );
+
   /// The document ID pseudo-field.
   late final OrderByField<String> documentId = OrderByField(
     field: const DocumentIdNode(),
@@ -290,6 +368,18 @@ class BikeAggregateBuilder extends AggregateBuilderRoot {
   /// Selector for `weightKg`.
   late final AggregateFieldSelector<double> weightKg = AggregateFieldSelector(
     field: append('weightKg'),
+    context: _context,
+  );
+
+  /// Selector for `engineCc`.
+  late final AggregateFieldSelector<int> engineCc = AggregateFieldSelector(
+    field: append('engineCc'),
+    context: _context,
+  );
+
+  /// Selector for `priceEur`.
+  late final AggregateFieldSelector<int?> priceEur = AggregateFieldSelector(
+    field: append('priceEur'),
     context: _context,
   );
 
@@ -366,6 +456,33 @@ class BikePipelineSelector extends PipelineFieldNode {
   /// Selector for `weightKg`.
   late final PipelineField<double> weightKg = PipelineField(
     components: [...components, 'weightKg'],
+    context: $ctx,
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Selector for `engineCc`.
+  late final PipelineField<int> engineCc = PipelineField(
+    components: [...components, 'engineCc'],
+    context: $ctx,
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Selector for `hasA2Version`.
+  late final PipelineField<bool> hasA2Version = PipelineField(
+    components: [...components, 'hasA2Version'],
+    context: $ctx,
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Selector for `priceEur`.
+  late final PipelineField<int?> priceEur = PipelineField(
+    components: [...components, 'priceEur'],
     context: $ctx,
     toJson: (value) {
       return value;
