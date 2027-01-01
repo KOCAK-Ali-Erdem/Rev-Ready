@@ -83,5 +83,133 @@
   },
   "versionTitle": "Quelle version ?",
   "fullPower": "Pleine puissance",
-  "a2Version": "Version A2"
+  "a2Version": "Version A2",
+  "oilName": "Huile et filtre à huile",
+  "tiresName": "Pneus",
+  "brakeFluidName": "Liquide de frein",
+  "chainName": "Chaîne",
+  "coolantName": "Liquide de refroidissement",
+  "airFilterName": "Filtre à air",
+  "sparkPlugsName": "Bougies",
+  "valvesName": "Jeu aux soupapes",
+  "otherName": "Autre",
+  "oilShort": "Vidange",
+  "brakeFluidShort": "Freins",
+  "coolantShort": "Refroidissement",
+  "valvesShort": "Soupapes",
+  "toDoTab": "À faire",
+  "upcomingTab": "À prévoir",
+  "doneTab": "Faits",
+  "soonTitle": "Bientôt",
+  "laterTitle": "Plus tard",
+  "nothingToDo": "Rien à faire pour l'instant.",
+  "nothingUpcoming": "Rien à prévoir.",
+  "maintenanceError": "Impossible de charger les entretiens.",
+  "maintenanceHint": "À faire et à prévoir",
+  "logbookLabel": "Carnet",
+  "logbookHint": "Entretiens faits",
+  "addMaintenance": "Ajouter un entretien",
+  "toDoEvery": "À faire tous les {interval}.",
+  "neverDone": "Jamais noté.",
+  "lastTime": "Dernière fois : {date}.",
+  "lateKm": "{km} de dépassement",
+  "lateDays": "{count, plural, =0{À faire aujourd''hui} =1{1 jour de retard} other{{count} jours de retard}}",
+  "inKm": "Dans {km}",
+  "doneButton": "C'est fait",
+  "detailsButton": "Voir le détail",
+  "kmLeft": "km restants",
+  "daysLeft": "jours restants",
+  "kmOver": "km de trop",
+  "daysLate": "jours de retard",
+  "toDoAt": "À faire {due}",
+  "atKm": "à {km}",
+  "onDate": "le {date}",
+  "lastTimeLabel": "Dernière fois",
+  "neverLabel": "Jamais noté",
+  "frequencyLabel": "Fréquence",
+  "lastCostLabel": "Dernier coût",
+  "spentIn": "dépensés en {year}",
+  "doneIn": "{count, plural, =1{entretien} other{entretiens}} en {year}",
+  "whatDone": "Qu'est-ce que tu as fait ?",
+  "dateLabel": "Date",
+  "costLabel": "Coût (facultatif)",
+  "saveButton": "Enregistrer",
+  "saveError": "Impossible d'enregistrer.",
+  "mileageRequired": "Indique le kilométrage.",
+  "mileageTooHigh": "Plus élevé que ton compteur.",
+  "deleteMaintenanceQuestion": "Supprimer cet entretien ?",
+  "deleteMaintenanceText": "Il disparaîtra de ton carnet.",
+  "@toDoEvery": {
+    "placeholders": {
+      "interval": {
+        "type": "String"
+      }
+    }
+  },
+  "@lastTime": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@lateKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "@lateDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@inKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "@toDoAt": {
+    "placeholders": {
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "@atKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "@onDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@spentIn": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "@doneIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  }
 }

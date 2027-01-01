@@ -1,5 +1,6 @@
 import 'package:dto/dto.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:revready_app/services/maintenance_service.dart';
 
 class GarageService {
   Stream<List<Bike>> get catalog => FirestoreODM(appSchema).bikes.stream;
@@ -34,6 +35,8 @@ class GarageService {
   Future<void> deleteBike(UserBike userBike) async {
     final userId = FirebaseAuth.instance.currentUser!.uid;
 
+    // Firestore doesn't delete subcollections
+    await MaintenanceService(userBike.id).deleteAll();
     await FirestoreODM(appSchema).usersBikes(userId)(userBike.id).delete();
   }
 }

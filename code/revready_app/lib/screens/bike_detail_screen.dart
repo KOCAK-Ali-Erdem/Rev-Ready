@@ -1,6 +1,7 @@
 import 'package:dto/dto.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
+import 'package:revready_app/screens/maintenance_screen.dart';
 import 'package:revready_app/styles/formats.dart';
 import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
@@ -13,6 +14,16 @@ class BikeDetailScreen extends StatelessWidget {
   const BikeDetailScreen({super.key, required this.userBike});
 
   final UserBike userBike;
+
+  void _openMaintenance(BuildContext context, int tab) {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) =>
+            MaintenanceScreen(userBike: userBike, initialTab: tab),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,13 +60,21 @@ class BikeDetailScreen extends StatelessWidget {
                   DetailRow(
                     icon: Icons.build,
                     title: texts.maintenanceLabel,
-                    text: texts.maintenanceEmpty,
+                    text: texts.maintenanceHint,
+                    onTap: () => _openMaintenance(context, kToDoTab),
                   ),
                   const SizedBox(height: kPaddingS),
                   DetailRow(
                     icon: Icons.speed,
                     title: texts.mileageLabel,
                     text: '$mileage km',
+                  ),
+                  const SizedBox(height: kPaddingS),
+                  DetailRow(
+                    icon: Icons.description,
+                    title: texts.logbookLabel,
+                    text: texts.logbookHint,
+                    onTap: () => _openMaintenance(context, kDoneTab),
                   ),
                 ],
               ),

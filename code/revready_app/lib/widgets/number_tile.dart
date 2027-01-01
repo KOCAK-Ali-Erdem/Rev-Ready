@@ -10,16 +10,19 @@ class NumberTile extends StatelessWidget {
     required this.number,
     required this.label,
     this.dotColor = kSuccess,
+    this.onTap,
   });
 
-  final int number;
+  final int? number; // null while loading
   final String label;
   final Color dotColor;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     return AppCard(
       height: kTileHeight,
+      onTap: onTap,
       // Shrinks on small screens
       child: FittedBox(
         fit: BoxFit.scaleDown,
@@ -30,7 +33,7 @@ class NumberTile extends StatelessWidget {
               children: [
                 // Keeps the number centered
                 const SizedBox(width: kStatusDotSize),
-                Text('$number', style: kBigNumber),
+                Text('${number ?? '–'}', style: kBigNumber),
                 Container(
                   width: kStatusDotSize,
                   height: kStatusDotSize,

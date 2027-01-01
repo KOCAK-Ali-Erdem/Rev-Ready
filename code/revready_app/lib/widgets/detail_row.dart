@@ -3,6 +3,7 @@ import 'package:revready_app/styles/colors.dart';
 import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
 import 'package:revready_app/widgets/app_card.dart';
+import 'package:revready_app/widgets/round_icon.dart';
 
 class DetailRow extends StatelessWidget {
   const DetailRow({
@@ -10,26 +11,23 @@ class DetailRow extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.text,
+    this.color,
+    this.onTap,
   });
 
   final IconData icon;
   final String title;
   final String text;
+  final Color? color;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     return AppCard(
+      onTap: onTap,
       child: Row(
         children: [
-          Container(
-            width: kCircleSize,
-            height: kCircleSize,
-            decoration: const BoxDecoration(
-              color: kSelected,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: kAccent),
-          ),
+          RoundIcon(icon: icon, color: color),
           const SizedBox(width: kPaddingM),
           Expanded(
             child: Column(
@@ -40,6 +38,7 @@ class DetailRow extends StatelessWidget {
               ],
             ),
           ),
+          if (onTap != null) const Icon(Icons.chevron_right, color: kTextLight),
         ],
       ),
     );

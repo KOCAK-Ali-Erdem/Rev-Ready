@@ -84,7 +84,11 @@ class _GarageScreenState extends State<GarageScreen> {
                       onFindBike: widget.onFindBike,
                     );
                   }
-                  return BikeOverview(userBike: userBikes[index]);
+                  final userBike = userBikes[index];
+                  return BikeOverview(
+                    key: ValueKey(userBike.id), // one state per bike
+                    userBike: userBike,
+                  );
                 },
               ),
             ),

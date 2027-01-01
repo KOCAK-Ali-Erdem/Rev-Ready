@@ -12,6 +12,17 @@ String? validateNickname(String? value, AppLocalizations texts) {
   return null;
 }
 
+String? validateMileage(String? value, int maxKm, AppLocalizations texts) {
+  final mileage = int.tryParse(value ?? '');
+  if (mileage == null) {
+    return texts.mileageRequired;
+  }
+  if (mileage > maxKm) {
+    return texts.mileageTooHigh;
+  }
+  return null;
+}
+
 String? validateEmail(String? value, AppLocalizations texts) {
   final email = value?.trim() ?? '';
   if (!email.contains('@') || !email.contains('.')) {

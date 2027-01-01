@@ -33,6 +33,7 @@ class SegmentedChoice extends StatelessWidget {
                 onTap: () => onSelected(i),
                 child: Container(
                   alignment: Alignment.center,
+                  padding: const EdgeInsets.symmetric(horizontal: kPaddingS),
                   decoration: BoxDecoration(
                     color: i == selectedIndex ? kPrimary : null,
                     borderRadius: BorderRadius.circular(kSegmentRadius),

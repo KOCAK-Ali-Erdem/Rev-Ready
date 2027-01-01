@@ -232,4 +232,202 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get a2Version => 'A2 version';
+
+  @override
+  String get oilName => 'Oil and oil filter';
+
+  @override
+  String get tiresName => 'Tires';
+
+  @override
+  String get brakeFluidName => 'Brake fluid';
+
+  @override
+  String get chainName => 'Chain';
+
+  @override
+  String get coolantName => 'Coolant';
+
+  @override
+  String get airFilterName => 'Air filter';
+
+  @override
+  String get sparkPlugsName => 'Spark plugs';
+
+  @override
+  String get valvesName => 'Valve clearance';
+
+  @override
+  String get otherName => 'Other';
+
+  @override
+  String get oilShort => 'Oil';
+
+  @override
+  String get brakeFluidShort => 'Brakes';
+
+  @override
+  String get coolantShort => 'Coolant';
+
+  @override
+  String get valvesShort => 'Valves';
+
+  @override
+  String get toDoTab => 'To do';
+
+  @override
+  String get upcomingTab => 'Upcoming';
+
+  @override
+  String get doneTab => 'Done';
+
+  @override
+  String get soonTitle => 'Soon';
+
+  @override
+  String get laterTitle => 'Later';
+
+  @override
+  String get nothingToDo => 'Nothing to do for now.';
+
+  @override
+  String get nothingUpcoming => 'Nothing upcoming.';
+
+  @override
+  String get maintenanceError => 'Couldn\'t load the services.';
+
+  @override
+  String get maintenanceHint => 'To do and upcoming';
+
+  @override
+  String get logbookLabel => 'Logbook';
+
+  @override
+  String get logbookHint => 'Services done';
+
+  @override
+  String get addMaintenance => 'Add a service';
+
+  @override
+  String toDoEvery(String interval) {
+    return 'Due every $interval.';
+  }
+
+  @override
+  String get neverDone => 'Never logged.';
+
+  @override
+  String lastTime(String date) {
+    return 'Last time: $date.';
+  }
+
+  @override
+  String lateKm(String km) {
+    return '$km overdue';
+  }
+
+  @override
+  String lateDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days late',
+      one: '1 day late',
+      zero: 'Due today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inKm(String km) {
+    return 'In $km';
+  }
+
+  @override
+  String get doneButton => 'Done';
+
+  @override
+  String get detailsButton => 'See details';
+
+  @override
+  String get kmLeft => 'km left';
+
+  @override
+  String get daysLeft => 'days left';
+
+  @override
+  String get kmOver => 'km over';
+
+  @override
+  String get daysLate => 'days late';
+
+  @override
+  String toDoAt(String due) {
+    return 'Due $due';
+  }
+
+  @override
+  String atKm(String km) {
+    return 'at $km';
+  }
+
+  @override
+  String onDate(String date) {
+    return 'on $date';
+  }
+
+  @override
+  String get lastTimeLabel => 'Last time';
+
+  @override
+  String get neverLabel => 'Never logged';
+
+  @override
+  String get frequencyLabel => 'Frequency';
+
+  @override
+  String get lastCostLabel => 'Last cost';
+
+  @override
+  String spentIn(String year) {
+    return 'spent in $year';
+  }
+
+  @override
+  String doneIn(int count, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'services',
+      one: 'service',
+    );
+    return '$_temp0 in $year';
+  }
+
+  @override
+  String get whatDone => 'What did you do?';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String get costLabel => 'Cost (optional)';
+
+  @override
+  String get saveButton => 'Save';
+
+  @override
+  String get saveError => 'Couldn\'t save.';
+
+  @override
+  String get mileageRequired => 'Enter the mileage.';
+
+  @override
+  String get mileageTooHigh => 'Higher than your odometer.';
+
+  @override
+  String get deleteMaintenanceQuestion => 'Delete this service?';
+
+  @override
+  String get deleteMaintenanceText => 'It will be removed from your logbook.';
 }

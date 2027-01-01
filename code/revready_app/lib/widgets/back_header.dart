@@ -5,9 +5,10 @@ import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
 
 class BackHeader extends StatelessWidget {
-  const BackHeader({super.key, this.title = ''});
+  const BackHeader({super.key, this.title = '', this.action});
 
   final String title;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +27,7 @@ class BackHeader extends StatelessWidget {
             child: Text(title, style: kCardTitle, textAlign: TextAlign.center),
           ),
           // Keeps the title centered
-          const SizedBox(width: kMinInteractiveDimension),
+          SizedBox(width: kMinInteractiveDimension, child: action),
         ],
       ),
     );

@@ -514,6 +514,336 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Version A2'**
   String get a2Version;
+
+  /// No description provided for @oilName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Huile et filtre à huile'**
+  String get oilName;
+
+  /// No description provided for @tiresName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pneus'**
+  String get tiresName;
+
+  /// No description provided for @brakeFluidName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liquide de frein'**
+  String get brakeFluidName;
+
+  /// No description provided for @chainName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaîne'**
+  String get chainName;
+
+  /// No description provided for @coolantName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Liquide de refroidissement'**
+  String get coolantName;
+
+  /// No description provided for @airFilterName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtre à air'**
+  String get airFilterName;
+
+  /// No description provided for @sparkPlugsName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bougies'**
+  String get sparkPlugsName;
+
+  /// No description provided for @valvesName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jeu aux soupapes'**
+  String get valvesName;
+
+  /// No description provided for @otherName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get otherName;
+
+  /// No description provided for @oilShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vidange'**
+  String get oilShort;
+
+  /// No description provided for @brakeFluidShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Freins'**
+  String get brakeFluidShort;
+
+  /// No description provided for @coolantShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refroidissement'**
+  String get coolantShort;
+
+  /// No description provided for @valvesShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Soupapes'**
+  String get valvesShort;
+
+  /// No description provided for @toDoTab.
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire'**
+  String get toDoTab;
+
+  /// No description provided for @upcomingTab.
+  ///
+  /// In fr, this message translates to:
+  /// **'À prévoir'**
+  String get upcomingTab;
+
+  /// No description provided for @doneTab.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faits'**
+  String get doneTab;
+
+  /// No description provided for @soonTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt'**
+  String get soonTitle;
+
+  /// No description provided for @laterTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get laterTitle;
+
+  /// No description provided for @nothingToDo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à faire pour l\'instant.'**
+  String get nothingToDo;
+
+  /// No description provided for @nothingUpcoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à prévoir.'**
+  String get nothingUpcoming;
+
+  /// No description provided for @maintenanceError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible de charger les entretiens.'**
+  String get maintenanceError;
+
+  /// No description provided for @maintenanceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire et à prévoir'**
+  String get maintenanceHint;
+
+  /// No description provided for @logbookLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carnet'**
+  String get logbookLabel;
+
+  /// No description provided for @logbookHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entretiens faits'**
+  String get logbookHint;
+
+  /// No description provided for @addMaintenance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un entretien'**
+  String get addMaintenance;
+
+  /// No description provided for @toDoEvery.
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire tous les {interval}.'**
+  String toDoEvery(String interval);
+
+  /// No description provided for @neverDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jamais noté.'**
+  String get neverDone;
+
+  /// No description provided for @lastTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière fois : {date}.'**
+  String lastTime(String date);
+
+  /// No description provided for @lateKm.
+  ///
+  /// In fr, this message translates to:
+  /// **'{km} de dépassement'**
+  String lateKm(String km);
+
+  /// No description provided for @lateDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{À faire aujourd\'\'hui} =1{1 jour de retard} other{{count} jours de retard}}'**
+  String lateDays(int count);
+
+  /// No description provided for @inKm.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans {km}'**
+  String inKm(String km);
+
+  /// No description provided for @doneButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est fait'**
+  String get doneButton;
+
+  /// No description provided for @detailsButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir le détail'**
+  String get detailsButton;
+
+  /// No description provided for @kmLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'km restants'**
+  String get kmLeft;
+
+  /// No description provided for @daysLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'jours restants'**
+  String get daysLeft;
+
+  /// No description provided for @kmOver.
+  ///
+  /// In fr, this message translates to:
+  /// **'km de trop'**
+  String get kmOver;
+
+  /// No description provided for @daysLate.
+  ///
+  /// In fr, this message translates to:
+  /// **'jours de retard'**
+  String get daysLate;
+
+  /// No description provided for @toDoAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'À faire {due}'**
+  String toDoAt(String due);
+
+  /// No description provided for @atKm.
+  ///
+  /// In fr, this message translates to:
+  /// **'à {km}'**
+  String atKm(String km);
+
+  /// No description provided for @onDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'le {date}'**
+  String onDate(String date);
+
+  /// No description provided for @lastTimeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernière fois'**
+  String get lastTimeLabel;
+
+  /// No description provided for @neverLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jamais noté'**
+  String get neverLabel;
+
+  /// No description provided for @frequencyLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fréquence'**
+  String get frequencyLabel;
+
+  /// No description provided for @lastCostLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dernier coût'**
+  String get lastCostLabel;
+
+  /// No description provided for @spentIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'dépensés en {year}'**
+  String spentIn(String year);
+
+  /// No description provided for @doneIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{entretien} other{entretiens}} en {year}'**
+  String doneIn(int count, String year);
+
+  /// No description provided for @whatDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qu\'est-ce que tu as fait ?'**
+  String get whatDone;
+
+  /// No description provided for @dateLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date'**
+  String get dateLabel;
+
+  /// No description provided for @costLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coût (facultatif)'**
+  String get costLabel;
+
+  /// No description provided for @saveButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get saveButton;
+
+  /// No description provided for @saveError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'enregistrer.'**
+  String get saveError;
+
+  /// No description provided for @mileageRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indique le kilométrage.'**
+  String get mileageRequired;
+
+  /// No description provided for @mileageTooHigh.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus élevé que ton compteur.'**
+  String get mileageTooHigh;
+
+  /// No description provided for @deleteMaintenanceQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cet entretien ?'**
+  String get deleteMaintenanceQuestion;
+
+  /// No description provided for @deleteMaintenanceText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il disparaîtra de ton carnet.'**
+  String get deleteMaintenanceText;
 }
 
 class _AppLocalizationsDelegate

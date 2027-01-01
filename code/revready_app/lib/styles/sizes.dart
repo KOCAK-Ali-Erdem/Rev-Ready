@@ -47,6 +47,12 @@ const double kScoreStroke = 7;
 const double kDashLength = 12;
 const double kDashGap = 9;
 
+// Maintenance
+const double kBarHeight = 10;
+const double kRingSize = 240;
+const double kRingStroke = 24;
+const double kTypeIconSize = 36;
+
 // Steps
 const double kProgressHeight = 12;
 const double kProgressSkew = -0.35;

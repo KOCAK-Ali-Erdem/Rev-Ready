@@ -225,4 +225,202 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get a2Version => 'Version A2';
+
+  @override
+  String get oilName => 'Huile et filtre à huile';
+
+  @override
+  String get tiresName => 'Pneus';
+
+  @override
+  String get brakeFluidName => 'Liquide de frein';
+
+  @override
+  String get chainName => 'Chaîne';
+
+  @override
+  String get coolantName => 'Liquide de refroidissement';
+
+  @override
+  String get airFilterName => 'Filtre à air';
+
+  @override
+  String get sparkPlugsName => 'Bougies';
+
+  @override
+  String get valvesName => 'Jeu aux soupapes';
+
+  @override
+  String get otherName => 'Autre';
+
+  @override
+  String get oilShort => 'Vidange';
+
+  @override
+  String get brakeFluidShort => 'Freins';
+
+  @override
+  String get coolantShort => 'Refroidissement';
+
+  @override
+  String get valvesShort => 'Soupapes';
+
+  @override
+  String get toDoTab => 'À faire';
+
+  @override
+  String get upcomingTab => 'À prévoir';
+
+  @override
+  String get doneTab => 'Faits';
+
+  @override
+  String get soonTitle => 'Bientôt';
+
+  @override
+  String get laterTitle => 'Plus tard';
+
+  @override
+  String get nothingToDo => 'Rien à faire pour l\'instant.';
+
+  @override
+  String get nothingUpcoming => 'Rien à prévoir.';
+
+  @override
+  String get maintenanceError => 'Impossible de charger les entretiens.';
+
+  @override
+  String get maintenanceHint => 'À faire et à prévoir';
+
+  @override
+  String get logbookLabel => 'Carnet';
+
+  @override
+  String get logbookHint => 'Entretiens faits';
+
+  @override
+  String get addMaintenance => 'Ajouter un entretien';
+
+  @override
+  String toDoEvery(String interval) {
+    return 'À faire tous les $interval.';
+  }
+
+  @override
+  String get neverDone => 'Jamais noté.';
+
+  @override
+  String lastTime(String date) {
+    return 'Dernière fois : $date.';
+  }
+
+  @override
+  String lateKm(String km) {
+    return '$km de dépassement';
+  }
+
+  @override
+  String lateDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours de retard',
+      one: '1 jour de retard',
+      zero: 'À faire aujourd\'\'hui',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String inKm(String km) {
+    return 'Dans $km';
+  }
+
+  @override
+  String get doneButton => 'C\'est fait';
+
+  @override
+  String get detailsButton => 'Voir le détail';
+
+  @override
+  String get kmLeft => 'km restants';
+
+  @override
+  String get daysLeft => 'jours restants';
+
+  @override
+  String get kmOver => 'km de trop';
+
+  @override
+  String get daysLate => 'jours de retard';
+
+  @override
+  String toDoAt(String due) {
+    return 'À faire $due';
+  }
+
+  @override
+  String atKm(String km) {
+    return 'à $km';
+  }
+
+  @override
+  String onDate(String date) {
+    return 'le $date';
+  }
+
+  @override
+  String get lastTimeLabel => 'Dernière fois';
+
+  @override
+  String get neverLabel => 'Jamais noté';
+
+  @override
+  String get frequencyLabel => 'Fréquence';
+
+  @override
+  String get lastCostLabel => 'Dernier coût';
+
+  @override
+  String spentIn(String year) {
+    return 'dépensés en $year';
+  }
+
+  @override
+  String doneIn(int count, String year) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'entretiens',
+      one: 'entretien',
+    );
+    return '$_temp0 en $year';
+  }
+
+  @override
+  String get whatDone => 'Qu\'est-ce que tu as fait ?';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String get costLabel => 'Coût (facultatif)';
+
+  @override
+  String get saveButton => 'Enregistrer';
+
+  @override
+  String get saveError => 'Impossible d\'enregistrer.';
+
+  @override
+  String get mileageRequired => 'Indique le kilométrage.';
+
+  @override
+  String get mileageTooHigh => 'Plus élevé que ton compteur.';
+
+  @override
+  String get deleteMaintenanceQuestion => 'Supprimer cet entretien ?';
+
+  @override
+  String get deleteMaintenanceText => 'Il disparaîtra de ton carnet.';
 }
