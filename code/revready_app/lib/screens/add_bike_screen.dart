@@ -4,6 +4,7 @@ import 'package:revready_app/l10n/app_localizations.dart';
 import 'package:revready_app/screens/bike_added_screen.dart';
 import 'package:revready_app/services/garage_service.dart';
 import 'package:revready_app/styles/sizes.dart';
+import 'package:revready_app/styles/texts.dart';
 import 'package:revready_app/widgets/app_screen.dart';
 import 'package:revready_app/widgets/bike_step.dart';
 import 'package:revready_app/widgets/mileage_step.dart';
@@ -76,6 +77,8 @@ class _AddBikeScreenState extends State<AddBikeScreen> {
   }
 
   Widget _buildStep() {
+    final texts = AppLocalizations.of(context)!;
+
     if (_step == 0) {
       return BikeStep(
         selectedBike: _bike,
@@ -95,6 +98,12 @@ class _AddBikeScreenState extends State<AddBikeScreen> {
       );
     }
     return MileageStep(
+      title: texts.mileageStepTitle,
+      message: Text(
+        texts.mileageStepText,
+        style: kCardSubtitle,
+        textAlign: TextAlign.center,
+      ),
       mileage: _mileage,
       onChanged: (mileage) => setState(() => _mileage = mileage),
     );

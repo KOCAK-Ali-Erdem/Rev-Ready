@@ -53,6 +53,19 @@ const double kRingSize = 240;
 const double kRingStroke = 24;
 const double kTypeIconSize = 36;
 
+// Chart
+const double kChartHeight = 240;
+const double kBarMaxHeight = 180;
+const double kBarLabelHeight = 24;
+const double kBarWidth = 16;
+const double kBarMargin = 3;
+const double kAxisWidth = 44;
+const double kChartLineWidth = 3;
+const double kChartDotRadius = 4;
+const double kChartAreaOpacity = 0.2;
+const double kBubbleHeight = 32;
+const double kBubbleWidth = 120;
+
 // Steps
 const double kProgressHeight = 12;
 const double kProgressSkew = -0.35;

@@ -8,10 +8,14 @@ import 'package:revready_app/widgets/number_pad.dart';
 class MileageStep extends StatelessWidget {
   const MileageStep({
     super.key,
+    required this.title,
+    required this.message,
     required this.mileage,
     required this.onChanged,
   });
 
+  final String title;
+  final Widget message;
   final int mileage;
   final ValueChanged<int> onChanged;
 
@@ -38,11 +42,7 @@ class MileageStep extends StatelessWidget {
               child: Column(
                 children: [
                   const SizedBox(height: kPaddingM),
-                  Text(
-                    texts.mileageStepTitle,
-                    style: kScreenTitle,
-                    textAlign: TextAlign.center,
-                  ),
+                  Text(title, style: kScreenTitle, textAlign: TextAlign.center),
                   const SizedBox(height: kPaddingM),
                   FittedBox(
                     fit: BoxFit.scaleDown,
@@ -59,11 +59,7 @@ class MileageStep extends StatelessWidget {
                       ],
                     ),
                   ),
-                  Text(
-                    texts.mileageStepText,
-                    style: kCardSubtitle,
-                    textAlign: TextAlign.center,
-                  ),
+                  message,
                 ],
               ),
             ),

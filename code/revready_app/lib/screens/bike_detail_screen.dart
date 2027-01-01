@@ -2,6 +2,8 @@ import 'package:dto/dto.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
 import 'package:revready_app/screens/maintenance_screen.dart';
+import 'package:revready_app/screens/mileage_screen.dart';
+import 'package:revready_app/services/garage_service.dart';
 import 'package:revready_app/styles/formats.dart';
 import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
@@ -10,23 +12,43 @@ import 'package:revready_app/widgets/back_header.dart';
 import 'package:revready_app/widgets/bike_area.dart';
 import 'package:revready_app/widgets/detail_row.dart';
 
-class BikeDetailScreen extends StatelessWidget {
+class BikeDetailScreen extends StatefulWidget {
   const BikeDetailScreen({super.key, required this.userBike});
 
   final UserBike userBike;
 
-  void _openMaintenance(BuildContext context, int tab) {
+  @override
+  State<BikeDetailScreen> createState() => _BikeDetailScreenState();
+}
+
+class _BikeDetailScreenState extends State<BikeDetailScreen> {
+  late final Stream<UserBike?> _userBikeStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _userBikeStream = GarageService().watchBike(widget.userBike.id);
+  }
+
+  void _open(Widget screen) {
     Navigator.push(
       context,
-      MaterialPageRoute<void>(
-        builder: (context) =>
-            MaintenanceScreen(userBike: userBike, initialTab: tab),
-      ),
+      MaterialPageRoute<void>(builder: (context) => screen),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    return StreamBuilder<UserBike?>(
+      stream: _userBikeStream,
+      builder: (context, snapshot) {
+        // The given bike is used while loading
+        return _buildPage(snapshot.data ?? widget.userBike);
+      },
+    );
+  }
+
+  Widget _buildPage(UserBike userBike) {
     final texts = AppLocalizations.of(context)!;
     final mileage = formatNumber(userBike.mileageKm, texts.localeName);
 
@@ -61,20 +83,26 @@ class BikeDetailScreen extends StatelessWidget {
                     icon: Icons.build,
                     title: texts.maintenanceLabel,
                     text: texts.maintenanceHint,
-                    onTap: () => _openMaintenance(context, kToDoTab),
+                    onTap: () => _open(MaintenanceScreen(userBike: userBike)),
                   ),
                   const SizedBox(height: kPaddingS),
                   DetailRow(
                     icon: Icons.speed,
-                    title: texts.mileageLabel,
+                    title: texts.mileageTitle,
                     text: '$mileage km',
+                    onTap: () => _open(MileageScreen(userBike: userBike)),
                   ),
                   const SizedBox(height: kPaddingS),
                   DetailRow(
                     icon: Icons.description,
                     title: texts.logbookLabel,
                     text: texts.logbookHint,
-                    onTap: () => _openMaintenance(context, kDoneTab),
+                    onTap: () => _open(
+                      MaintenanceScreen(
+                        userBike: userBike,
+                        initialTab: kDoneTab,
+                      ),
+                    ),
                   ),
                 ],
               ),

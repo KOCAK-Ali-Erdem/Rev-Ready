@@ -2,21 +2,55 @@ import 'package:dto/dto.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
+import 'package:revready_app/models/mileage_stats.dart';
+import 'package:revready_app/screens/mileage_screen.dart';
+import 'package:revready_app/services/mileage_service.dart';
 import 'package:revready_app/styles/colors.dart';
 import 'package:revready_app/styles/formats.dart';
 import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
 import 'package:revready_app/widgets/app_card.dart';
 
-class MileageTile extends StatelessWidget {
-  const MileageTile({super.key, required this.userBike, this.streak = 0});
+class MileageTile extends StatefulWidget {
+  const MileageTile({super.key, required this.userBike});
 
   final UserBike userBike;
-  final int streak; // months
+
+  @override
+  State<MileageTile> createState() => _MileageTileState();
+}
+
+class _MileageTileState extends State<MileageTile> {
+  late final Stream<List<MileageReading>> _readingsStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _readingsStream = MileageService(widget.userBike.id).readings;
+  }
+
+  void _openMileage() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => MileageScreen(userBike: widget.userBike),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    return StreamBuilder<List<MileageReading>>(
+      stream: _readingsStream,
+      builder: (context, snapshot) {
+        return _buildTile(monthStreak(snapshot.data ?? []));
+      },
+    );
+  }
+
+  Widget _buildTile(int streak) {
     final texts = AppLocalizations.of(context)!;
+    final userBike = widget.userBike;
     final updatedAt = userBike.mileageUpdatedAt;
     final date = updatedAt == null
         ? '–'
@@ -24,6 +58,7 @@ class MileageTile extends StatelessWidget {
 
     return AppCard(
       height: kTileHeight,
+      onTap: _openMileage,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.stretch,

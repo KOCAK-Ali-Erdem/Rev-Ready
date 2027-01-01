@@ -1,6 +1,7 @@
 import 'package:dto/dto.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:revready_app/services/maintenance_service.dart';
+import 'package:revready_app/services/mileage_service.dart';
 
 class GarageService {
   Stream<List<Bike>> get catalog => FirestoreODM(appSchema).bikes.stream;
@@ -8,6 +9,12 @@ class GarageService {
   Stream<List<UserBike>> get myBikes {
     final userId = FirebaseAuth.instance.currentUser!.uid;
     return FirestoreODM(appSchema).usersBikes(userId).stream;
+  }
+
+  // null if the bike was deleted
+  Stream<UserBike?> watchBike(String id) {
+    final userId = FirebaseAuth.instance.currentUser!.uid;
+    return FirestoreODM(appSchema).usersBikes(userId)(id).stream;
   }
 
   Future<void> addBike(
@@ -29,7 +36,10 @@ class GarageService {
       isA2Version: isA2Version,
     );
 
-    await FirestoreODM(appSchema).usersBikes(userId).create(userBike);
+    final id = await FirestoreODM(appSchema)
+        .usersBikes(userId)
+        .create(userBike);
+    await MileageService(id).addReading(mileageKm);
   }
 
   Future<void> deleteBike(UserBike userBike) async {
@@ -37,6 +47,7 @@ class GarageService {
 
     // Firestore doesn't delete subcollections
     await MaintenanceService(userBike.id).deleteAll();
+    await MileageService(userBike.id).deleteAll();
     await FirestoreODM(appSchema).usersBikes(userId)(userBike.id).delete();
   }
 }
