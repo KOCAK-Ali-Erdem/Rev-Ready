@@ -68,6 +68,7 @@ class _BikeDetailScreenState extends State<BikeDetailScreen> {
     final tasks = buildTasks(userBike, maintenances);
     final score = buildScore(userBike, tasks).total;
     final toDo = tasks.where((task) => task.isToDo).length;
+    final soon = tasks.where((task) => task.isSoon).length;
 
     return AppScreen(
       child: Column(
@@ -101,7 +102,7 @@ class _BikeDetailScreenState extends State<BikeDetailScreen> {
                   DetailRow(
                     icon: Icons.build,
                     title: texts.maintenanceLabel,
-                    text: texts.taskCounts(toDo, tasks.length - toDo),
+                    text: texts.taskCounts(toDo, soon),
                     color: toDo > 0 ? kDanger : null,
                     onTap: () => _open(MaintenanceScreen(userBike: userBike)),
                   ),

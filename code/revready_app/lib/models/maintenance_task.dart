@@ -49,6 +49,8 @@ class MaintenanceTask {
   bool get isKmFirst => kmProgress >= timeProgress;
   bool get isToDo => progress >= 1;
   bool get isSoon => progress >= kSoonProgress && !isToDo;
+  // Nothing is suggested before 80% of the distance or time
+  bool get isSuggested => isToDo || isSoon;
 }
 
 MaintenanceTask buildTask(

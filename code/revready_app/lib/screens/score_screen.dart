@@ -88,7 +88,7 @@ class _ScoreScreenState extends State<ScoreScreen> {
           ),
         ),
         const SizedBox(height: kPaddingS),
-        if (points > 0) ...[
+        if (nextTask.isSuggested && points > 0) ...[
           DetailRow(
             icon: Icons.bolt,
             title: texts.winPoints(points),

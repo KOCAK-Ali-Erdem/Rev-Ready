@@ -66,9 +66,8 @@ class _BikeOverviewState extends State<BikeOverview> {
     final texts = AppLocalizations.of(context)!;
     final userBike = widget.userBike;
     final toDo = tasks?.where((task) => task.isToDo).length;
-    final upcoming = tasks?.where((task) => !task.isToDo).length;
+    final soon = tasks?.where((task) => task.isSoon).length;
     final score = tasks == null ? null : buildScore(userBike, tasks).total;
-    final hasSoon = tasks?.any((task) => task.isSoon) ?? false;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(horizontal: kPaddingL),
@@ -114,9 +113,9 @@ class _BikeOverviewState extends State<BikeOverview> {
             children: [
               Expanded(
                 child: NumberTile(
-                  number: upcoming,
+                  number: soon,
                   label: texts.upcomingLabel,
-                  dotColor: hasSoon ? kWarning : kSuccess,
+                  dotColor: (soon ?? 0) > 0 ? kWarning : kSuccess,
                   onTap: () => _openMaintenance(kUpcomingTab),
                 ),
               ),

@@ -142,6 +142,7 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                 final tasks = buildTasks(widget.userBike, maintenances);
                 final toDo = tasks.where((task) => task.isToDo).toList();
                 final upcoming = tasks.where((task) => !task.isToDo).toList();
+                final soonCount = tasks.where((task) => task.isSoon).length;
 
                 return Column(
                   children: [
@@ -152,7 +153,7 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                       child: SegmentedChoice(
                         labels: [
                           '${texts.toDoTab} ${toDo.length}',
-                          '${texts.upcomingTab} ${upcoming.length}',
+                          '${texts.upcomingTab} $soonCount',
                           '${texts.doneTab} ${maintenances.length}',
                         ],
                         selectedIndex: _tab,
