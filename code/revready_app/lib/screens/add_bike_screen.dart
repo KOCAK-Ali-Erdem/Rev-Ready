@@ -66,6 +66,7 @@ class _AddBikeScreenState extends State<AddBikeScreen> {
             mileageKm: _mileage,
           ),
         ),
+        result: true, // tells the garage that a bike was added
       );
     } on Exception {
       if (!mounted) return;

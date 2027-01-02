@@ -3,12 +3,23 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:revready_app/services/maintenance_service.dart';
 import 'package:revready_app/services/mileage_service.dart';
 
+// Used for the bikes saved without a date
+final DateTime kUnknownDate = DateTime(2000);
+
+List<UserBike> oldestFirst(List<UserBike> bikes) {
+  return [...bikes]..sort((a, b) {
+    final dateA = a.createdAt ?? kUnknownDate;
+    final dateB = b.createdAt ?? kUnknownDate;
+    return dateA.compareTo(dateB);
+  });
+}
+
 class GarageService {
   Stream<List<Bike>> get catalog => FirestoreODM(appSchema).bikes.stream;
 
   Stream<List<UserBike>> get myBikes {
     final userId = FirebaseAuth.instance.currentUser!.uid;
-    return FirestoreODM(appSchema).usersBikes(userId).stream;
+    return FirestoreODM(appSchema).usersBikes(userId).stream.map(oldestFirst);
   }
 
   // null if the bike was deleted
@@ -33,6 +44,7 @@ class GarageService {
       year: year,
       mileageKm: mileageKm,
       mileageUpdatedAt: DateTime.now(),
+      createdAt: DateTime.now(),
       isA2Version: isA2Version,
     );
 

@@ -15,6 +15,7 @@ abstract class UserBike with _$UserBike {
     required int year,
     required int mileageKm,
     DateTime? mileageUpdatedAt,
+    DateTime? createdAt, // null for the first bikes
     @Default(false) bool isA2Version, // power depends on the bike and year
   }) = _UserBike;
 

@@ -23,6 +23,7 @@ class GarageScreen extends StatefulWidget {
 
 class _GarageScreenState extends State<GarageScreen> {
   late final Stream<List<UserBike>> _userBikesStream;
+  final PageController _pageController = PageController();
   int _currentPage = 0;
 
   @override
@@ -31,11 +32,21 @@ class _GarageScreenState extends State<GarageScreen> {
     _userBikesStream = GarageService().myBikes;
   }
 
-  void _openAddBike() {
-    Navigator.push(
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  // The new bike is the last one, so its page is the current bike count
+  Future<void> _openAddBike(int bikeCount) async {
+    final isAdded = await Navigator.push<bool>(
       context,
-      MaterialPageRoute<void>(builder: (context) => const AddBikeScreen()),
+      MaterialPageRoute(builder: (context) => const AddBikeScreen()),
     );
+    if (isAdded == true && _pageController.hasClients) {
+      _pageController.jumpToPage(bikeCount);
+    }
   }
 
   @override
@@ -55,7 +66,7 @@ class _GarageScreenState extends State<GarageScreen> {
         final userBikes = snapshot.data!;
         if (userBikes.isEmpty) {
           return EmptyGarage(
-            onAddBike: _openAddBike,
+            onAddBike: () => _openAddBike(userBikes.length),
             onFindBike: widget.onFindBike,
           );
         }
@@ -68,19 +79,20 @@ class _GarageScreenState extends State<GarageScreen> {
                 IconButton(
                   icon: const Icon(Icons.add, color: kText, size: kIconSize),
                   tooltip: texts.addBikeTitle,
-                  onPressed: _openAddBike,
+                  onPressed: () => _openAddBike(userBikes.length),
                 ),
               ],
             ),
             Expanded(
               // Swipe between bikes
               child: PageView.builder(
+                controller: _pageController,
                 itemCount: userBikes.length + 1,
                 onPageChanged: (page) => setState(() => _currentPage = page),
                 itemBuilder: (context, index) {
                   if (index == userBikes.length) {
                     return AnotherBike(
-                      onAddBike: _openAddBike,
+                      onAddBike: () => _openAddBike(userBikes.length),
                       onFindBike: widget.onFindBike,
                     );
                   }
