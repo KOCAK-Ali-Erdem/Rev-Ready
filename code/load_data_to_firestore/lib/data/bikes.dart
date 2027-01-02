@@ -1,5 +1,7 @@
 import 'package:dto/dto.dart';
 
+// Belgian prices when available, checked in January 2027.
+// Used prices are estimates from online ads.
 const List<Bike> kBikes = [
   Bike(
     id: 'mt-125',
@@ -12,6 +14,8 @@ const List<Bike> kBikes = [
     weightKg: 138,
     engineCc: 125,
     hasA2Version: false,
+    priceEur: 5899,
+    usedPriceEur: 4200,
   ),
   Bike(
     id: 'mt-03',
@@ -24,6 +28,8 @@ const List<Bike> kBikes = [
     weightKg: 166,
     engineCc: 321,
     hasA2Version: false,
+    priceEur: 6699,
+    usedPriceEur: 5300,
   ),
   Bike(
     id: 'mt-07',
@@ -36,6 +42,8 @@ const List<Bike> kBikes = [
     weightKg: 183,
     engineCc: 689,
     hasA2Version: true,
+    priceEur: 8599,
+    usedPriceEur: 7000,
   ),
   Bike(
     id: 'cb650r',
@@ -49,6 +57,7 @@ const List<Bike> kBikes = [
     engineCc: 649,
     hasA2Version: true,
     priceEur: 9999,
+    usedPriceEur: 7900,
   ),
   Bike(
     id: 'mt-09',
@@ -61,6 +70,8 @@ const List<Bike> kBikes = [
     weightKg: 193,
     engineCc: 890,
     hasA2Version: false,
+    priceEur: 11399,
+    usedPriceEur: 9000,
   ),
   Bike(
     id: 'r125',
@@ -73,6 +84,8 @@ const List<Bike> kBikes = [
     weightKg: 141,
     engineCc: 125,
     hasA2Version: false,
+    priceEur: 6099,
+    usedPriceEur: 4600,
   ),
   Bike(
     id: 'ninja-400',
@@ -85,6 +98,7 @@ const List<Bike> kBikes = [
     weightKg: 168,
     engineCc: 399,
     hasA2Version: false,
+    usedPriceEur: 4800,
   ),
   Bike(
     id: 'r3',
@@ -97,6 +111,8 @@ const List<Bike> kBikes = [
     weightKg: 169,
     engineCc: 321,
     hasA2Version: false,
+    priceEur: 7199,
+    usedPriceEur: 5650,
   ),
   Bike(
     id: 'r7',
@@ -109,6 +125,8 @@ const List<Bike> kBikes = [
     weightKg: 189,
     engineCc: 689,
     hasA2Version: true,
+    priceEur: 10799,
+    usedPriceEur: 9400,
   ),
   Bike(
     id: 'cbr650r',
@@ -122,6 +140,7 @@ const List<Bike> kBikes = [
     engineCc: 649,
     hasA2Version: false,
     priceEur: 10799,
+    usedPriceEur: 9000,
   ),
   Bike(
     id: 'fireblade-sp',
@@ -135,6 +154,7 @@ const List<Bike> kBikes = [
     engineCc: 1000,
     hasA2Version: false,
     priceEur: 26949,
+    usedPriceEur: 18500,
   ),
   Bike(
     id: 'hayabusa',
@@ -147,6 +167,8 @@ const List<Bike> kBikes = [
     weightKg: 264,
     engineCc: 1340,
     hasA2Version: false,
+    priceEur: 19899,
+    usedPriceEur: 16000,
   ),
   Bike(
     id: 'tracer-7',
@@ -159,6 +181,8 @@ const List<Bike> kBikes = [
     weightKg: 203,
     engineCc: 689,
     hasA2Version: true,
+    priceEur: 10299,
+    usedPriceEur: 8250,
   ),
   Bike(
     id: 'tracer-9-gt',
@@ -171,6 +195,8 @@ const List<Bike> kBikes = [
     weightKg: 227,
     engineCc: 890,
     hasA2Version: false,
+    priceEur: 16299,
+    usedPriceEur: 12100,
   ),
   Bike(
     id: 'ninja-1100sx',
@@ -183,6 +209,8 @@ const List<Bike> kBikes = [
     weightKg: 234,
     engineCc: 1099,
     hasA2Version: false,
+    priceEur: 15499,
+    usedPriceEur: 12800,
   ),
   Bike(
     id: 'bkx-125',
@@ -195,6 +223,8 @@ const List<Bike> kBikes = [
     weightKg: 144,
     engineCc: 125,
     hasA2Version: false,
+    priceEur: 3999,
+    usedPriceEur: 2400,
   ),
   Bike(
     id: 'nx500',
@@ -208,6 +238,7 @@ const List<Bike> kBikes = [
     engineCc: 471,
     hasA2Version: false,
     priceEur: 7699,
+    usedPriceEur: 5850,
   ),
   Bike(
     id: 'africa-twin',
@@ -221,6 +252,7 @@ const List<Bike> kBikes = [
     engineCc: 1084,
     hasA2Version: false,
     priceEur: 15899,
+    usedPriceEur: 14000,
   ),
   Bike(
     id: 'gv125s',
@@ -233,6 +265,8 @@ const List<Bike> kBikes = [
     weightKg: 165,
     engineCc: 125,
     hasA2Version: false,
+    priceEur: 3999,
+    usedPriceEur: 3100,
   ),
   Bike(
     id: 'rebel-500',
@@ -246,6 +280,7 @@ const List<Bike> kBikes = [
     engineCc: 471,
     hasA2Version: false,
     priceEur: 6699,
+    usedPriceEur: 5500,
   ),
   Bike(
     id: 'rebel-1100',
@@ -259,6 +294,7 @@ const List<Bike> kBikes = [
     engineCc: 1084,
     hasA2Version: false,
     priceEur: 11599,
+    usedPriceEur: 9500,
   ),
   Bike(
     id: 'xsr125',
@@ -271,6 +307,8 @@ const List<Bike> kBikes = [
     weightKg: 140,
     engineCc: 124,
     hasA2Version: false,
+    priceEur: 5199,
+    usedPriceEur: 4950,
   ),
   Bike(
     id: 'speed-400',
@@ -283,6 +321,8 @@ const List<Bike> kBikes = [
     weightKg: 170,
     engineCc: 398,
     hasA2Version: false,
+    priceEur: 5945,
+    usedPriceEur: 5450,
   ),
   Bike(
     id: 'xsr900',
@@ -295,5 +335,7 @@ const List<Bike> kBikes = [
     weightKg: 196,
     engineCc: 890,
     hasA2Version: false,
+    priceEur: 11999,
+    usedPriceEur: 8800,
   ),
 ];
