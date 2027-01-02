@@ -15,7 +15,7 @@ const List<int> kPriorityPoints = [5, 3, 2];
 // Simple limits chosen for the app
 const int kMaxBudget = 15000; // means no limit
 const double kInseamRatio = 0.46; // of the height
-const int kSeatMarginMm = 30;
+const int kSeatMarginMm = 40; // no need to have both feet flat
 const double kHighPowerRatio = 0.18; // kW per kg
 const int kLightWeightKg = 180;
 const int kLowSeatMm = 790;
@@ -51,8 +51,8 @@ class BikeMatch {
     return (inseamCm * 10).round();
   }
 
-  bool get isSeatOk => bike.seatHeightMm <= _maxSeatMm;
-  bool get isSeatClose => bike.seatHeightMm <= _maxSeatMm + kSeatMarginMm;
+  bool get isSeatOk => bike.seatHeightMm <= _maxSeatMm + kSeatMarginMm;
+  bool get isSeatClose => bike.seatHeightMm <= _maxSeatMm + 2 * kSeatMarginMm;
 
   bool get isWeightOk {
     return switch (answers.experience) {
