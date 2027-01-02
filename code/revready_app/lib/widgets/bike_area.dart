@@ -6,8 +6,8 @@ class BikeArea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: MediaQuery.sizeOf(context).height * kBikeAreaRatio,
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: kPaddingM),
       child: Center(
         child: Image.asset('assets/images/bike.png', width: kBikeImageWidth),
       ),
