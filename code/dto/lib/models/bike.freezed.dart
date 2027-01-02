@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Bike {
 
-@DocumentIdField() String get id; String get brand; String get model; String get type; List<String> get licences; int get seatHeightMm; double get powerKw; double get weightKg; int get engineCc; bool get hasA2Version; int? get priceEur;
+@DocumentIdField() String get id; String get brand; String get model; String get type; List<String> get licences; int get seatHeightMm; double get powerKw; double get weightKg; int get engineCc; bool get hasA2Version; int? get priceEur; int? get usedPriceEur;
 /// Create a copy of Bike
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $BikeCopyWith<Bike> get copyWith => _$BikeCopyWithImpl<Bike>(this as Bike, _$ide
 @override
 bool operator ==(Object other) {
   final _this = this as Bike;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Bike&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.brand, _this.brand) || other.brand == _this.brand)&&(identical(other.model, _this.model) || other.model == _this.model)&&(identical(other.type, _this.type) || other.type == _this.type)&&const DeepCollectionEquality().equals(other.licences, _this.licences)&&(identical(other.seatHeightMm, _this.seatHeightMm) || other.seatHeightMm == _this.seatHeightMm)&&(identical(other.powerKw, _this.powerKw) || other.powerKw == _this.powerKw)&&(identical(other.weightKg, _this.weightKg) || other.weightKg == _this.weightKg)&&(identical(other.engineCc, _this.engineCc) || other.engineCc == _this.engineCc)&&(identical(other.hasA2Version, _this.hasA2Version) || other.hasA2Version == _this.hasA2Version)&&(identical(other.priceEur, _this.priceEur) || other.priceEur == _this.priceEur));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Bike&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.brand, _this.brand) || other.brand == _this.brand)&&(identical(other.model, _this.model) || other.model == _this.model)&&(identical(other.type, _this.type) || other.type == _this.type)&&const DeepCollectionEquality().equals(other.licences, _this.licences)&&(identical(other.seatHeightMm, _this.seatHeightMm) || other.seatHeightMm == _this.seatHeightMm)&&(identical(other.powerKw, _this.powerKw) || other.powerKw == _this.powerKw)&&(identical(other.weightKg, _this.weightKg) || other.weightKg == _this.weightKg)&&(identical(other.engineCc, _this.engineCc) || other.engineCc == _this.engineCc)&&(identical(other.hasA2Version, _this.hasA2Version) || other.hasA2Version == _this.hasA2Version)&&(identical(other.priceEur, _this.priceEur) || other.priceEur == _this.priceEur)&&(identical(other.usedPriceEur, _this.usedPriceEur) || other.usedPriceEur == _this.usedPriceEur));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Bike;
-  return Object.hash(runtimeType,_this.id,_this.brand,_this.model,_this.type,const DeepCollectionEquality().hash(_this.licences),_this.seatHeightMm,_this.powerKw,_this.weightKg,_this.engineCc,_this.hasA2Version,_this.priceEur);
+  return Object.hash(runtimeType,_this.id,_this.brand,_this.model,_this.type,const DeepCollectionEquality().hash(_this.licences),_this.seatHeightMm,_this.powerKw,_this.weightKg,_this.engineCc,_this.hasA2Version,_this.priceEur,_this.usedPriceEur);
 }
 
 @override
 String toString() {
   final _this = this as Bike;
-  return 'Bike(id: ${_this.id}, brand: ${_this.brand}, model: ${_this.model}, type: ${_this.type}, licences: ${_this.licences}, seatHeightMm: ${_this.seatHeightMm}, powerKw: ${_this.powerKw}, weightKg: ${_this.weightKg}, engineCc: ${_this.engineCc}, hasA2Version: ${_this.hasA2Version}, priceEur: ${_this.priceEur})';
+  return 'Bike(id: ${_this.id}, brand: ${_this.brand}, model: ${_this.model}, type: ${_this.type}, licences: ${_this.licences}, seatHeightMm: ${_this.seatHeightMm}, powerKw: ${_this.powerKw}, weightKg: ${_this.weightKg}, engineCc: ${_this.engineCc}, hasA2Version: ${_this.hasA2Version}, priceEur: ${_this.priceEur}, usedPriceEur: ${_this.usedPriceEur})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $BikeCopyWith<$Res>  {
   factory $BikeCopyWith(Bike value, $Res Function(Bike) _then) = _$BikeCopyWithImpl;
 @useResult
 $Res call({
-@DocumentIdField() String id, String brand, String model, String type, List<String> licences, int seatHeightMm, double powerKw, double weightKg, int engineCc, bool hasA2Version, int? priceEur
+@DocumentIdField() String id, String brand, String model, String type, List<String> licences, int seatHeightMm, double powerKw, double weightKg, int engineCc, bool hasA2Version, int? priceEur, int? usedPriceEur
 });
 
 
@@ -71,7 +71,7 @@ class _$BikeCopyWithImpl<$Res>
 
 /// Create a copy of Bike
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? brand = null,Object? model = null,Object? type = null,Object? licences = null,Object? seatHeightMm = null,Object? powerKw = null,Object? weightKg = null,Object? engineCc = null,Object? hasA2Version = null,Object? priceEur = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? brand = null,Object? model = null,Object? type = null,Object? licences = null,Object? seatHeightMm = null,Object? powerKw = null,Object? weightKg = null,Object? engineCc = null,Object? hasA2Version = null,Object? priceEur = freezed,Object? usedPriceEur = freezed,}) {
   return _then(Bike(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,brand: null == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
@@ -84,6 +84,7 @@ as double,weightKg: null == weightKg ? _self.weightKg : weightKg // ignore: cast
 as double,engineCc: null == engineCc ? _self.engineCc : engineCc // ignore: cast_nullable_to_non_nullable
 as int,hasA2Version: null == hasA2Version ? _self.hasA2Version : hasA2Version // ignore: cast_nullable_to_non_nullable
 as bool,priceEur: freezed == priceEur ? _self.priceEur : priceEur // ignore: cast_nullable_to_non_nullable
+as int?,usedPriceEur: freezed == usedPriceEur ? _self.usedPriceEur : usedPriceEur // ignore: cast_nullable_to_non_nullable
 as int?,
   ));
 }
@@ -169,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@DocumentIdField()  String id,  String brand,  String model,  String type,  List<String> licences,  int seatHeightMm,  double powerKw,  double weightKg,  int engineCc,  bool hasA2Version,  int? priceEur)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@DocumentIdField()  String id,  String brand,  String model,  String type,  List<String> licences,  int seatHeightMm,  double powerKw,  double weightKg,  int engineCc,  bool hasA2Version,  int? priceEur,  int? usedPriceEur)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Bike() when $default != null:
-return $default(_that.id,_that.brand,_that.model,_that.type,_that.licences,_that.seatHeightMm,_that.powerKw,_that.weightKg,_that.engineCc,_that.hasA2Version,_that.priceEur);case _:
+return $default(_that.id,_that.brand,_that.model,_that.type,_that.licences,_that.seatHeightMm,_that.powerKw,_that.weightKg,_that.engineCc,_that.hasA2Version,_that.priceEur,_that.usedPriceEur);case _:
   return orElse();
 
 }
@@ -190,10 +191,10 @@ return $default(_that.id,_that.brand,_that.model,_that.type,_that.licences,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@DocumentIdField()  String id,  String brand,  String model,  String type,  List<String> licences,  int seatHeightMm,  double powerKw,  double weightKg,  int engineCc,  bool hasA2Version,  int? priceEur)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@DocumentIdField()  String id,  String brand,  String model,  String type,  List<String> licences,  int seatHeightMm,  double powerKw,  double weightKg,  int engineCc,  bool hasA2Version,  int? priceEur,  int? usedPriceEur)  $default,) {final _that = this;
 switch (_that) {
 case _Bike():
-return $default(_that.id,_that.brand,_that.model,_that.type,_that.licences,_that.seatHeightMm,_that.powerKw,_that.weightKg,_that.engineCc,_that.hasA2Version,_that.priceEur);case _:
+return $default(_that.id,_that.brand,_that.model,_that.type,_that.licences,_that.seatHeightMm,_that.powerKw,_that.weightKg,_that.engineCc,_that.hasA2Version,_that.priceEur,_that.usedPriceEur);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +211,10 @@ return $default(_that.id,_that.brand,_that.model,_that.type,_that.licences,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@DocumentIdField()  String id,  String brand,  String model,  String type,  List<String> licences,  int seatHeightMm,  double powerKw,  double weightKg,  int engineCc,  bool hasA2Version,  int? priceEur)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@DocumentIdField()  String id,  String brand,  String model,  String type,  List<String> licences,  int seatHeightMm,  double powerKw,  double weightKg,  int engineCc,  bool hasA2Version,  int? priceEur,  int? usedPriceEur)?  $default,) {final _that = this;
 switch (_that) {
 case _Bike() when $default != null:
-return $default(_that.id,_that.brand,_that.model,_that.type,_that.licences,_that.seatHeightMm,_that.powerKw,_that.weightKg,_that.engineCc,_that.hasA2Version,_that.priceEur);case _:
+return $default(_that.id,_that.brand,_that.model,_that.type,_that.licences,_that.seatHeightMm,_that.powerKw,_that.weightKg,_that.engineCc,_that.hasA2Version,_that.priceEur,_that.usedPriceEur);case _:
   return null;
 
 }
@@ -225,7 +226,7 @@ return $default(_that.id,_that.brand,_that.model,_that.type,_that.licences,_that
 @JsonSerializable()
 
 class _Bike implements Bike {
-  const _Bike({@DocumentIdField() required this.id, required this.brand, required this.model, required this.type, required  List<String> licences, required this.seatHeightMm, required this.powerKw, required this.weightKg, required this.engineCc, required this.hasA2Version, this.priceEur}): _licences = licences;
+  const _Bike({@DocumentIdField() required this.id, required this.brand, required this.model, required this.type, required  List<String> licences, required this.seatHeightMm, required this.powerKw, required this.weightKg, required this.engineCc, required this.hasA2Version, this.priceEur, this.usedPriceEur}): _licences = licences;
   factory _Bike.fromJson(Map<String, dynamic> json) => _$BikeFromJson(json);
 
 @override@DocumentIdField() final  String id;
@@ -245,6 +246,7 @@ class _Bike implements Bike {
 @override final  int engineCc;
 @override final  bool hasA2Version;
 @override final  int? priceEur;
+@override final  int? usedPriceEur;
 
 /// Create a copy of Bike
 /// with the given fields replaced by the non-null parameter values.
@@ -259,18 +261,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Bike&&(identical(other.id, id) || other.id == id)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other.licences, _licences)&&(identical(other.seatHeightMm, seatHeightMm) || other.seatHeightMm == seatHeightMm)&&(identical(other.powerKw, powerKw) || other.powerKw == powerKw)&&(identical(other.weightKg, weightKg) || other.weightKg == weightKg)&&(identical(other.engineCc, engineCc) || other.engineCc == engineCc)&&(identical(other.hasA2Version, hasA2Version) || other.hasA2Version == hasA2Version)&&(identical(other.priceEur, priceEur) || other.priceEur == priceEur));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Bike&&(identical(other.id, id) || other.id == id)&&(identical(other.brand, brand) || other.brand == brand)&&(identical(other.model, model) || other.model == model)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other.licences, _licences)&&(identical(other.seatHeightMm, seatHeightMm) || other.seatHeightMm == seatHeightMm)&&(identical(other.powerKw, powerKw) || other.powerKw == powerKw)&&(identical(other.weightKg, weightKg) || other.weightKg == weightKg)&&(identical(other.engineCc, engineCc) || other.engineCc == engineCc)&&(identical(other.hasA2Version, hasA2Version) || other.hasA2Version == hasA2Version)&&(identical(other.priceEur, priceEur) || other.priceEur == priceEur)&&(identical(other.usedPriceEur, usedPriceEur) || other.usedPriceEur == usedPriceEur));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,brand,model,type,const DeepCollectionEquality().hash(_licences),seatHeightMm,powerKw,weightKg,engineCc,hasA2Version,priceEur);
+    return Object.hash(runtimeType,id,brand,model,type,const DeepCollectionEquality().hash(_licences),seatHeightMm,powerKw,weightKg,engineCc,hasA2Version,priceEur,usedPriceEur);
 }
 
 @override
 String toString() {
-    return 'Bike(id: $id, brand: $brand, model: $model, type: $type, licences: $licences, seatHeightMm: $seatHeightMm, powerKw: $powerKw, weightKg: $weightKg, engineCc: $engineCc, hasA2Version: $hasA2Version, priceEur: $priceEur)';
+    return 'Bike(id: $id, brand: $brand, model: $model, type: $type, licences: $licences, seatHeightMm: $seatHeightMm, powerKw: $powerKw, weightKg: $weightKg, engineCc: $engineCc, hasA2Version: $hasA2Version, priceEur: $priceEur, usedPriceEur: $usedPriceEur)';
 }
 
 
@@ -281,7 +283,7 @@ abstract mixin class _$BikeCopyWith<$Res> implements $BikeCopyWith<$Res> {
   factory _$BikeCopyWith(_Bike value, $Res Function(_Bike) _then) = __$BikeCopyWithImpl;
 @override @useResult
 $Res call({
-@DocumentIdField() String id, String brand, String model, String type, List<String> licences, int seatHeightMm, double powerKw, double weightKg, int engineCc, bool hasA2Version, int? priceEur
+@DocumentIdField() String id, String brand, String model, String type, List<String> licences, int seatHeightMm, double powerKw, double weightKg, int engineCc, bool hasA2Version, int? priceEur, int? usedPriceEur
 });
 
 
@@ -298,7 +300,7 @@ class __$BikeCopyWithImpl<$Res>
 
 /// Create a copy of Bike
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? brand = null,Object? model = null,Object? type = null,Object? licences = null,Object? seatHeightMm = null,Object? powerKw = null,Object? weightKg = null,Object? engineCc = null,Object? hasA2Version = null,Object? priceEur = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? brand = null,Object? model = null,Object? type = null,Object? licences = null,Object? seatHeightMm = null,Object? powerKw = null,Object? weightKg = null,Object? engineCc = null,Object? hasA2Version = null,Object? priceEur = freezed,Object? usedPriceEur = freezed,}) {
   return _then(_Bike(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,brand: null == brand ? _self.brand : brand // ignore: cast_nullable_to_non_nullable
@@ -311,6 +313,7 @@ as double,weightKg: null == weightKg ? _self.weightKg : weightKg // ignore: cast
 as double,engineCc: null == engineCc ? _self.engineCc : engineCc // ignore: cast_nullable_to_non_nullable
 as int,hasA2Version: null == hasA2Version ? _self.hasA2Version : hasA2Version // ignore: cast_nullable_to_non_nullable
 as bool,priceEur: freezed == priceEur ? _self.priceEur : priceEur // ignore: cast_nullable_to_non_nullable
+as int?,usedPriceEur: freezed == usedPriceEur ? _self.usedPriceEur : usedPriceEur // ignore: cast_nullable_to_non_nullable
 as int?,
   ));
 }

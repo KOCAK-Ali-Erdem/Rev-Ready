@@ -20,6 +20,7 @@ _Bike _$BikeFromJson(Map<String, dynamic> json) => _Bike(
   engineCc: (json['engineCc'] as num).toInt(),
   hasA2Version: json['hasA2Version'] as bool,
   priceEur: (json['priceEur'] as num?)?.toInt(),
+  usedPriceEur: (json['usedPriceEur'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$BikeToJson(_Bike instance) => <String, dynamic>{
@@ -34,6 +35,7 @@ Map<String, dynamic> _$BikeToJson(_Bike instance) => <String, dynamic>{
   'engineCc': instance.engineCc,
   'hasA2Version': instance.hasA2Version,
   'priceEur': instance.priceEur,
+  'usedPriceEur': instance.usedPriceEur,
 };
 
 // **************************************************************************
@@ -54,6 +56,7 @@ Map<String, dynamic>? BikeToJson(Bike? instance) => instance == null
         'engineCc': instance.engineCc,
         'hasA2Version': instance.hasA2Version,
         'priceEur': instance.priceEur,
+        'usedPriceEur': instance.usedPriceEur,
       };
 Bike BikeFromJson(Map<String, dynamic> json) => Bike(
   id: (json['id'] as String),
@@ -67,6 +70,9 @@ Bike BikeFromJson(Map<String, dynamic> json) => Bike(
   engineCc: (json['engineCc'] as int),
   hasA2Version: (json['hasA2Version'] as bool),
   priceEur: json['priceEur'] == null ? null : (json['priceEur'] as int?),
+  usedPriceEur: json['usedPriceEur'] == null
+      ? null
+      : (json['usedPriceEur'] as int?),
 );
 
 class BikePatchBuilder extends PatchBuilder<Bike> {
@@ -151,6 +157,14 @@ class BikePatchBuilder extends PatchBuilder<Bike> {
   /// Patch handle for `priceEur` (document field `priceEur`).
   late final FieldUpdate<int?> priceEur = FieldUpdate(
     field: field.append('priceEur'),
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Patch handle for `usedPriceEur` (document field `usedPriceEur`).
+  late final FieldUpdate<int?> usedPriceEur = FieldUpdate(
+    field: field.append('usedPriceEur'),
     toJson: (value) {
       return value;
     },
@@ -258,6 +272,14 @@ class BikeFilterBuilder extends FilterBuilderRoot {
     },
   );
 
+  /// Selector for `usedPriceEur`.
+  late final FilterField<int?, int?> usedPriceEur = FilterField<int?, int?>(
+    field: append('usedPriceEur'),
+    toJson: (value) {
+      return value;
+    },
+  );
+
   /// The document ID pseudo-field.
   late final FilterField<String, String> documentId =
       FilterField<String, String>(
@@ -340,6 +362,12 @@ class BikeOrderByBuilder extends OrderByBuilderRoot {
     context: _context,
   );
 
+  /// Selector for `usedPriceEur`.
+  late final OrderByField<int?> usedPriceEur = OrderByField(
+    field: append('usedPriceEur'),
+    context: _context,
+  );
+
   /// The document ID pseudo-field.
   late final OrderByField<String> documentId = OrderByField(
     field: const DocumentIdNode(),
@@ -380,6 +408,12 @@ class BikeAggregateBuilder extends AggregateBuilderRoot {
   /// Selector for `priceEur`.
   late final AggregateFieldSelector<int?> priceEur = AggregateFieldSelector(
     field: append('priceEur'),
+    context: _context,
+  );
+
+  /// Selector for `usedPriceEur`.
+  late final AggregateFieldSelector<int?> usedPriceEur = AggregateFieldSelector(
+    field: append('usedPriceEur'),
     context: _context,
   );
 
@@ -483,6 +517,15 @@ class BikePipelineSelector extends PipelineFieldNode {
   /// Selector for `priceEur`.
   late final PipelineField<int?> priceEur = PipelineField(
     components: [...components, 'priceEur'],
+    context: $ctx,
+    toJson: (value) {
+      return value;
+    },
+  );
+
+  /// Selector for `usedPriceEur`.
+  late final PipelineField<int?> usedPriceEur = PipelineField(
+    components: [...components, 'usedPriceEur'],
     context: $ctx,
     toJson: (value) {
       return value;
