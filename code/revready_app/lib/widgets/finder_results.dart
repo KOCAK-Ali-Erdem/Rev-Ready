@@ -32,11 +32,12 @@ class _FinderResultsState extends State<FinderResults> {
     _catalogStream = GarageService().catalog;
   }
 
-  void _openMatch(BikeMatch match) {
-    Navigator.push(
+  Future<void> _openMatch(BikeMatch match) async {
+    final mustRestart = await Navigator.push<bool>(
       context,
-      MaterialPageRoute<void>(builder: (context) => MatchScreen(match: match)),
+      MaterialPageRoute(builder: (context) => MatchScreen(match: match)),
     );
+    if (mustRestart == true) widget.onEdit();
   }
 
   Widget _buildResults(List<BikeMatch> matches) {

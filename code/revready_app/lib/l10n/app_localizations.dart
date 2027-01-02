@@ -1079,6 +1079,78 @@ abstract class AppLocalizations {
   /// **'Avec le A, tout le catalogue est possible.'**
   String get licenceAHint;
 
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Favoris'**
+  String get favoritesTitle;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter aux favoris'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des favoris'**
+  String get removeFavorite;
+
+  /// No description provided for @noFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun favori pour le moment. Ouvre une moto proposée par Moto Finder pour l\'ajouter.'**
+  String get noFavorites;
+
+  /// No description provided for @addSecondFavorite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoute une deuxième moto pour les comparer.'**
+  String get addSecondFavorite;
+
+  /// No description provided for @chooseFavorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touche une moto pour la voir, ou coches-en deux pour les comparer.'**
+  String get chooseFavorites;
+
+  /// No description provided for @compareTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comparer'**
+  String get compareTitle;
+
+  /// No description provided for @compareHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le vert signale l\'avantage sur chaque ligne.'**
+  String get compareHint;
+
+  /// No description provided for @newPriceLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix neuf'**
+  String get newPriceLabel;
+
+  /// No description provided for @usedPriceLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Occasion'**
+  String get usedPriceLabel;
+
+  /// No description provided for @engineLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cylindrée'**
+  String get engineLabel;
+
+  /// No description provided for @restartFinder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relancer Moto Finder'**
+  String get restartFinder;
+
   /// No description provided for @powerTitle.
   ///
   /// In fr, this message translates to:

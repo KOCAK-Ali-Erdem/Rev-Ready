@@ -4,6 +4,7 @@ import 'package:revready_app/models/finder_answers.dart';
 import 'package:revready_app/screens/question_screen.dart';
 import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
+import 'package:revready_app/widgets/favorites_button.dart';
 import 'package:revready_app/widgets/finder_results.dart';
 import 'package:revready_app/widgets/logo_header.dart';
 import 'package:revready_app/widgets/relief_button.dart';
@@ -35,7 +36,7 @@ class _FinderScreenState extends State<FinderScreen> {
 
     return Column(
       children: [
-        const LogoHeader(),
+        LogoHeader(children: [FavoritesButton(onRestart: _askQuestions)]),
         Expanded(
           child: answers == null
               ? _buildIntro()

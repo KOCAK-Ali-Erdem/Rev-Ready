@@ -7,9 +7,10 @@ import 'package:revready_app/styles/texts.dart';
 import 'package:revready_app/widgets/app_card.dart';
 import 'package:revready_app/widgets/app_screen.dart';
 import 'package:revready_app/widgets/back_header.dart';
-import 'package:revready_app/widgets/match_ring.dart';
+import 'package:revready_app/widgets/bike_header.dart';
+import 'package:revready_app/widgets/favorite_toggle.dart';
+import 'package:revready_app/widgets/favorites_button.dart';
 import 'package:revready_app/widgets/reason_row.dart';
-import 'package:revready_app/widgets/style_image.dart';
 
 class MatchScreen extends StatelessWidget {
   const MatchScreen({super.key, required this.match});
@@ -20,79 +21,24 @@ class MatchScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final texts = AppLocalizations.of(context)!;
     final bike = match.bike;
-    final price = match.newPrice;
-    final usedPrice = match.usedPrice;
 
     return AppScreen(
       child: Column(
         children: [
-          const BackHeader(),
+          BackHeader(
+            action: FavoritesButton(
+              onRestart: () => Navigator.pop(context, true),
+            ),
+          ),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: kPaddingL),
               children: [
-                Center(
-                  child: StyleImage(type: bike.type, width: kBikeImageWidth),
-                ),
-                const SizedBox(height: kPaddingL),
-                Text('${bike.brand} ${bike.model}', style: kScreenTitle),
-                const SizedBox(height: kPaddingXS),
-                Text(bikeTypeText(bike, texts), style: kCardSubtitle),
-                const SizedBox(height: kPaddingM),
-                IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(
-                        flex: 2,
-                        child: AppCard(
-                          child: Row(
-                            children: [
-                              MatchRing(score: match.score, size: kScoreSize),
-                              const SizedBox(width: kPaddingM),
-                              Expanded(
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    texts.matchLabel,
-                                    style: kCardTitle,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: kPaddingS),
-                      Expanded(
-                        child: AppCard(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Column(
-                              children: [
-                                if (price != null) ...[
-                                  Text(
-                                    formatEuros(price, texts),
-                                    style: kCardTitle,
-                                  ),
-                                  Text(texts.newPrice, style: kTileHint),
-                                ],
-                                if (usedPrice != null) ...[
-                                  const SizedBox(height: kPaddingXS),
-                                  Text(
-                                    '~${formatEuros(usedPrice, texts)}',
-                                    style: kCardTitle,
-                                  ),
-                                  Text(texts.usedPrice, style: kTileHint),
-                                ],
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                BikeHeader(
+                  bike: bike,
+                  score: match.score,
+                  newPrice: match.newPrice,
+                  usedPrice: match.usedPrice,
                 ),
                 const SizedBox(height: kPaddingS),
                 AppCard(
@@ -137,6 +83,10 @@ class MatchScreen extends StatelessWidget {
                 const SizedBox(height: kPaddingL),
               ],
             ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(kPaddingL),
+            child: FavoriteToggle(bike: bike, score: match.score),
           ),
         ],
       ),

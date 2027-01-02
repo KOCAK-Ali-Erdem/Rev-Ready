@@ -573,6 +573,44 @@ class AppLocalizationsFr extends AppLocalizations {
   String get licenceAHint => 'Avec le A, tout le catalogue est possible.';
 
   @override
+  String get favoritesTitle => 'Favoris';
+
+  @override
+  String get addFavorite => 'Ajouter aux favoris';
+
+  @override
+  String get removeFavorite => 'Retirer des favoris';
+
+  @override
+  String get noFavorites =>
+      'Aucun favori pour le moment. Ouvre une moto proposée par Moto Finder pour l\'ajouter.';
+
+  @override
+  String get addSecondFavorite => 'Ajoute une deuxième moto pour les comparer.';
+
+  @override
+  String get chooseFavorites =>
+      'Touche une moto pour la voir, ou coches-en deux pour les comparer.';
+
+  @override
+  String get compareTitle => 'Comparer';
+
+  @override
+  String get compareHint => 'Le vert signale l\'avantage sur chaque ligne.';
+
+  @override
+  String get newPriceLabel => 'Prix neuf';
+
+  @override
+  String get usedPriceLabel => 'Occasion';
+
+  @override
+  String get engineLabel => 'Cylindrée';
+
+  @override
+  String get restartFinder => 'Relancer Moto Finder';
+
+  @override
   String get powerTitle => 'Quelle puissance ?';
 
   @override
