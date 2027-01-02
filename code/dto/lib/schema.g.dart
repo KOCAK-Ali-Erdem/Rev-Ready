@@ -95,4 +95,26 @@ extension AppSchemaFirestoreODMExtension on FirestoreODM<AppSchema> {
     aggregateBuilderFunc: (context) =>
         MileageReadingAggregateBuilder(context: context),
   );
+
+  FirestoreCollection<
+    AppSchema,
+    Favorite,
+    FavoritePatchBuilder,
+    FavoriteFilterBuilder,
+    FavoriteOrderByBuilder,
+    FavoriteAggregateBuilder
+  >
+  usersFavorites(String p1) => FirestoreCollection(
+    ref: firestore.collection("users/${p1}/favorites"),
+    toJson: (Favorite value) {
+      return FavoriteToJson(value) ?? const <String, dynamic>{};
+    },
+    fromJson: FavoriteFromJson,
+    documentIdField: 'id',
+    patchBuilderFactory: () => FavoritePatchBuilder(),
+    filterBuilder: FavoriteFilterBuilder(),
+    orderByBuilderFunc: (context) => FavoriteOrderByBuilder(context: context),
+    aggregateBuilderFunc: (context) =>
+        FavoriteAggregateBuilder(context: context),
+  );
 }
