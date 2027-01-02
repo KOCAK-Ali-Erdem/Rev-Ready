@@ -1,21 +1,55 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
-import 'package:revready_app/screens/add_bike_screen.dart';
+import 'package:revready_app/models/finder_answers.dart';
+import 'package:revready_app/screens/question_screen.dart';
 import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
+import 'package:revready_app/widgets/finder_results.dart';
 import 'package:revready_app/widgets/logo_header.dart';
 import 'package:revready_app/widgets/relief_button.dart';
 
-class FinderScreen extends StatelessWidget {
+class FinderScreen extends StatefulWidget {
   const FinderScreen({super.key});
 
   @override
+  State<FinderScreen> createState() => _FinderScreenState();
+}
+
+class _FinderScreenState extends State<FinderScreen> {
+  FinderAnswers? _answers; // null before the questions
+
+  Future<void> _askQuestions() async {
+    final answers = await Navigator.push<FinderAnswers>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => QuestionScreen(answers: _answers),
+      ),
+    );
+    // null if the questions were closed
+    if (answers != null) setState(() => _answers = answers);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final texts = AppLocalizations.of(context)!;
+    final answers = _answers;
 
     return Column(
       children: [
         const LogoHeader(),
+        Expanded(
+          child: answers == null
+              ? _buildIntro()
+              : FinderResults(answers: answers, onEdit: _askQuestions),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildIntro() {
+    final texts = AppLocalizations.of(context)!;
+
+    return Column(
+      children: [
         Expanded(
           child: Center(
             child: SingleChildScrollView(
@@ -48,12 +82,7 @@ class FinderScreen extends StatelessWidget {
           child: ReliefButton(
             label: texts.finderButton,
             hasArrow: true,
-            onPressed: () => Navigator.push(
-              context,
-              MaterialPageRoute<void>(
-                builder: (context) => const AddBikeScreen(),
-              ),
-            ),
+            onPressed: _askQuestions,
           ),
         ),
       ],

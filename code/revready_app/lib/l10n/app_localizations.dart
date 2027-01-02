@@ -302,13 +302,13 @@ abstract class AppLocalizations {
   /// No description provided for @finderText.
   ///
   /// In fr, this message translates to:
-  /// **'Parcours le catalogue et ajoute ta moto à ton garage.'**
+  /// **'8 questions sur ton permis, la puissance, ta taille, tes trajets et ton budget. Ça prend environ 2 minutes.'**
   String get finderText;
 
   /// No description provided for @finderButton.
   ///
   /// In fr, this message translates to:
-  /// **'Voir le catalogue'**
+  /// **'Commencer'**
   String get finderButton;
 
   /// No description provided for @updatedLabel.
@@ -1012,6 +1012,522 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, =0{Aucun entretien fait} =1{1 entretien fait} other{{count} entretiens faits}}'**
   String doneCount(int count);
+
+  /// No description provided for @licenceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quel permis as-tu ?'**
+  String get licenceTitle;
+
+  /// No description provided for @licenceSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'On te montre seulement les motos que tu as le droit de conduire.'**
+  String get licenceSubtitle;
+
+  /// No description provided for @licenceA1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Permis A1'**
+  String get licenceA1;
+
+  /// No description provided for @licenceA1Text.
+  ///
+  /// In fr, this message translates to:
+  /// **'125 cm³ et 11 kW maximum'**
+  String get licenceA1Text;
+
+  /// No description provided for @licenceA2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Permis A2'**
+  String get licenceA2;
+
+  /// No description provided for @licenceA2Text.
+  ///
+  /// In fr, this message translates to:
+  /// **'35 kW (47,5 ch) maximum'**
+  String get licenceA2Text;
+
+  /// No description provided for @licenceA.
+  ///
+  /// In fr, this message translates to:
+  /// **'Permis A'**
+  String get licenceA;
+
+  /// No description provided for @licenceAText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les puissances'**
+  String get licenceAText;
+
+  /// No description provided for @licenceA1Hint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec le A1, on garde seulement les 125 cm³.'**
+  String get licenceA1Hint;
+
+  /// No description provided for @licenceA2Hint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec le A2, on garde aussi les motos plus puissantes vendues en version A2.'**
+  String get licenceA2Hint;
+
+  /// No description provided for @licenceAHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec le A, tout le catalogue est possible.'**
+  String get licenceAHint;
+
+  /// No description provided for @powerTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelle puissance ?'**
+  String get powerTitle;
+
+  /// No description provided for @powerText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fais glisser les deux points : le minimum et le maximum.'**
+  String get powerText;
+
+  /// No description provided for @powerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus une moto est puissante, plus l\'assurance coûte cher en général.'**
+  String get powerHint;
+
+  /// No description provided for @horsepowerRange.
+  ///
+  /// In fr, this message translates to:
+  /// **'{min} à {max} ch'**
+  String horsepowerRange(int min, int max);
+
+  /// No description provided for @powerLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Puissance'**
+  String get powerLabel;
+
+  /// No description provided for @powerOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'{power} ({horsepower} ch), comme tu le voulais'**
+  String powerOk(String power, int horsepower);
+
+  /// No description provided for @experienceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quel est ton niveau ?'**
+  String get experienceTitle;
+
+  /// No description provided for @experienceSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le poids conseillé en dépend.'**
+  String get experienceSubtitle;
+
+  /// No description provided for @beginnerName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Débutant'**
+  String get beginnerName;
+
+  /// No description provided for @advancedName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avancé'**
+  String get advancedName;
+
+  /// No description provided for @anyExperience.
+  ///
+  /// In fr, this message translates to:
+  /// **'Peu importe'**
+  String get anyExperience;
+
+  /// No description provided for @experienceHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une moto légère est plus facile à manœuvrer quand on manque de pratique.'**
+  String get experienceHint;
+
+  /// No description provided for @heightTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Combien mesures-tu ?'**
+  String get heightTitle;
+
+  /// No description provided for @heightText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fais glisser la règle pour ajuster.'**
+  String get heightText;
+
+  /// No description provided for @heightHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'On compare ton entrejambe à la hauteur de selle de chaque moto.'**
+  String get heightHint;
+
+  /// No description provided for @inseamLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ton entrejambe (facultatif)'**
+  String get inseamLabel;
+
+  /// No description provided for @inseamError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entre 50 et 110 cm.'**
+  String get inseamError;
+
+  /// No description provided for @usesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu vas rouler où ?'**
+  String get usesTitle;
+
+  /// No description provided for @usesText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis tout ce qui te correspond.'**
+  String get usesText;
+
+  /// No description provided for @dailyUse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trajets quotidiens'**
+  String get dailyUse;
+
+  /// No description provided for @ridesUse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Balades'**
+  String get ridesUse;
+
+  /// No description provided for @travelUse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Longs voyages'**
+  String get travelUse;
+
+  /// No description provided for @twistyUse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Routes sinueuses'**
+  String get twistyUse;
+
+  /// No description provided for @trailsUse.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chemins'**
+  String get trailsUse;
+
+  /// No description provided for @passengerUse.
+  ///
+  /// In fr, this message translates to:
+  /// **'À deux'**
+  String get passengerUse;
+
+  /// No description provided for @stylesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quel style te fait craquer ?'**
+  String get stylesTitle;
+
+  /// No description provided for @stylesText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis-en un ou plusieurs.'**
+  String get stylesText;
+
+  /// No description provided for @roadsterStyle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Roadster'**
+  String get roadsterStyle;
+
+  /// No description provided for @sportStyle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sportive'**
+  String get sportStyle;
+
+  /// No description provided for @trailStyle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trail'**
+  String get trailStyle;
+
+  /// No description provided for @customStyle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Custom'**
+  String get customStyle;
+
+  /// No description provided for @neoRetroStyle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Néo-rétro'**
+  String get neoRetroStyle;
+
+  /// No description provided for @tourerStyle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Routière'**
+  String get tourerStyle;
+
+  /// No description provided for @budgetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quel est ton budget ?'**
+  String get budgetTitle;
+
+  /// No description provided for @budgetText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour la moto seule, sans l\'équipement.'**
+  String get budgetText;
+
+  /// No description provided for @budgetMaximum.
+  ///
+  /// In fr, this message translates to:
+  /// **'maximum'**
+  String get budgetMaximum;
+
+  /// No description provided for @budgetNoLimit.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou plus'**
+  String get budgetNoLimit;
+
+  /// No description provided for @budgetHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Garde de quoi payer l\'assurance, le casque, les gants et le blouson.'**
+  String get budgetHint;
+
+  /// No description provided for @conditionTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Neuve ou d\'occasion ?'**
+  String get conditionTitle;
+
+  /// No description provided for @usedCondition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Occasion'**
+  String get usedCondition;
+
+  /// No description provided for @bothConditions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les deux'**
+  String get bothConditions;
+
+  /// No description provided for @prioritiesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qu\'est-ce qui compte le plus ?'**
+  String get prioritiesTitle;
+
+  /// No description provided for @prioritiesText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisis trois critères, du plus important au moins important.'**
+  String get prioritiesText;
+
+  /// No description provided for @powerPriority.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sensations'**
+  String get powerPriority;
+
+  /// No description provided for @lightnessPriority.
+  ///
+  /// In fr, this message translates to:
+  /// **'Légèreté'**
+  String get lightnessPriority;
+
+  /// No description provided for @comfortPriority.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confort'**
+  String get comfortPriority;
+
+  /// No description provided for @lowSeatPriority.
+  ///
+  /// In fr, this message translates to:
+  /// **'Selle basse'**
+  String get lowSeatPriority;
+
+  /// No description provided for @maintenanceCostPriority.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coût d\'entretien'**
+  String get maintenanceCostPriority;
+
+  /// No description provided for @seeResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir mes motos'**
+  String get seeResults;
+
+  /// No description provided for @resultsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 moto} other{{count} motos}} pour toi'**
+  String resultsTitle(int count);
+
+  /// No description provided for @noResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune moto ne correspond assez à tes réponses. Essaie un autre style ou un autre budget.'**
+  String get noResults;
+
+  /// No description provided for @editAnswers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier mes réponses'**
+  String get editAnswers;
+
+  /// No description provided for @bestChoice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Meilleur choix'**
+  String get bestChoice;
+
+  /// No description provided for @matchLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compatible\navec toi'**
+  String get matchLabel;
+
+  /// No description provided for @newPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Neuve'**
+  String get newPrice;
+
+  /// No description provided for @usedPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'D\'occasion'**
+  String get usedPrice;
+
+  /// No description provided for @newPriceValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Neuve {price}'**
+  String newPriceValue(String price);
+
+  /// No description provided for @usedPriceValue.
+  ///
+  /// In fr, this message translates to:
+  /// **'Occasion ~{price}'**
+  String usedPriceValue(String price);
+
+  /// No description provided for @whyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pourquoi elle te va'**
+  String get whyTitle;
+
+  /// No description provided for @licenceLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Permis'**
+  String get licenceLabel;
+
+  /// No description provided for @styleLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Style'**
+  String get styleLabel;
+
+  /// No description provided for @budgetLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Budget'**
+  String get budgetLabel;
+
+  /// No description provided for @seatLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Hauteur de selle'**
+  String get seatLabel;
+
+  /// No description provided for @weightLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids'**
+  String get weightLabel;
+
+  /// No description provided for @licenceOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorisée avec ton permis'**
+  String get licenceOk;
+
+  /// No description provided for @licenceA2Version.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vendue aussi en version A2'**
+  String get licenceA2Version;
+
+  /// No description provided for @styleOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'{style}, comme tu le voulais'**
+  String styleOk(String style);
+
+  /// No description provided for @styleOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'{style}, un autre style que le tien'**
+  String styleOther(String style);
+
+  /// No description provided for @newInBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans ton budget, neuve'**
+  String get newInBudget;
+
+  /// No description provided for @usedInBudget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans ton budget, d\'occasion'**
+  String get usedInBudget;
+
+  /// No description provided for @seatOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'{seat}, adaptée à ta taille'**
+  String seatOk(String seat);
+
+  /// No description provided for @seatClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'{seat}, à essayer à l\'arrêt'**
+  String seatClose(String seat);
+
+  /// No description provided for @seatHigh.
+  ///
+  /// In fr, this message translates to:
+  /// **'{seat}, haute pour toi'**
+  String seatHigh(String seat);
+
+  /// No description provided for @weightOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'{weight}, adapté à ton expérience'**
+  String weightOk(String weight);
+
+  /// No description provided for @weightHigh.
+  ///
+  /// In fr, this message translates to:
+  /// **'{weight}, lourd pour ton expérience'**
+  String weightHigh(String weight);
 }
 
 class _AppLocalizationsDelegate

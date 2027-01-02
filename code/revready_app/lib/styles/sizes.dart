@@ -47,6 +47,25 @@ const double kScoreStroke = 7;
 const double kDashLength = 12;
 const double kDashGap = 9;
 
+// Moto Finder
+const double kSmallScreenHeight = 640;
+const double kBadgeSize = 48;
+const double kGridItemHeight = 156;
+const double kRulerHeight = 90;
+const double kBigMarkHeight = 58;
+const double kMarkHeight = 22;
+const double kMarkWidth = 2;
+const double kSelectedMarkWidth = 5;
+const double kMarkLabelWidth = 40;
+const double kGaugeStroke = 24;
+const double kGaugeHandleRadius = 18;
+const double kTickGap = 14;
+const double kTickLength = 8;
+const double kBigTickLength = 16;
+const double kMatchSize = 62;
+const double kMatchStroke = 6;
+const double kMatchImageWidth = 250;
+
 // Maintenance
 const double kBarHeight = 10;
 const double kBarOpacity = 0.25;

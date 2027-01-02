@@ -6,6 +6,9 @@ const int kMaxNicknameLength = 20;
 
 const int kMaxDescriptionLength = 100;
 
+const int kMinInseam = 50;
+const int kMaxInseam = 110;
+
 String? validateNickname(String? value, AppLocalizations texts) {
   final nickname = value?.trim() ?? '';
   if (nickname.isEmpty) {
@@ -23,6 +26,17 @@ String? validateMileage(String? value, int maxKm, AppLocalizations texts) {
     return texts.mileageTooHigh;
   }
   return null;
+}
+
+// Empty is allowed
+bool isInseamValid(String value) {
+  if (value.isEmpty) return true;
+  final inseam = int.tryParse(value);
+  return inseam != null && inseam >= kMinInseam && inseam <= kMaxInseam;
+}
+
+String? validateInseam(String? value, AppLocalizations texts) {
+  return isInseamValid(value ?? '') ? null : texts.inseamError;
 }
 
 String? validateDescription(String? value, AppLocalizations texts) {
@@ -43,7 +57,7 @@ String? validateEmail(String? value, AppLocalizations texts) {
 
 String? validatePassword(String? value, AppLocalizations texts) {
   final password = value ?? '';
-  if(password.length < kMinPasswordLength) {
+  if (password.length < kMinPasswordLength) {
     return texts.passwordTooShort;
   }
   return null;

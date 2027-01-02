@@ -2,7 +2,7 @@ import 'package:dto/dto.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:revready_app/l10n/app_localizations.dart';
 import 'package:revready_app/services/garage_service.dart';
-import 'package:revready_app/styles/formats.dart';
+import 'package:revready_app/styles/finder_labels.dart';
 import 'package:revready_app/styles/sizes.dart';
 import 'package:revready_app/styles/texts.dart';
 import 'package:revready_app/widgets/choice_card.dart';
@@ -78,10 +78,9 @@ class _BikeStepState extends State<BikeStep> {
                 },
                 itemBuilder: (context, index) {
                   final bike = results[index];
-                  final engine = formatNumber(bike.engineCc, texts.localeName);
                   return ChoiceCard(
                     title: '${bike.brand} ${bike.model}',
-                    text: '${bike.type}, $engine cm³',
+                    text: bikeTypeText(bike, texts),
                     isSelected: bike.id == widget.selectedBike?.id,
                     onTap: () {
                       FocusScope.of(context).unfocus(); // hides the keyboard

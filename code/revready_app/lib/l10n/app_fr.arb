@@ -34,8 +34,8 @@
   "upcomingLabel": "Entretiens\nà prévoir",
   "yearValue": "Année {year}",
   "finderTitle": "Trouve la moto faite pour toi",
-  "finderText": "Parcours le catalogue et ajoute ta moto à ton garage.",
-  "finderButton": "Voir le catalogue",
+  "finderText": "8 questions sur ton permis, la puissance, ta taille, tes trajets et ton budget. Ça prend environ 2 minutes.",
+  "finderButton": "Commencer",
   "updatedLabel": "Mise à jour le",
   "monthCount": "{count} mois",
   "seeDetails": "Voir la fiche",
@@ -289,6 +289,182 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "licenceTitle": "Quel permis as-tu ?",
+  "licenceSubtitle": "On te montre seulement les motos que tu as le droit de conduire.",
+  "licenceA1": "Permis A1",
+  "licenceA1Text": "125 cm³ et 11 kW maximum",
+  "licenceA2": "Permis A2",
+  "licenceA2Text": "35 kW (47,5 ch) maximum",
+  "licenceA": "Permis A",
+  "licenceAText": "Toutes les puissances",
+  "licenceA1Hint": "Avec le A1, on garde seulement les 125 cm³.",
+  "licenceA2Hint": "Avec le A2, on garde aussi les motos plus puissantes vendues en version A2.",
+  "licenceAHint": "Avec le A, tout le catalogue est possible.",
+  "powerTitle": "Quelle puissance ?",
+  "powerText": "Fais glisser les deux points : le minimum et le maximum.",
+  "powerHint": "Plus une moto est puissante, plus l'assurance coûte cher en général.",
+  "horsepowerRange": "{min} à {max} ch",
+  "powerLabel": "Puissance",
+  "powerOk": "{power} ({horsepower} ch), comme tu le voulais",
+  "experienceTitle": "Quel est ton niveau ?",
+  "experienceSubtitle": "Le poids conseillé en dépend.",
+  "beginnerName": "Débutant",
+  "advancedName": "Avancé",
+  "anyExperience": "Peu importe",
+  "experienceHint": "Une moto légère est plus facile à manœuvrer quand on manque de pratique.",
+  "heightTitle": "Combien mesures-tu ?",
+  "heightText": "Fais glisser la règle pour ajuster.",
+  "heightHint": "On compare ton entrejambe à la hauteur de selle de chaque moto.",
+  "inseamLabel": "Ton entrejambe (facultatif)",
+  "inseamError": "Entre 50 et 110 cm.",
+  "usesTitle": "Tu vas rouler où ?",
+  "usesText": "Choisis tout ce qui te correspond.",
+  "dailyUse": "Trajets quotidiens",
+  "ridesUse": "Balades",
+  "travelUse": "Longs voyages",
+  "twistyUse": "Routes sinueuses",
+  "trailsUse": "Chemins",
+  "passengerUse": "À deux",
+  "stylesTitle": "Quel style te fait craquer ?",
+  "stylesText": "Choisis-en un ou plusieurs.",
+  "roadsterStyle": "Roadster",
+  "sportStyle": "Sportive",
+  "trailStyle": "Trail",
+  "customStyle": "Custom",
+  "neoRetroStyle": "Néo-rétro",
+  "tourerStyle": "Routière",
+  "budgetTitle": "Quel est ton budget ?",
+  "budgetText": "Pour la moto seule, sans l'équipement.",
+  "budgetMaximum": "maximum",
+  "budgetNoLimit": "ou plus",
+  "budgetHint": "Garde de quoi payer l'assurance, le casque, les gants et le blouson.",
+  "conditionTitle": "Neuve ou d'occasion ?",
+  "usedCondition": "Occasion",
+  "bothConditions": "Les deux",
+  "prioritiesTitle": "Qu'est-ce qui compte le plus ?",
+  "prioritiesText": "Choisis trois critères, du plus important au moins important.",
+  "powerPriority": "Sensations",
+  "lightnessPriority": "Légèreté",
+  "comfortPriority": "Confort",
+  "lowSeatPriority": "Selle basse",
+  "maintenanceCostPriority": "Coût d'entretien",
+  "seeResults": "Voir mes motos",
+  "resultsTitle": "{count, plural, =1{1 moto} other{{count} motos}} pour toi",
+  "noResults": "Aucune moto ne correspond assez à tes réponses. Essaie un autre style ou un autre budget.",
+  "editAnswers": "Modifier mes réponses",
+  "bestChoice": "Meilleur choix",
+  "matchLabel": "Compatible\navec toi",
+  "newPrice": "Neuve",
+  "usedPrice": "D'occasion",
+  "newPriceValue": "Neuve {price}",
+  "usedPriceValue": "Occasion ~{price}",
+  "whyTitle": "Pourquoi elle te va",
+  "licenceLabel": "Permis",
+  "styleLabel": "Style",
+  "budgetLabel": "Budget",
+  "seatLabel": "Hauteur de selle",
+  "weightLabel": "Poids",
+  "licenceOk": "Autorisée avec ton permis",
+  "licenceA2Version": "Vendue aussi en version A2",
+  "styleOk": "{style}, comme tu le voulais",
+  "styleOther": "{style}, un autre style que le tien",
+  "newInBudget": "Dans ton budget, neuve",
+  "usedInBudget": "Dans ton budget, d'occasion",
+  "seatOk": "{seat}, adaptée à ta taille",
+  "seatClose": "{seat}, à essayer à l'arrêt",
+  "seatHigh": "{seat}, haute pour toi",
+  "weightOk": "{weight}, adapté à ton expérience",
+  "weightHigh": "{weight}, lourd pour ton expérience",
+  "@resultsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@styleOk": {
+    "placeholders": {
+      "style": {
+        "type": "String"
+      }
+    }
+  },
+  "@styleOther": {
+    "placeholders": {
+      "style": {
+        "type": "String"
+      }
+    }
+  },
+  "@seatOk": {
+    "placeholders": {
+      "seat": {
+        "type": "String"
+      }
+    }
+  },
+  "@seatClose": {
+    "placeholders": {
+      "seat": {
+        "type": "String"
+      }
+    }
+  },
+  "@seatHigh": {
+    "placeholders": {
+      "seat": {
+        "type": "String"
+      }
+    }
+  },
+  "@horsepowerRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "@powerOk": {
+    "placeholders": {
+      "power": {
+        "type": "String"
+      },
+      "horsepower": {
+        "type": "int"
+      }
+    }
+  },
+  "@weightOk": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@weightHigh": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "@newPriceValue": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "@usedPriceValue": {
+    "placeholders": {
+      "price": {
+        "type": "String"
       }
     }
   }

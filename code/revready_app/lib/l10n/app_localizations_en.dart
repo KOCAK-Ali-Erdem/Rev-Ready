@@ -117,10 +117,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get finderText =>
-      'Browse the catalog and add your bike to your garage.';
+      '8 questions about your licence, power, height, trips and budget. It takes about 2 minutes.';
 
   @override
-  String get finderButton => 'See the catalog';
+  String get finderButton => 'Start';
 
   @override
   String get updatedLabel => 'Updated on';
@@ -543,5 +543,299 @@ class AppLocalizationsEn extends AppLocalizations {
       zero: 'No service done',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get licenceTitle => 'Which licence do you have?';
+
+  @override
+  String get licenceSubtitle => 'We only show bikes you\'re allowed to ride.';
+
+  @override
+  String get licenceA1 => 'A1 licence';
+
+  @override
+  String get licenceA1Text => '125 cm³ and 11 kW maximum';
+
+  @override
+  String get licenceA2 => 'A2 licence';
+
+  @override
+  String get licenceA2Text => '35 kW (47.5 hp) maximum';
+
+  @override
+  String get licenceA => 'A licence';
+
+  @override
+  String get licenceAText => 'Any power';
+
+  @override
+  String get licenceA1Hint => 'With the A1, we only keep 125 cm³ bikes.';
+
+  @override
+  String get licenceA2Hint =>
+      'With the A2, we also keep more powerful bikes sold in an A2 version.';
+
+  @override
+  String get licenceAHint => 'With the A, the whole catalog is possible.';
+
+  @override
+  String get powerTitle => 'How much power?';
+
+  @override
+  String get powerText => 'Slide the two dots: the minimum and the maximum.';
+
+  @override
+  String get powerHint =>
+      'The more powerful the bike, the more insurance usually costs.';
+
+  @override
+  String horsepowerRange(int min, int max) {
+    return '$min to $max hp';
+  }
+
+  @override
+  String get powerLabel => 'Power';
+
+  @override
+  String powerOk(String power, int horsepower) {
+    return '$power ($horsepower hp), as you wanted';
+  }
+
+  @override
+  String get experienceTitle => 'What\'s your level?';
+
+  @override
+  String get experienceSubtitle => 'The suggested weight depends on it.';
+
+  @override
+  String get beginnerName => 'Beginner';
+
+  @override
+  String get advancedName => 'Advanced';
+
+  @override
+  String get anyExperience => 'Any level';
+
+  @override
+  String get experienceHint =>
+      'A light bike is easier to handle when you lack practice.';
+
+  @override
+  String get heightTitle => 'How tall are you?';
+
+  @override
+  String get heightText => 'Slide the ruler to adjust.';
+
+  @override
+  String get heightHint =>
+      'We compare your inseam with each bike\'s seat height.';
+
+  @override
+  String get inseamLabel => 'Your inseam (optional)';
+
+  @override
+  String get inseamError => 'Between 50 and 110 cm.';
+
+  @override
+  String get usesTitle => 'Where will you ride?';
+
+  @override
+  String get usesText => 'Choose all that apply.';
+
+  @override
+  String get dailyUse => 'Daily commute';
+
+  @override
+  String get ridesUse => 'Weekend rides';
+
+  @override
+  String get travelUse => 'Long trips';
+
+  @override
+  String get twistyUse => 'Twisty roads';
+
+  @override
+  String get trailsUse => 'Dirt tracks';
+
+  @override
+  String get passengerUse => 'Two-up';
+
+  @override
+  String get stylesTitle => 'Which style do you love?';
+
+  @override
+  String get stylesText => 'Choose one or more.';
+
+  @override
+  String get roadsterStyle => 'Roadster';
+
+  @override
+  String get sportStyle => 'Sport';
+
+  @override
+  String get trailStyle => 'Adventure';
+
+  @override
+  String get customStyle => 'Cruiser';
+
+  @override
+  String get neoRetroStyle => 'Neo-retro';
+
+  @override
+  String get tourerStyle => 'Sport tourer';
+
+  @override
+  String get budgetTitle => 'What\'s your budget?';
+
+  @override
+  String get budgetText => 'For the bike only, without the gear.';
+
+  @override
+  String get budgetMaximum => 'maximum';
+
+  @override
+  String get budgetNoLimit => 'or more';
+
+  @override
+  String get budgetHint =>
+      'Keep some money for insurance, a helmet, gloves and a jacket.';
+
+  @override
+  String get conditionTitle => 'New or used?';
+
+  @override
+  String get usedCondition => 'Used';
+
+  @override
+  String get bothConditions => 'Both';
+
+  @override
+  String get prioritiesTitle => 'What matters most?';
+
+  @override
+  String get prioritiesText => 'Choose three, from most to least important.';
+
+  @override
+  String get powerPriority => 'Thrills';
+
+  @override
+  String get lightnessPriority => 'Lightness';
+
+  @override
+  String get comfortPriority => 'Comfort';
+
+  @override
+  String get lowSeatPriority => 'Low seat';
+
+  @override
+  String get maintenanceCostPriority => 'Maintenance cost';
+
+  @override
+  String get seeResults => 'See my bikes';
+
+  @override
+  String resultsTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bikes',
+      one: '1 bike',
+    );
+    return '$_temp0 for you';
+  }
+
+  @override
+  String get noResults =>
+      'No bike is a good enough match. Try another style or budget.';
+
+  @override
+  String get editAnswers => 'Edit my answers';
+
+  @override
+  String get bestChoice => 'Best choice';
+
+  @override
+  String get matchLabel => 'Match\nfor you';
+
+  @override
+  String get newPrice => 'New';
+
+  @override
+  String get usedPrice => 'Used';
+
+  @override
+  String newPriceValue(String price) {
+    return 'New $price';
+  }
+
+  @override
+  String usedPriceValue(String price) {
+    return 'Used ~$price';
+  }
+
+  @override
+  String get whyTitle => 'Why it suits you';
+
+  @override
+  String get licenceLabel => 'Licence';
+
+  @override
+  String get styleLabel => 'Style';
+
+  @override
+  String get budgetLabel => 'Budget';
+
+  @override
+  String get seatLabel => 'Seat height';
+
+  @override
+  String get weightLabel => 'Weight';
+
+  @override
+  String get licenceOk => 'Allowed with your licence';
+
+  @override
+  String get licenceA2Version => 'Also sold in an A2 version';
+
+  @override
+  String styleOk(String style) {
+    return '$style, as you wanted';
+  }
+
+  @override
+  String styleOther(String style) {
+    return '$style, not the style you chose';
+  }
+
+  @override
+  String get newInBudget => 'Within your budget, new';
+
+  @override
+  String get usedInBudget => 'Within your budget, used';
+
+  @override
+  String seatOk(String seat) {
+    return '$seat, suits your height';
+  }
+
+  @override
+  String seatClose(String seat) {
+    return '$seat, try it standing still';
+  }
+
+  @override
+  String seatHigh(String seat) {
+    return '$seat, high for you';
+  }
+
+  @override
+  String weightOk(String weight) {
+    return '$weight, suits your experience';
+  }
+
+  @override
+  String weightHigh(String weight) {
+    return '$weight, heavy for your experience';
   }
 }
