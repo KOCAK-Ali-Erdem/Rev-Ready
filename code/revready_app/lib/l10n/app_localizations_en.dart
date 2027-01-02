@@ -580,6 +580,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get licenceAHint => 'With the A, the whole catalog is possible.';
 
   @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get preferencesLabel => 'Preferences';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get languageName => 'English';
+
+  @override
+  String garageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'bikes\nin the garage',
+      one: 'bike\nin the garage',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'favorite\nbikes',
+      one: 'favorite\nbike',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get favoritesTitle => 'Favorites';
 
   @override

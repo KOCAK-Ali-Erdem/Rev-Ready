@@ -303,6 +303,12 @@
   "licenceA1Hint": "Avec le A1, on garde seulement les 125 cm³.",
   "licenceA2Hint": "Avec le A2, on garde aussi les motos plus puissantes vendues en version A2.",
   "licenceAHint": "Avec le A, tout le catalogue est possible.",
+  "settingsTitle": "Réglages",
+  "preferencesLabel": "Préférences",
+  "languageLabel": "Langue",
+  "languageName": "Français",
+  "garageCount": "{count, plural, =0{moto\nau garage} one{moto\nau garage} other{motos\nau garage}}",
+  "favoriteCount": "{count, plural, =0{moto\nen favori} one{moto\nen favori} other{motos\nen favoris}}",
   "favoritesTitle": "Favoris",
   "addFavorite": "Ajouter aux favoris",
   "removeFavorite": "Retirer des favoris",
@@ -448,6 +454,20 @@
         "type": "String"
       },
       "horsepower": {
+        "type": "int"
+      }
+    }
+  },
+  "@garageCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@favoriteCount": {
+    "placeholders": {
+      "count": {
         "type": "int"
       }
     }

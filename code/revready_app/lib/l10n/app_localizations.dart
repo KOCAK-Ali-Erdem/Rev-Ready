@@ -1079,6 +1079,42 @@ abstract class AppLocalizations {
   /// **'Avec le A, tout le catalogue est possible.'**
   String get licenceAHint;
 
+  /// No description provided for @settingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réglages'**
+  String get settingsTitle;
+
+  /// No description provided for @preferencesLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Préférences'**
+  String get preferencesLabel;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Langue'**
+  String get languageLabel;
+
+  /// No description provided for @languageName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Français'**
+  String get languageName;
+
+  /// No description provided for @garageCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{moto\nau garage} one{moto\nau garage} other{motos\nau garage}}'**
+  String garageCount(int count);
+
+  /// No description provided for @favoriteCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{moto\nen favori} one{moto\nen favori} other{motos\nen favoris}}'**
+  String favoriteCount(int count);
+
   /// No description provided for @favoritesTitle.
   ///
   /// In fr, this message translates to:

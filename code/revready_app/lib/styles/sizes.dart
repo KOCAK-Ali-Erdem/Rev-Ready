@@ -34,7 +34,6 @@ const double kCheckSize = 26;
 const double kCheckIconSize = 18;
 
 // Bike page
-const double kBikeAreaRatio = 0.3; // of the screen height
 const double kBikeImageWidth = 290;
 const double kGarageImageHeight = 264;
 const double kFinderImageHeight = 200;
@@ -42,6 +41,14 @@ const double kBikeThumbnailWidth = 68;
 const double kTileHeight = 142;
 const double kScoreSize = 71;
 const double kScoreStroke = 7;
+
+// Profile
+const double kAvatarSize = 104;
+const double kAvatarBorder = 6;
+
+// Flags
+const double kFlagSize = 24;
+const double kFlagRadius = 6;
 
 // Dashed border
 const double kDashLength = 12;

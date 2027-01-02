@@ -573,6 +573,42 @@ class AppLocalizationsFr extends AppLocalizations {
   String get licenceAHint => 'Avec le A, tout le catalogue est possible.';
 
   @override
+  String get settingsTitle => 'Réglages';
+
+  @override
+  String get preferencesLabel => 'Préférences';
+
+  @override
+  String get languageLabel => 'Langue';
+
+  @override
+  String get languageName => 'Français';
+
+  @override
+  String garageCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'motos\nau garage',
+      one: 'moto\nau garage',
+      zero: 'moto\nau garage',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'motos\nen favoris',
+      one: 'moto\nen favori',
+      zero: 'moto\nen favori',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get favoritesTitle => 'Favoris';
 
   @override
